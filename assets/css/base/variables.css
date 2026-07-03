@@ -1,0 +1,35 @@
+/* ============================================
+   VARIÁVEIS GLOBAIS
+   Todo valor que se repete pelo projeto (cor, fonte,
+   espaçamento, sombra) mora aqui. Se um dia mudar a
+   cor principal do sistema, muda em UM lugar só.
+   ============================================ */
+
+:root {
+  /* Cores */
+  --green-primary: #1F5C3D;
+  --green-primary-dark: #164A31;
+  --green-deep: #0B2118;
+  --green-deep-2: #0D2B1D;
+  --cream: #F4F6F1;
+  --cream-2: #E9EEE5;
+  --gold: #D6A54C;
+  --gold-light: #E9C77E;
+  --ink: #16241C;
+  --ink-soft: #4A5C50;
+  --white: #FFFFFF;
+
+  /* Tipografia */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --container-w: 1180px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+
+  /* Efeitos */
+  --shadow-card: 0 20px 45px -25px rgba(11, 33, 24, 0.35);
+  --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}

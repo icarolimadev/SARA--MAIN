@@ -1,0 +1,34 @@
+/* ============================================
+   MAIN.JS
+   Este é o ÚNICO arquivo JS que o HTML vai carregar
+   (via <script type="module">). Ele não faz nada
+   sozinho — só importa cada pedaço de comportamento
+   e chama a função de início de cada um.
+   É assim que um <script> só consegue rodar o
+   projeto inteiro.
+   ============================================ */
+
+import { initNav, initHeaderScrollShadow } from './components/nav.js';
+import { initScrollReveal } from './components/scrollReveal.js';
+import { initBackToTop } from './components/backToTop.js';
+import { initSmoothScroll } from './components/smoothScroll.js';
+import { setFooterYear } from './utils/footerYear.js';
+import { initLandingPage } from './pages/landing.js';
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Comportamentos globais (rodam em qualquer página)
+  initNav();
+  initHeaderScrollShadow();
+  initScrollReveal();
+  initBackToTop();
+  initSmoothScroll();
+  setFooterYear();
+
+  // Comportamentos específicos desta página.
+  // data-page vem do <html data-page="landing"> —
+  // é assim que o main.js sabe em qual tela está.
+  const page = document.documentElement.dataset.page;
+  if (page === 'landing') {
+    initLandingPage();
+  }
+});

@@ -1,0 +1,18 @@
+/* ============================================
+   MAIN.CSS
+   Este é o ÚNICO arquivo CSS que o HTML vai linkar.
+   Ele não tem estilo nenhum — só importa os pedaços,
+   na ordem certa (base primeiro, depois componentes,
+   depois páginas). É assim que um <link> só consegue
+   carregar o projeto inteiro de estilos.
+   ============================================ */
+
+@import url('base/variables.css');
+@import url('base/reset.css');
+
+@import url('components/buttons.css');
+@import url('components/header.css');
+@import url('components/footer.css');
+@import url('components/utilities.css');
+
+@import url('pages/landing.css');

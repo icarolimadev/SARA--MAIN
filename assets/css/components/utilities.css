@@ -1,0 +1,56 @@
+/* ============================================
+   UTILITÁRIOS COMPARTILHADOS
+   Classes pequenas e reutilizáveis que aparecem em
+   várias seções/páginas: rótulos, títulos de seção,
+   animação de entrada ao rolar a página.
+   ============================================ */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eyebrow--light { color: var(--gold-light); }
+
+.eyebrow--pill {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 165, 76, 0.45);
+  background: rgba(214, 165, 76, 0.08);
+  color: var(--gold-light);
+  margin-bottom: 36px;
+}
+.eyebrow__dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold-light);
+}
+
+.section-head { max-width: 640px; margin: 0 0 56px; }
+.section-head--center { margin-left: auto; margin-right: auto; text-align: center; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: var(--green-primary-dark);
+  line-height: 1.15;
+  margin: 14px 0 0;
+}
+.section-title em { font-style: italic; color: var(--green-primary); font-weight: 500; }
+.section-title--light { color: var(--white); }

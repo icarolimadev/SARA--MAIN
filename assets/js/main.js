@@ -14,6 +14,11 @@ import { initBackToTop } from './components/backToTop.js';
 import { initSmoothScroll } from './components/smoothScroll.js';
 import { setFooterYear } from './utils/footerYear.js';
 import { initLandingPage } from './pages/landing.js';
+import { initSelectPlaceholders} from './components/formSelect.js';
+import { initViewNavigation } from './components/viewNavigation.js';
+import { initPasswordToggle } from './components/passwordToggle.js';
+import { initToggleGroups } from './components/toggleGroups.js';
+import { initAuthPage } from './pages/auth.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Comportamentos globais (rodam em qualquer página)
@@ -23,6 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initSmoothScroll();
   setFooterYear();
+  initSelectPlaceholders();
+  initViewNavigation();
+  initPasswordToggle();
+  initToggleGroups();
+  
 
   // Comportamentos específicos desta página.
   // data-page vem do <html data-page="landing"> —
@@ -30,5 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const page = document.documentElement.dataset.page;
   if (page === 'landing') {
     initLandingPage();
+  } else if (page === 'auth') {
+    initAuthPage();
   }
 });

@@ -5,6 +5,12 @@
    Toda página do sistema herda isso.
    ============================================ */
 
+
+
+
+/*======= reset da landing page =======*/
+
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -42,4 +48,19 @@ button { font-family: inherit; cursor: pointer; }
   max-width: var(--container-w);
   margin: 0 auto;
   padding: 0 24px;
+}
+
+
+/*======= reset das telas de auth =======*/
+
+
+html, body{
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body.auth-page{
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-primary);
 }

@@ -4,6 +4,7 @@
    tela que precisar de botão importa isso e usa a classe.
    ============================================ */
 
+   /* ============== botões da landing page ============== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -43,3 +44,61 @@
 .btn--dark:hover { background: var(--green-primary-dark); }
 
 .btn--sm { padding: 11px 22px; font-size: 0.85rem; }
+
+
+/* ============== botões das telas de auth ============== */
+
+.link{
+  background: none; border: none;
+  color: var(--text-secondary);
+  font-size: 13px; cursor: pointer; padding: 0;
+  text-decoration: none;
+  transition: color .15s ease;
+}
+.link:hover{ color: var(--text-primary); }
+
+.btn-primary{
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(160deg, var(--green-500), var(--green-600));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(21,128,61,0.35);
+  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease, opacity .12s ease;
+}
+.btn-primary:hover{ filter: brightness(1.06); box-shadow: 0 12px 28px rgba(21,128,61,0.45); }
+.btn-primary:active{ transform: translateY(1px); }
+.btn-primary:disabled{ opacity: 0.45; cursor: not-allowed; box-shadow: none; filter: none; transform: none; }
+.btn-primary.flex{ display: flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-primary.flex svg{ width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.btn-secondary{
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  white-space: nowrap;
+  transition: all .15s ease;
+}
+.btn-secondary:hover{ background: rgba(255,255,255,0.11); border-color: rgba(255,255,255,0.22); }
+.btn-secondary svg{ width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.btn-row{ display: flex; gap: 12px; }
+
+.forgot-row{ display: flex; justify-content: flex-end; margin-top: -8px; }
+
+.switch-row{ text-align: center; margin-top: 18px; font-size: 13.5px; color: var(--text-secondary); }
+.switch-row .link{ font-weight: 700; color: var(--text-primary); }
+
+.back-row{ text-align: center; margin-top: 10px; }
+.back-row .link{ display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.back-row .link svg{ width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }

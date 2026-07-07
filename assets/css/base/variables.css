@@ -5,6 +5,10 @@
    cor principal do sistema, muda em UM lugar só.
    ============================================ */
 
+/*=========== cores da landing page ============*/
+
+
+
 :root {
   /* Cores */
   --green-primary: #1F5C3D;
@@ -33,3 +37,26 @@
   --shadow-card: 0 20px 45px -25px rgba(11, 33, 24, 0.35);
   --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+
+
+
+/* ============== cores das telas de auth ============== */
+:root{
+  --bg-image: url('../../../assets/images/bg.jpg'); /* TROQUE AQUI a imagem de fundo */
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --card-bg: rgba(20, 40, 28, 0.55);
+  --card-border: rgba(255,255,255,0.12);
+  --input-bg: rgba(255,255,255,0.07);
+  --input-border: rgba(255,255,255,0.14);
+  --input-border-focus: rgba(34,197,94,0.65);
+  --text-primary: #f5f7f5;
+  --text-secondary: rgba(230,236,232,0.68);
+  --text-placeholder: rgba(230,236,232,0.45);
+  --overlay-dark: rgba(6, 20, 12, 0.55);
+  --overlay-green: rgba(10, 40, 20, 0.35);
+}
+
+*{ box-sizing: border-box; }

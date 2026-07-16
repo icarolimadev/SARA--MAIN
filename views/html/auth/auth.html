@@ -25,20 +25,22 @@
       <p>Acesse o sistema com suas credenciais</p>
     </div>
 
-    <form onsubmit="return false;">
-      <div class="field">
-        <label>Matrícula ou E-mail institucional</label>
+    <form >
+      <div id="msg"></div>
+      <div class="email">
+        <label>E-mail institucional</label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><path d="M3 6l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
-          <input type="text" placeholder="exemplo@ifce.edu.br">
+          <input id="login-email" type="text" placeholder="exemplo@ifce.edu.br">
+          
         </div>
       </div>
 
-      <div class="field">
+      <div class="password">
         <label>Senha</label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-          <input id="login-pass" type="password" placeholder="••••••••">
+          <input id="login-senha" type="password" placeholder="••••••••">
           <button type="button" class="toggle-visibility" data-target="login-pass">
             <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
@@ -49,12 +51,12 @@
         <button type="button" class="link" data-goto="forgot">Esqueceu sua senha?</button>
       </div>
 
-      <button type="submit" class="btn-primary">Entrar</button>
+      <button id ="login-btn" type="submit" class="btn-primary">Entrar</button>
     </form>
 
     <div class="switch-row">
       Ainda não possui uma conta?
-      <button type="button" class="link" data-goto="role">Criar conta</button>
+      <button type="button" class="link" id="criar-conta" data-goto="role">Criar conta</button>
     </div>
   </div>
 
@@ -70,7 +72,7 @@
     </p>
 
     <form onsubmit="return false;">
-      <div class="field">
+      <div class="email">
         <label>E-mail institucional</label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><path d="M3 6l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
@@ -152,7 +154,7 @@
     <form onsubmit="return false;">
       <div class="field">
         <label>Nome completo <span class="req">*</span></label>
-        <div class="input-wrap">
+        <div class="input-wrap" required>
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
           <input type="text" placeholder="Seu nome completo">
         </div>
@@ -160,7 +162,7 @@
 
       <div class="field">
         <label>Data de nascimento <span class="req">*</span></label>
-        <div class="input-wrap">
+        <div class="input-wrap" required>
           <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
           <input type="date">
         </div>
@@ -178,7 +180,7 @@
 
       <div class="field">
         <label>Cidade</label>
-        <div class="input-wrap">
+        <div class="input-wrap" required>
           <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
           <input type="text" placeholder="Fortaleza, CE">
         </div>
@@ -186,7 +188,7 @@
 
       <div class="field">
         <label>Contato do responsável (telefone)</label>
-        <div class="input-wrap">
+        <div class="input-wrap" required>
           <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h4l2 6-3 2a12 12 0 0 0 6 6l2-3 6 2v4a2 2 0 0 1-2 2A16 16 0 0 1 2 6a2 2 0 0 1 2-2z"/></svg>
           <input type="text" placeholder="(85) 9 9999-9999">
         </div>
@@ -229,7 +231,7 @@
     <form onsubmit="return false;">
       <div class="field">
         <label>Matrícula <span class="req">*</span></label>
-        <div class="input-wrap">
+        <div class="input-wrap" required>
           <svg class="icon" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
           <input type="text" placeholder="20241234567">
         </div>

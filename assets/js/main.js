@@ -20,6 +20,7 @@ import { initPasswordToggle } from './components/passwordToggle.js';
 import { initToggleGroups } from './components/toggleGroups.js';
 import { initAuthPage } from './pages/auth.js';
 
+
 document.addEventListener('DOMContentLoaded', () => {
   // Comportamentos globais (rodam em qualquer página)
   initNav();

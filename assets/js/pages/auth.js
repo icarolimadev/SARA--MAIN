@@ -11,6 +11,7 @@ import { initPasswordToggle } from '../components/passwordToggle.js';
 import { initToggleGroups } from '../components/toggleGroups.js';
 import { initSelectPlaceholders } from '../components/formSelect.js';
 import { initViewNavigation } from '../components/viewNavigation.js';
+import { initvalidators } from '../utils/validators.js';
 
 function initTermsCheckbox() {
   const checkbox = document.getElementById('aluno-terms');
@@ -50,4 +51,7 @@ export function initAuthPage() {
   initSelectPlaceholders();
   initTermsCheckbox();
   initAvatarUpload();
+  initvalidators();
 }
+
+

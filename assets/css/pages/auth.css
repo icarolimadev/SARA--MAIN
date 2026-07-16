@@ -30,4 +30,15 @@ body.auth-page::after{
 }
 
 body.auth-page .view{ display: none; }
-body.auth-page .view.active{ display: block; }  
+body.auth-page .view.active{ display: block; } 
+
+.error {
+    background-color: #fee2e2;
+    color: #dc2626;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 20px;
+   
+} 
+

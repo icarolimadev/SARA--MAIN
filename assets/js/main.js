@@ -18,7 +18,9 @@ import { initSelectPlaceholders} from './components/formSelect.js';
 import { initViewNavigation } from './components/viewNavigation.js';
 import { initPasswordToggle } from './components/passwordToggle.js';
 import { initToggleGroups } from './components/toggleGroups.js';
+import { initThemeToggle } from './components/ThemeToggle.js';
 import { initAuthPage } from './pages/auth.js';
+
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -34,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPasswordToggle();
   initToggleGroups();
   initLayout();
+  initThemeToggle();
  
   
 

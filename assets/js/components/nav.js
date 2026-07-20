@@ -39,3 +39,45 @@ export function initHeaderScrollShadow() {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }
+
+export async function initLayout() {
+  const sidebarTarget = document.getElementById('sidebar-slot');
+  const topbarTarget = document.getElementById('topbar-slot');
+
+  const injectPartial = async (target, fileName) => {
+    if (!target) return;
+
+    try {
+      const url = new URL(`../layout/${fileName}`, window.location.href);
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error(`Não foi possível carregar ${fileName}`);
+      }
+
+      target.innerHTML = await response.text();
+    } catch (error) {
+      console.error(error);
+      target.innerHTML = '<p class="layout-error">Não foi possível carregar o layout.</p>';
+    }
+  };
+
+  await injectPartial(sidebarTarget, 'sidebar.html');
+  await injectPartial(topbarTarget, 'topbar.html');
+}
+
+export function closeSidebar() {
+  document.querySelector('.sidebar')?.classList.remove('is-open');
+}
+
+export function toggleSidebar() {
+  document.querySelector('.sidebar')?.classList.toggle('is-open');
+}
+
+export function toggleNotifs() {
+  document.querySelector('.tb-notif-dot')?.classList.toggle('is-active');
+}
+
+export function doLogout() {
+  window.location.href = '../../../index.html';
+}

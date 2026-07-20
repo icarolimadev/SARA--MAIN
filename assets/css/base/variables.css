@@ -43,7 +43,7 @@
 
 /* ============== cores das telas de auth ============== */
 :root{
-  --bg-image: url('../../../assets/images/bg.jpg'); /* TROQUE AQUI a imagem de fundo */
+  --bg-image: url('../../../assets/images/bg.jpg '); /* TROQUE AQUI a imagem de fundo */
   --green-500: #22c55e;
   --green-600: #16a34a;
   --green-700: #15803d;
@@ -60,3 +60,56 @@
 }
 
 *{ box-sizing: border-box; }
+
+
+
+
+
+/* ============================================
+   COLE ESTE BLOCO NO FINAL DO SEU variables.css
+   Variáveis novas usadas pelo Dashboard (sidebar/topbar)
+   Se algum nome de variável já existir no seu arquivo,
+   me avise para ajustarmos e evitar duplicidade.
+   ============================================ */
+
+:root {
+  /* Cores principais */
+  --color-primary: #1f7a4c;
+  --color-primary-dark: #145c38;
+  --color-primary-light: #e5f5ec;
+
+  /* Cores de apoio (ícones dos cards) */
+  --color-accent-orange: #ea7317;
+  --color-accent-orange-light: #fdeee1;
+  --color-accent-blue: #2563eb;
+  --color-accent-blue-light: #dbeafe;
+  --color-accent-red: #dc2626;
+  --color-accent-red-light: #fde2e2;
+
+  /* Texto e fundo */
+  --color-text-main: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-bg-page: #f7f8fa;
+  --color-bg-card: #ffffff;
+
+  /* Tipografia */
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --sidebar-width: 250px;
+  --topbar-height: 72px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* Tema escuro (ativado via JS: document.documentElement.setAttribute('data-theme','dark')) */
+[data-theme="dark"] {
+  --color-bg-page: #111827;
+  --color-bg-card: #1f2937;
+  --color-border: #374151;
+  --color-text-main: #f3f4f6;
+  --color-text-muted: #9ca3af;
+  --color-primary-light: #163a2a;
+}

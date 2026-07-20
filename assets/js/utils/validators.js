@@ -3,9 +3,11 @@ export function initvalidators() {
     const senha = document.querySelector("#login-senha");
     const submitBtn = document.querySelector("#login-btn");
     const errorMsg = document.querySelector("#msg");
+    
 
     submitBtn.addEventListener("click", (e) => {
         e.preventDefault();
+        window.location.href = "../nutri/Dashboard.html";
 
         const emailValue = email.value;
         const senhaValue = senha.value;
@@ -18,6 +20,7 @@ export function initvalidators() {
                 errorMsg.classList.remove("error");
             }, 3000);
             return;
+
         }
         // Aqui você pode adicionar mais validações, como verificar o formato do e-mail ou a força da senha.
     });

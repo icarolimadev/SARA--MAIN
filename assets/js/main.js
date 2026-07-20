@@ -8,7 +8,7 @@
    projeto inteiro.
    ============================================ */
 
-import { initNav, initHeaderScrollShadow } from './components/nav.js';
+import { initNav, initHeaderScrollShadow, initLayout } from './components/nav.js';
 import { initScrollReveal } from './components/scrollReveal.js';
 import { initBackToTop } from './components/backToTop.js';
 import { initSmoothScroll } from './components/smoothScroll.js';
@@ -33,6 +33,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initViewNavigation();
   initPasswordToggle();
   initToggleGroups();
+  initLayout();
+ 
   
 
   // Comportamentos específicos desta página.

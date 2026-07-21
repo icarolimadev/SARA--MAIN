@@ -5,8 +5,7 @@
    Assim não precisamos escrever "is-active" na mão
    em cada página nova que criarmos depois.
    ============================================ */
-
-document.addEventListener('DOMContentLoaded', () => {
+export function initnavsidebar(){
   const links = document.querySelectorAll('.sidebar__link');
   const paginaAtual = window.location.pathname.split('/').pop();
 
@@ -18,5 +17,5 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       link.classList.remove('is-active');
     }
-  });
-});
+  
+  })};

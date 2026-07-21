@@ -5,7 +5,6 @@
    mesmo depois de fechar o navegador.
    ============================================ */
 export function initThemeToggle(){
-    console.log ("foi chamada ")
 const initThemeToggle = 'sara_tema';
 
 function aplicarTemaSalvo() {
@@ -30,8 +29,8 @@ function alternarTema() {
 aplicarTemaSalvo();
 
   const botaoTema = document.getElementById('botao-tema');
-  console.log ("foi chamado ")
+ 
   if (botaoTema) {
     botaoTema.addEventListener('click', alternarTema);
-    console.log ("foi chamado ")
+  
   }}

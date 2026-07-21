@@ -20,6 +20,7 @@ import { initPasswordToggle } from './components/passwordToggle.js';
 import { initToggleGroups } from './components/toggleGroups.js';
 import { initThemeToggle } from './components/ThemeToggle.js';
 import { initAuthPage } from './pages/auth.js';
+import { initnavsidebar } from './components/Sidebar.js';
 
 
 
@@ -37,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initToggleGroups();
   initLayout();
   initThemeToggle();
+  initnavsidebar();
  
   
 

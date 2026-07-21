@@ -21,7 +21,7 @@ import { initToggleGroups } from './components/toggleGroups.js';
 import { initThemeToggle } from './components/ThemeToggle.js';
 import { initAuthPage } from './pages/auth.js';
 import { initnavsidebar } from './components/Sidebar.js';
-
+import { initlayout } from './components/layoutLoader.js';
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLayout();
   initThemeToggle();
   initnavsidebar();
- 
+  initlayout();
   
 
   // Comportamentos específicos desta página.

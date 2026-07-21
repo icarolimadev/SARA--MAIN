@@ -28,9 +28,9 @@ function alternarTema() {
 
 aplicarTemaSalvo();
 
+document.addEventListener('layoutCarregado', () => {
   const botaoTema = document.getElementById('botao-tema');
- 
   if (botaoTema) {
     botaoTema.addEventListener('click', alternarTema);
-  
-  }}
+  }
+});}

@@ -17,5 +17,5 @@ export function initnavsidebar(){
     } else {
       link.classList.remove('is-active');
     }
-  
+
   })};

@@ -8,7 +8,7 @@
    projeto inteiro.
    ============================================ */
 
-import { initNav, initHeaderScrollShadow, initLayout } from './components/nav.js';
+import { initNav, initHeaderScrollShadow } from './components/nav.js';
 import { initScrollReveal } from './components/scrollReveal.js';
 import { initBackToTop } from './components/backToTop.js';
 import { initSmoothScroll } from './components/smoothScroll.js';
@@ -20,8 +20,8 @@ import { initPasswordToggle } from './components/passwordToggle.js';
 import { initToggleGroups } from './components/toggleGroups.js';
 import { initThemeToggle } from './components/ThemeToggle.js';
 import { initAuthPage } from './pages/auth.js';
-import { initnavsidebar } from './components/Sidebar.js';
 import { initlayout } from './components/layoutLoader.js';
+import { initSpaNavigation } from './components/spaNavigation.js';
 
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -36,10 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initViewNavigation();
   initPasswordToggle();
   initToggleGroups();
-  initLayout();
   initThemeToggle();
-  initnavsidebar();
   initlayout();
+  initSpaNavigation();
   
 
   // Comportamentos específicos desta página.

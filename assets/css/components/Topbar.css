@@ -20,7 +20,7 @@
   height: 38px;
   border-radius: 50%;
   border: none;
-  background: transparent;
+  background: transparent;  
   display: flex;
   align-items: center;
   justify-content: center;
@@ -63,13 +63,13 @@
 }
 
 .topbar__user-name {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 580;
   color: var(--color-text-main);
 }
 
 .topbar__user-role {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--color-text-muted);
 }
 

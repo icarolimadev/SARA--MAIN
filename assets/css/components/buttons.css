@@ -16,7 +16,7 @@
   font-size: 0.95rem;
   border: 1.5px solid transparent;
   transition: transform var(--transition), box-shadow var(--transition),
-    background var(--transition), color var(--transition), border-color var(--transition);
+  background var(--transition), color var(--transition), border-color var(--transition);
   white-space: nowrap;
 }
 .btn:hover { transform: translateY(-2px); }
@@ -79,9 +79,9 @@
   height: 48px;
   padding: 0 18px;
   border-radius: 12px;
-  border: 1px solid var(--input-border);
-  background: var(--input-bg);
-  color: var(--text-primary);
+  border: 1px solid var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -89,7 +89,9 @@
   white-space: nowrap;
   transition: all .15s ease;
 }
-.btn-secondary:hover{ background: rgba(255,255,255,0.11); border-color: rgba(255,255,255,0.22); }
+.btn-secondary:hover{
+  background-color: var(--color-primary-light);
+}
 .btn-secondary svg{ width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 .btn-row{ display: flex; gap: 12px; }
@@ -102,3 +104,4 @@
 .back-row{ text-align: center; margin-top: 10px; }
 .back-row .link{ display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .back-row .link svg{ width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+

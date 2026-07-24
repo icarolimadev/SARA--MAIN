@@ -66,13 +66,12 @@
 
 
 /* ============================================
-   COLE ESTE BLOCO NO FINAL DO SEU variables.css
-   Variáveis novas usadas pelo Dashboard (sidebar/topbar)
-   Se algum nome de variável já existir no seu arquivo,
-   me avise para ajustarmos e evitar duplicidade.
+   VARIÁVEIS DO DASHBOARD / ÁREA INTERNA
+   Mantidas no escopo do corpo da área interna para não
+   contaminar a landing page e a tela de auth.
    ============================================ */
 
-:root {
+body.app-page {
   /* Cores principais */
   --color-primary: #1f7a4c;
   --color-primary-dark: #145c38;
@@ -93,19 +92,35 @@
   --color-bg-page: #f7f8fa;
   --color-bg-card: #ffffff;
 
+  /* Refeições */
+  --meal-lunch: #198754;
+  --meal-lunch-bg: #EAF7F0;
+
+  --meal-breakfast: #F4B400;
+  --meal-breakfast-bg: #FFF8E6;
+
+  --meal-snack: #F28C28;
+  --meal-snack-bg: #FFF2E8;
+
+  --meal-dinner: #2A9D8F;
+  --meal-dinner-bg: #EDF7F8;
+
+  --meal-supper: #6B9080;
+  --meal-supper-bg: #F4F7F5;
+
   /* Tipografia */
   --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Layout */
   --sidebar-width: 250px;
   --topbar-height: 72px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --radius-md-app: 10px;
+  --radius-lg-app: 14px;
+  --shadow-card-app: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
 }
 
-/* Tema escuro (ativado via JS: document.documentElement.setAttribute('data-theme','dark')) */
-[data-theme="dark"] {
+/* Tema escuro da área interna (ativado via JS em document.documentElement) */
+[data-theme="dark"] body.app-page {
   --color-bg-page: #111827;
   --color-bg-card: #1f2937;
   --color-border: #374151;

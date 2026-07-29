@@ -1,0 +1,58 @@
+
+.tickets-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* ============================ CABEÇALHO ================================ */
+
+.tickets-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tickets-header_title {
+  margin:0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-main, #1f2937);
+}
+
+.tickets-header_subtitle {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #6b7280);
+}
+
+.tickets-header__{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ============================ FILTROS =================================== */
+
+
+.tickets-filterbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--color-bg-card, #ffffff);
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-md, 10px);
+  padding: 12px 16px;
+  width: 100%;
+}
+
+.tickets-filterbar__selects {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}

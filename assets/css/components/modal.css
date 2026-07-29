@@ -1,0 +1,160 @@
+/*
+  assets/css/components/modal.css
+  ---------------------------------------------------------------------------
+  Componente genérico de MODAL. Reutilizável por qualquer modal do sistema
+  (não só o de refeição) — por isso mora em components/, junto de card.css,
+  buttons.css, etc, e não em pages/.
+
+  Atualizado para usar as variáveis REAIS do seu variables.css:
+    --color-bg-card, --color-bg-page, --color-text-main, --color-text-muted,
+    --color-border, --radius-md, --radius-lg, --font-main.
+
+  Uma variável nova: --shadow-modal. Seu --shadow-card (0 1px 3px...) é uma
+  sombra "achatada" pensada pra card de dashboard, fraca demais pra elevar um
+  modal por cima da tela toda. Por isso defini uma sombra própria aqui, só
+  para este componente — não sobrescrevi --shadow-card.
+*/
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: var(--font-main, "Inter", sans-serif);
+}
+
+/* Enquanto o JS não tirar o atributo "hidden", o modal fica fora da renderização */
+.modal[hidden] {
+  display: none;
+}
+
+.modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 33, 24, 0.55); /* baseado no --green-deep, com transparência */
+  backdrop-filter: blur(2px);
+}
+
+.modal__dialog {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: var(--color-bg-card, #ffffff);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--shadow-modal, 0 20px 45px -15px rgba(11, 33, 24, 0.35));
+  display: flex;
+  flex-direction: column;
+}
+
+/* O modal de formulário é mais largo por causa da coluna do Painel Nutricional */
+.modal__dialog--form {
+  max-width: 900px;
+}
+
+.modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+  position: sticky;
+  top: 0;
+  background: var(--color-bg-card, #ffffff);
+  border-radius: var(--radius-lg, 14px) var(--radius-lg, 14px) 0 0;
+}
+
+.modal__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-main, #1f2937);
+}
+
+.modal__title-sep {
+  color: var(--color-text-muted, #6b7280);
+}
+
+.modal__title-day {
+  font-weight: 600;
+}
+
+.modal__title-date {
+  font-weight: 400;
+  color: var(--color-text-muted, #6b7280);
+}
+
+.modal__subtitle {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted, #6b7280);
+}
+
+.modal__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md, 10px);
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted, #6b7280);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.modal__close:hover {
+  background: var(--color-bg-page, #f7f8fa);
+}
+
+.modal__close .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.modal__body {
+  padding: 24px;
+}
+
+/* Corpo em 2 colunas: formulário à esquerda, painel nutricional à direita */
+.modal__body--split {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 24px;
+  align-items: start;
+}
+
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-border, #e5e7eb);
+  position: sticky;
+  bottom: 0;
+  background: var(--color-bg-card, #ffffff);
+  border-radius: 0 0 var(--radius-lg, 14px) var(--radius-lg, 14px);
+}
+
+/* --------------------------- Responsivo --------------------------------- */
+@media (max-width: 720px) {
+  .modal__body--split {
+    grid-template-columns: 1fr;
+  }
+}

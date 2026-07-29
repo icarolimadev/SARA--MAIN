@@ -13,6 +13,10 @@ const rotas = {
   cardapio: {
     arquivo: '../nutri/cardapio.html',
     modulo: '../pages/cardapio.js'
+  },
+  tickets: {
+    arquivo: '../nutri/tickets.html',
+    modulo: '../pages/tickets.js',
   }
 };
 
@@ -79,8 +83,8 @@ async function carregarRota(rota, atualizarHistorico = true) {
   }
 }
 
-export function initSpaNavigation() {
-  const iniciar = () => {
+export function initSpaNavigation(){
+  const iniciar = () => { 
     const rotaInicial = window.location.hash.slice(1) || 'dashboard';
     carregarRota(rotas[rotaInicial] ? rotaInicial : 'dashboard', false);
 

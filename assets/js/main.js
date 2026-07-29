@@ -24,6 +24,9 @@ import { initlayout } from './components/layoutLoader.js';
 import { initSpaNavigation } from './components/spaNavigation.js';
 
 
+
+
+
 document.addEventListener('DOMContentLoaded', () => {
   // Comportamentos globais (rodam em qualquer página)
   initNav();
@@ -39,6 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initlayout();
   initSpaNavigation();
+
+ 
   
 
   // Comportamentos específicos desta página.

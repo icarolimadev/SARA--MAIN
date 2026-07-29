@@ -12,18 +12,6 @@
     --color-accent-orange*, --gold*.
 */
 
-
-
-.cardapio-page {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  font-family: var(--font-main, "Inter", sans-serif);
-  width: 100%;
-  max-width: 1622px;
-  margin: 0 auto;
-}
-
 .cardapio-page__inner {
   display: flex;
   flex-direction: column;
@@ -207,15 +195,17 @@
 
 .meal-card__macros {
   font-size: 0.72rem;
-  color: var(--color-text-muted, #4b5563);
+  color: var(--color-text-main);
   padding-left: 14px; /* alinha com o texto do título, depois da bolinha */
 }
 
 /*
   Cores de fundo por tipo de refeição*/
-.meal-card--almoco {
+.meal-card--almoco  {
   background: var(--color-primary-light);
   color: var(--color-primary-dark);
+
+  
 }
 
 .meal-card--cafe {
@@ -224,7 +214,12 @@
 }
 
 .meal-card--lanche {
-  background: var(--color-primary-light);
+  background: var(--meal-supper);
+  color: var(--color-primary-dark);
+}
+
+.meal-card--jantar {
+  background: var(--meal-lunch);
   color: var(--color-primary-dark);
 }
 

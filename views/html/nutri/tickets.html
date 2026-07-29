@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerir tickets - SARA</title>
+    <link rel="stylesheet" href="../../../assets/css/main.css">
+</head>
+<body class="app-page">
+
+   <div class="app-layout"></div>
+  <div id="sidebar-placeholder"></div>
+
+  <div class="main-content">
+    <div id="topbar-placeholder"></div> 
+<main id="gerirTickets" class="dashboard-content" data-page="tickets">
+
+<!-- ===================== CABEÇALHO DA PÁGINA ===================== -->
+
+
+<selection class="tickets-page">
+  <header class="tickets-header">
+
+    <div class="tickets-header_text">
+      <h1 class="tickets-header_titlt">tickets</h1>
+      <p class="tickets-header_subtitle">Gerencie os tickets dos alunos</p>
+    </div>
+
+    <div class="tickets-header__">
+      <button type="button" class="btn-secondary" id="btn-novarefeicao">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Nova Refeição
+      </button>
+    </div>
+  </header>
+
+ <!-- ===================== BARRA DE FILTROS ===================== -->
+<div class="tickets-filterbar">
+  <button type="button" class="btn btn-secondary cardapio-filterbar__toggle">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 5h16M7 12h10M10 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Filtros
+    </button>
+
+<div class="tickets-filterbar__selects">
+
+  <div class="select-field">
+       <select id="filtroMes-tickets" name="filtroMes">
+          <option value="" selected disabled>Mês</option>
+          <option value="1">Janeiro</option>
+          <option value="2">Fevereiro</option>
+          <option value="3">Março</option>
+          <option value="4">Abril</option>
+          <option value="5">Maio</option>
+          <option value="6">Junho</option>
+          <option value="7">Julho</option>
+          <option value="8">Agosto</option>
+          <option value="9">Setembro</option>
+          <option value="10">Outubro</option>
+          <option value="11">Novembro</option>
+          <option value="12">Dezembro</option>
+        </select>
+        <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+ 
+      <div class="select-field">
+        <select id="filtroAno-tickets" name="filtroAno">
+          <option value="" selected disabled>Ano</option>
+          <option value="2026">2026</option>
+        </select>
+        <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+ 
+      <div class="select-field">
+        <select id="filtroTurma-tickets" name="filtroTurma">
+          <option value="" selected disabled>Turma</option>
+          <option value="todas">Todas</option>
+          <option value="1ano">1 ano</option>
+           <option value="2ano">2 ano</option>
+          <option value="3ano">3 ano</option>
+        </select>
+        <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+ 
+      <div class="select-field">
+        <select id="filtroCurso-tickets" name="filtroCurso">
+          <option value="" selected disabled>Curso</option>
+          <option value="todos">Todos</option>
+          <option value="redes">redes de computadores</option>
+          <option value="agro">agropecuaria</option>
+        </select>
+        <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+ 
+      </div>
+    </div>
+ 
+
+<!-- ===================== SEMANA / GRADE DE REFEIÇÕES ===================== -->
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</selection>
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+
+
+
+<script type="module" src="../../../assets/js/main.js"></script>
+</body>
+</html>
+

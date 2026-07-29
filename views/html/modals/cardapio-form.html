@@ -1,0 +1,288 @@
+<!--
+  views/html/modals/refeicao-form-modal.html
+  Modal de FORMULÁRIO — usado tanto para CRIAR quanto para EDITAR uma refeição.
+
+  Como reaproveitar pra edição (sugestão, a lógica de JS é sua):
+    1. No JS, ao clicar em "Editar" (modal de detalhe), preencha os inputs
+       aqui com os dados da refeição clicada.
+    2. Troque o texto de #formModalTitulo para "Editar Refeição" e o de
+       #formModalSubtitulo se quiser.
+    3. Marque o modal com data-mode="edit" (por padrão está "create"),
+       assim seu JS sabe se deve fazer um POST (criar) ou PUT (editar)
+       quando o form for enviado.
+    4. O botão "Concluir" é type="submit" ligado ao <form id="formRefeicao">
+       via atributo form="formRefeicao" — assim ele fica no rodapé do modal
+       mas ainda dispara o submit do formulário certo.
+-->
+<main id="page-content" class="dashboard-content" data-page="cardapio-form">
+
+
+<div class="modal" id="modal_refeicao_form" data-mode="create" hidden>
+  <div class="modal__overlay" id="overlay_modal"></div>
+
+  <div class="modal__dialog modal__dialog--form" role="dialog" aria-modal="true" aria-labelledby="formModalTitulo">
+
+    <header class="modal__header" id="header-refeiçao">
+      <div class="modal__header-text">
+        <h2 class="modal__title" id="formModalTitulo">Nova Refeição</h2>
+        <p class="modal__subtitle" id="formModalSubtitulo">Preencha os dados nutricionais da refeição</p>
+      </div>
+      <button type="button" class="modal__close" id="close_modal" aria-label="Fechar">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="modal__body modal__body--split">
+
+      <!-- ===================== FORMULÁRIO ===================== -->
+      <form class="meal-form" id="formRefeicao">
+
+        <fieldset class="meal-form__section">
+          <legend class="meal-form__section-title">Informações Gerais</legend>
+
+          <div class="meal-form__grid meal-form__grid--2">
+            <div class="form-group">
+              <label for="formDiaSemana">Dia da semana</label>
+              <div class="select-field">
+                <select id="formDiaSemana" name="diaSemana" required>
+                  <option value="" selected disabled>Selecionar dia</option>
+                  <option value="segunda">Segunda-feira</option>
+                  <option value="terca">Terça-feira</option>
+                  <option value="quarta">Quarta-feira</option>
+                  <option value="quinta">Quinta-feira</option>
+                  <option value="sexta">Sexta-feira</option>
+                  <option value="sabado">Sábado</option>
+                </select>
+                <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="formTipoRefeicao">Tipo de refeição</label>
+              <div class="select-field">
+                <select id="formTipoRefeicao" name="tipoRefeicao" required>
+                  <option value="" selected disabled>Selecionar tipo</option>
+                  <option value="cafe">Café da manhã</option>
+                  <option value="almoco">Almoço</option>
+                  <option value="lanche">Lanche da tarde</option>
+                  <option value="lanche">lanche da noite</option>
+                </select>
+                <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- PROTEÍNA -->
+        <fieldset class="meal-form__section" data-componente="proteina">
+          <legend class="meal-form__section-title">
+            <span class="badge badge--proteina">PROTEÍNA</span>
+          </legend>
+
+          <div class="form-group">
+            <label for="proteinaNome">Nome</label>
+            <input type="text" id="proteinaNome" name="proteinaNome" placeholder="Ex: Frango Grelhado">
+          </div>
+
+          <div class="meal-form__grid meal-form__grid--2">
+            <div class="form-group">
+              <label for="proteinaCarb">Carboidratos (g)</label>
+              <input type="number" id="proteinaCarb" name="proteinaCarb" min="0" step="0.1" placeholder="0" data-macro="carb" data-componente="proteina">
+            </div>
+            <div class="form-group">
+              <label for="proteinaProt">Proteínas (g)</label>
+              <input type="number" id="proteinaProt" name="proteinaProt" min="0" step="0.1" placeholder="0" data-macro="prot" data-componente="proteina">
+            </div>
+            <div class="form-group">
+              <label for="proteinaLip">Lipídios (g)</label>
+              <input type="number" id="proteinaLip" name="proteinaLip" min="0" step="0.1" placeholder="0" data-macro="lip" data-componente="proteina">
+            </div>
+            <div class="form-group">
+              <label for="proteinaKcal">Calorias (kcal)</label>
+              <input type="number" id="proteinaKcal" name="proteinaKcal" min="0" step="1" placeholder="0" data-macro="kcal" data-componente="proteina">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ACOMPANHAMENTOS -->
+        <fieldset class="meal-form__section" data-componente="acompanhamentos">
+          <legend class="meal-form__section-title">
+            <span class="badge badge--acompanhamentos">ACOMPANHAMENTOS</span>
+          </legend>
+
+          <div class="form-group">
+            <label for="acompanhamentosNome">Nome</label>
+            <input type="text" id="acompanhamentosNome" name="acompanhamentosNome" placeholder="Ex: Frango Grelhado">
+          </div>
+
+          <div class="meal-form__grid meal-form__grid--2">
+            <div class="form-group">
+              <label for="acompanhamentosCarb">Carboidratos (g)</label>
+              <input type="number" id="acompanhamentosCarb" name="acompanhamentosCarb" min="0" step="0.1" placeholder="0" data-macro="carb" data-componente="acompanhamentos">
+            </div>
+            <div class="form-group">
+              <label for="acompanhamentosProt">Proteínas (g)</label>
+              <input type="number" id="acompanhamentosProt" name="acompanhamentosProt" min="0" step="0.1" placeholder="0" data-macro="prot" data-componente="acompanhamentos">
+            </div>
+            <div class="form-group">
+              <label for="acompanhamentosLip">Lipídios (g)</label>
+              <input type="number" id="acompanhamentosLip" name="acompanhamentosLip" min="0" step="0.1" placeholder="0" data-macro="lip" data-componente="acompanhamentos">
+            </div>
+            <div class="form-group">
+              <label for="acompanhamentosKcal">Calorias (kcal)</label>
+              <input type="number" id="acompanhamentosKcal" name="acompanhamentosKcal" min="0" step="1" placeholder="0" data-macro="kcal" data-componente="acompanhamentos">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- FRUTA -->
+        <fieldset class="meal-form__section" data-componente="fruta">
+          <legend class="meal-form__section-title">
+            <span class="badge badge--fruta">FRUTA</span>
+          </legend>
+
+          <div class="form-group">
+            <label for="frutaNome">Nome</label>
+            <input type="text" id="frutaNome" name="frutaNome" placeholder="Ex: Melancia">
+          </div>
+
+          <div class="meal-form__grid meal-form__grid--2">
+            <div class="form-group">
+              <label for="frutaCarb">Carboidratos (g)</label>
+              <input type="number" id="frutaCarb" name="frutaCarb" min="0" step="0.1" placeholder="0" data-macro="carb" data-componente="fruta">
+            </div>
+            <div class="form-group">
+              <label for="frutaProt">Proteínas (g)</label>
+              <input type="number" id="frutaProt" name="frutaProt" min="0" step="0.1" placeholder="0" data-macro="prot" data-componente="fruta">
+            </div>
+            <div class="form-group">
+              <label for="frutaLip">Lipídios (g)</label>
+              <input type="number" id="frutaLip" name="frutaLip" min="0" step="0.1" placeholder="0" data-macro="lip" data-componente="fruta">
+            </div>
+            <div class="form-group">
+              <label for="frutaKcal">Calorias (kcal)</label>
+              <input type="number" id="frutaKcal" name="frutaKcal" min="0" step="1" placeholder="0" data-macro="kcal" data-componente="fruta">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- BEBIDA -->
+        <fieldset class="meal-form__section" data-componente="bebida">
+          <legend class="meal-form__section-title">
+            <span class="badge badge--bebida">BEBIDA</span>
+          </legend>
+
+          <div class="form-group">
+            <label for="bebidaNome">Nome</label>
+            <input type="text" id="bebidaNome" name="bebidaNome" placeholder="Ex: Suco de Laranja Natural">
+          </div>
+
+          <div class="meal-form__grid meal-form__grid--2">
+            <div class="form-group">
+              <label for="bebidaCarb">Carboidratos (g)</label>
+              <input type="number" id="bebidaCarb" name="bebidaCarb" min="0" step="0.1" placeholder="0" data-macro="carb" data-componente="bebida">
+            </div>
+            <div class="form-group">
+              <label for="bebidaProt">Proteínas (g)</label>
+              <input type="number" id="bebidaProt" name="bebidaProt" min="0" step="0.1" placeholder="0" data-macro="prot" data-componente="bebida">
+            </div>
+            <div class="form-group">
+              <label for="bebidaLip">Lipídios (g)</label>
+              <input type="number" id="bebidaLip" name="bebidaLip" min="0" step="0.1" placeholder="0" data-macro="lip" data-componente="bebida">
+            </div>
+            <div class="form-group">
+              <label for="bebidaKcal">Calorias (kcal)</label>
+              <input type="number" id="bebidaKcal" name="bebidaKcal" min="0" step="1" placeholder="0" data-macro="kcal" data-componente="bebida">
+            </div>
+          </div>
+        </fieldset>
+
+      </form>
+
+      <!-- ===================== PAINEL NUTRICIONAL (lateral) ===================== -->
+      <aside class="nutrition-panel">
+        <h3 class="nutrition-panel__title">PAINEL NUTRICIONAL</h3>
+
+        <ul class="nutrition-panel__list">
+          <li class="nutrition-panel__row">
+            <span class="nutrition-dot nutrition-dot--carb"></span>
+            <span class="nutrition-panel__label">Carboidratos</span>
+            <span class="nutrition-panel__value" data-total="carb">0.0<small>g</small></span>
+          </li>
+          <li class="nutrition-panel__row">
+            <span class="nutrition-dot nutrition-dot--prot"></span>
+            <span class="nutrition-panel__label">Proteínas</span>
+            <span class="nutrition-panel__value" data-total="prot">0.0<small>g</small></span>
+          </li>
+          <li class="nutrition-panel__row">
+            <span class="nutrition-dot nutrition-dot--lip"></span>
+            <span class="nutrition-panel__label">Lipídios</span>
+            <span class="nutrition-panel__value" data-total="lip">0.0<small>g</small></span>
+          </li>
+          <li class="nutrition-panel__row">
+            <span class="nutrition-dot nutrition-dot--kcal"></span>
+            <span class="nutrition-panel__label">Calorias</span>
+            <span class="nutrition-panel__value" data-total="kcal">0.0<small>kcal</small></span>
+          </li>
+        </ul>
+
+        <div class="nutrition-panel__distribution">
+          <h4 class="nutrition-panel__subtitle">Distribuição</h4>
+
+          <div class="distribution-row">
+            <span class="distribution-row__label">Carboidratos</span>
+            <span class="distribution-row__value" data-dist="carb">0.0g</span>
+          </div>
+          <div class="distribution-bar">
+            <span class="distribution-bar__fill distribution-bar__fill--carb" style="--bar-percent:0"></span>
+          </div>
+
+          <div class="distribution-row">
+            <span class="distribution-row__label">Proteínas</span>
+            <span class="distribution-row__value" data-dist="prot">0.0g</span>
+          </div>
+          <div class="distribution-bar">
+            <span class="distribution-bar__fill distribution-bar__fill--prot" style="--bar-percent:0"></span>
+          </div>
+
+          <div class="distribution-row">
+            <span class="distribution-row__label">Lipídios</span>
+            <span class="distribution-row__value" data-dist="lip">0.0g</span>
+          </div>
+          <div class="distribution-bar">
+            <span class="distribution-bar__fill distribution-bar__fill--lip" style="--bar-percent:0"></span>
+          </div>
+        </div>
+
+        <div class="nutrition-rings nutrition-rings--compact">
+          <div class="nutrition-ring nutrition-ring--carb" style="--ring-percent:0">
+            <span class="nutrition-ring__percent">0%</span>
+          </div>
+          <div class="nutrition-ring nutrition-ring--prot" style="--ring-percent:0">
+            <span class="nutrition-ring__percent">0%</span>
+          </div>
+          <div class="nutrition-ring nutrition-ring--lip" style="--ring-percent:0">
+            <span class="nutrition-ring__percent">0%</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <footer class="modal__footer">
+      <button type="button" class="btn-app btn-app--outline">Cancelar</button>
+      <button type="submit" form="formRefeicao" class="btn-app btn-app--primary">Concluir</button>
+    </footer>
+
+  </div>
+</div>
+
+
+
+</main>

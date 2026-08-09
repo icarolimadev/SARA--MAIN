@@ -1,16 +1,25 @@
-export function initformrefeicao(){
-    console.log ('foi chamado')
+export function enter(container) {
+  const controller = new AbortController();
+  const botao = container.querySelector('#gerirCardapio');
+
+  botao?.addEventListener('click', () => {
+    console.log('areá das refeicoes');
+  }, 
+  
+  
+  
+  
 function abrirModal(modal_refeicao_form) {
   const modal = document.getElementById(modal_refeicao_form);
   if (!modal) return;
   modal.hidden = false;
-}
+},
 
 function fecharModal(modal_refeicao_form) {
   const modal = document.getElementById(modal_refeicao_form);
   if (!modal) return;
   modal.hidden = true;
-}
+},
 
 function configurarFechamentoDoModal(modal_refeicao_form) {
   const modal = document.getElementById(modal_refeicao_form);
@@ -27,4 +36,25 @@ function configurarFechamentoDoModal(modal_refeicao_form) {
       fecharModal(modal_refeicao_form);
     }
   });
-}}
+},
+  
+
+
+
+
+
+  {
+    signal: controller.signal
+  });
+
+  return () => {
+    controller.abort();
+  };
+}
+
+
+
+
+
+
+

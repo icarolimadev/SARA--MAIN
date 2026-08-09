@@ -43,7 +43,7 @@
 
 /* ============== cores das telas de auth ============== */
 :root{
-  --bg-image: url('../../../assets/images/bg.jpg '); /* TROQUE AQUI a imagem de fundo */
+  --bg-image: url('../../../assets/images/redes3.jpeg '); /* TROQUE AQUI a imagem de fundo */
   --green-500: #22c55e;
   --green-600: #16a34a;
   --green-700: #15803d;
@@ -128,4 +128,15 @@ body.app-page {
   --color-text-main: #f3f4f6;
   --color-text-muted: #9ca3af;
   --color-primary-light: #163a2a;
+}
+
+
+:root {
+  --ifce-green: #2E7D32;
+  --ifce-green-light: #E8F5E9;
+
+  --ifce-red: #C62828;
+  --ifce-red-light: #FFEBEE;
+
+  --ifce-dark: #1B5E20;
 }

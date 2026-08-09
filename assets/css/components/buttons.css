@@ -105,3 +105,20 @@
 .back-row .link{ display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .back-row .link svg{ width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
 
+/* ============== BUTTON DE REVISAR DADOS DA TELA DE USUARIOS ============== */
+.btn-app--review {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: var(--radius-md-app);
+
+  color: var(--ifce-green-light);
+  background: var(--ifce-green);
+  border: 1px solid rgba(46, 125, 50, 0.15);
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+

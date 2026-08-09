@@ -22,17 +22,8 @@
   <header class="tickets-header">
 
     <div class="tickets-header_text">
-      <h1 class="tickets-header_titlt">tickets</h1>
-      <p class="tickets-header_subtitle">Gerencie os tickets dos alunos</p>
-    </div>
-
-    <div class="tickets-header__">
-      <button type="button" class="btn-secondary" id="btn-novarefeicao">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        Nova Refeição
-      </button>
+      <h1 class="tickets-header_title">Tickets</h1>
+      <p class="tickets-header_subtitle">Gerencie os tickets Gerados no Restaurante Estudantil do IFCE</p>
     </div>
   </header>
 
@@ -102,14 +93,111 @@
           <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
+
+      <div class="select-field">
+        <select id="filtrostatus-tickets" name="filtrostatus">
+          <option value="" selected disabled>status</option>
+          <option value="todos">Todos</option>
+          <option value="confirmado">resgatado</option>
+          <option value="cancelado">cancelado</option>
+          <option value="aguardando">aguardando</option>
+        </select>
+        <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
  
       </div>
     </div>
  
 
-<!-- ===================== SEMANA / GRADE DE REFEIÇÕES ===================== -->
+<!-- ===================== LISTA DE ALUNOS ===================== -->
+  
 
-</div>
+    <!-- Cabeçalho da seção -->
+    <div class="card__header">
+      <h2 class="card__title">Tickets Gerados</h2>
+    </div>
+
+    <!-- Wrapper com rolagem horizontal (protege o layout em telas pequenas) -->
+    <div class="table-wrapper">
+
+      <table class="table-app">
+
+        <!-- Cabeçalho das colunas -->  
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>curso</th>
+            <th>turma</th>
+            <th>ticket</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <!-- Corpo da tabela: cada <tr> representa um aluno -->
+        <!-- id="listaTickets" -> usado depois pelo JS para inserir/atualizar linhas -->
+        <tbody id="listaTickets">
+
+          <!-- data-id -> identifica o aluno para o JS (ex: abrir modal de revisão) -->
+          <tr data-id="1 ticket">
+            <td>icaro soares</td>
+            <td>redes de computadores</td>
+            <td>3 ano</td>
+            <td>RDC-24-106-0001</td>
+            <td><span class="badge badge--aguardando">Aguardando</span></td>
+            <td>
+              <!-- data-action="revisar" -> usado pelo JS para identificar o clique -->
+              <button type="button" class="btn-app--review" data-action="revisar" data-id="1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                </svg>
+                Revisar
+              </button>
+            </td>
+          </tr>
+
+          <tr data-id="2 ticket">
+            <td>Carla Mendes</td>
+            <td>agropecuaria</td>
+            <td>3 ano</td>
+            <td>AGRO-24-106-0002</td>
+            <td><span class="badge badge--resgatado">Resgatado</span></td>
+            <td>
+              <button type="button" class="btn-app--review"
+              data-action="revisar" data-id="2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                </svg>
+                Revisar
+              </button>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+
+    </div>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -123,22 +211,7 @@
 
 </selection>
 
-
-
-
-
-
-
-
-
-
-
-
 </main>
-
-
-
 <script type="module" src="../../../assets/js/main.js"></script>
 </body>
 </html>
-

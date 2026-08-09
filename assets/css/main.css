@@ -24,9 +24,11 @@
 @import url('components/checklist.css');
 @import url('components/Sidebar.css');
 @import url('components/Topbar.css');
+@import url('components/table.css');
 
 @import url('pages/landing.css');
 @import url('pages/auth.css');
 @import url('pages/Dashboard.css');
 @import url('pages/cardapio.css');
-@import url('pages/tickets.css')
+@import url('pages/usuarios.css');
+@import url('pages/tickets.css');

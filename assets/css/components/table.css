@@ -1,0 +1,42 @@
+/* =============================================
+   COMPONENTE: Tabela genérica (.table-app)
+   Usado em telas de listagem, ex: controle de usuários
+   ============================================= */
+
+/* Envolve a tabela e permite rolagem horizontal em telas pequenas,
+   sem quebrar o restante do layout da página */
+.table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+}
+
+/* Tabela base */
+.table-app {
+  width: 100%;
+  border-collapse: collapse; /* remove espaçamento duplicado entre bordas */
+  font-size: 0.9rem;
+}
+
+/* Cabeçalho das colunas (NOME, E-MAIL, CURSO...) */
+.table-app thead th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted); /* ajuste o nome se sua variável for diferente */
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Células do corpo da tabela */
+.table-app tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+/* Remove a borda inferior da última linha, evitando linha "sobrando" */
+.table-app tbody tr:last-child td {
+  border-bottom: none;
+}

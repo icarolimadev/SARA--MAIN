@@ -4,6 +4,9 @@
    somente o conteudo principal da tela.
    ============================================ */
 
+
+   // precisa add a rota do arquivo e modulo da pagina que sera carregada. O modulo deve exportar uma funcao enter() que sera chamada quando a pagina for carregada.
+
 const rotas = {
   // Nova pagina: adicione o HTML e o modulo com enter() nesta configuracao.
   dashboard: {
@@ -12,12 +15,20 @@ const rotas = {
   },
   cardapio: {
     arquivo: '../nutri/cardapio.html',
-    modulo: '../pages/cardapio.js'
+    modulo: '../pages/cardapio.js',
+  },
+  usuarios: {
+    arquivo: '../nutri/usuarios.html',
+    modulo: '../pages/usuarios.js',
   },
   tickets: {
     arquivo: '../nutri/tickets.html',
     modulo: '../pages/tickets.js',
-  }
+  },
+  desperdicio: {
+    arquivo: '../nutri/desperdicio.html',
+    modulo: '../pages/desperdicio.js',
+  },
 };
 
 let requisicaoAtual = 0;

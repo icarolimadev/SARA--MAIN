@@ -13,3 +13,41 @@
 }
 .readonly-box .left{ display: flex; align-items: center; gap: 8px; }
 .readonly-box svg.check{ width: 16px; height: 16px; stroke: var(--green-500); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+
+
+/* Modificadores de status usados na tabela de usuários */
+
+.badge--pendente {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge--aprovado {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.badge--recusado {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+
+
+/* Modificadores de status usados na tabela de tickets */
+
+.badge--aguardando {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge--resgatado {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.badge--cancelado {
+  background-color: #fee2e2;
+  color: #991b1b;
+}

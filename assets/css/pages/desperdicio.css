@@ -106,3 +106,25 @@
   margin-top: 2px;
 }
 
+
+
+/* ============================ TABELA DE REGISTROS ================================ */
+
+.card-card--registros {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);   /* NOVO: contorno fino cinza */
+  border-radius: var(--radius-md-app);      /* NOVO: cantos arredondados */
+}
+
+
+.card__header--registros {
+  padding: 20px 20px 0 20px;
+}
+
+.card__footer--registros {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+}

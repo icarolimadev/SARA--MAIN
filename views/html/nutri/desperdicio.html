@@ -86,9 +86,82 @@
             <div class="stat-card__label">Desperdicio mensal</div>
             <div class="stat-card__sublabel"> Dados mensais de desperdício</div>
           </div>
+          </section>
 
          
           <!-- ===================== TABELA DE REGISTROS ======================-->
+
+
+  <section class="card-card--registros" >
+
+  <header class="card__header card__header--registros">
+    <div>
+      <h2 class="card__title">Registros Recentes</h2>
+      <p class="card__subtitle" data-desperdicio="contador-registros">
+        1 registros encontrados
+      </p>
+    </div>
+  </header>
+
+  <!-- Este wrapper é quem cria a altura fixa + scroll -->
+  <div class="table-app__wrapper" data-desperdicio="tabela-wrapper">
+    <table class="table-app">
+      <thead class="table-app__head">
+        <tr>
+          <th>Data</th>
+          <th>Tipo</th>
+          <th>Alunos</th>
+          <th>Distribuído</th>
+          <th>Rejeito</th>
+          <th>Resto Ingestão</th>
+          <th>Aceitação</th>
+          <th>Valor Perdido</th>
+          <th>Famílias</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody data-desperdicio="tabela-corpo">
+        <!-- EXEMPLO — o JS vai gerar linhas assim -->
+        <tr data-id="1">
+          <td>08/08/2026</td>
+          <td><span class="badge badge--almoco">Almoço</span></td>
+          <td>348</td>
+          <td>243,6 kg</td>
+          <td class="text-danger">14,2 kg</td>
+          <td>229,4 kg</td>
+          <td class="text-danger">5.8%</td>
+          <td class="text-danger">R$ 92,13</td>
+          <td>382</td>
+          <td>
+            <button
+              type="button"
+              class="btn-registro--delete"
+              data-action="excluir"
+              data-id="1">
+              Excluir
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="card__footer card__footer--registros">
+    <p class="table-app__contador" data-desperdicio="contador-texto">
+      Mostrando 1–5 de 8 registros
+    </p>
+
+    <nav class="pagination-app" data-desperdicio="paginacao" aria-label="Paginação de registros">
+      <button type="button" class="pagination-app__nav" data-action="pagina-anterior" aria-label="Página anterior">&larr;</button>
+      <button type="button" class="pagination-app__btn pagination-app__btn--active" data-page-number="1">1</button>
+      <button type="button" class="pagination-app__btn" data-page-number="2">2</button>
+      <button type="button" class="pagination-app__nav" data-action="proxima-pagina" aria-label="Próxima página">&rarr;</button>
+    </nav>
+  </footer>
+
+  </section>
+
 
 
 

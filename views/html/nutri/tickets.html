@@ -114,95 +114,71 @@
 <!-- ===================== LISTA DE ALUNOS ===================== -->
   
 
-    <!-- Cabeçalho da seção -->
-    <div class="card__header">
+
+  <section class="card-card--tickets" >
+
+  <header class="card__header card__header--tickets">
+    <div>
       <h2 class="card__title">Tickets Gerados</h2>
+      <p class="card__subtitle" data-tickes="contador-registros">
+        1 ticket encontrado
+      </p>
     </div>
+  </header>
 
-    <!-- Wrapper com rolagem horizontal (protege o layout em telas pequenas) -->
-    <div class="table-wrapper">
+  <!-- Este wrapper é quem cria a altura fixa + scroll -->
+  <div class="table-app__wrapper" data-tickets="tabela-wrapper">
+    <table class="table-app">
+      <thead class="table-app__head">
+        <tr>
+          <th>nome</th>
+          <th>curso</th>
+          <th>turma</th>
+          <th>ticket</th>
+          <th>status</th>
+          <th>tipo</th>
+         
+          <th>Ações</th>
+        </tr>
+      </thead>
 
-      <table class="table-app">
+      <tbody data-tickets="tabela-corpo">
+        <!-- EXEMPLO — o JS vai gerar linhas assim -->
+        <tr data-id="1">
+          <td>antonio icaro</td>
+          <td><span class="badge badge--almoco">Redes de computadores</span></td>
+          <td>3 Ano</td>
+          <td>RDC-24-106-0001</td>
+          <td class="text-danger">cancelado</td>
+          <td>almoço</td>
+          <td>
+            <button
+              type="button"
+              class="btn-app--review"
+              data-action="revisar"
+              data-id="1">
+              revisar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-        <!-- Cabeçalho das colunas -->  
-        <thead>
-          <tr>
-            <th>Nome</th>
-            <th>curso</th>
-            <th>turma</th>
-            <th>ticket</th>
-            <th>Status</th>
-            <th>Ações</th>
-          </tr>
-        </thead>
+  <footer class="card__footer card__footer--tickets">
+    <p class="table-app__contador" data-tickets="contador-texto">
+      Mostrando 1–5 de 8 tickets
+    </p>
 
-        <!-- Corpo da tabela: cada <tr> representa um aluno -->
-        <!-- id="listaTickets" -> usado depois pelo JS para inserir/atualizar linhas -->
-        <tbody id="listaTickets">
+    <nav class="pagination-app" data-tickets="paginacao" aria-label="Paginação de registros">
+      <button type="button" class="pagination-app__nav" data-action="pagina-anterior" aria-label="Página anterior">&larr;</button>
+      <button type="button" class="pagination-app__btn pagination-app__btn--active" data-page-number="1">1</button>
+      <button type="button" class="pagination-app__btn" data-page-number="2">2</button>
+      <button type="button" class="pagination-app__nav" data-action="proxima-pagina" aria-label="Próxima página">&rarr;</button>
+    </nav>
+  </footer>
 
-          <!-- data-id -> identifica o aluno para o JS (ex: abrir modal de revisão) -->
-          <tr data-id="1 ticket">
-            <td>icaro soares</td>
-            <td>redes de computadores</td>
-            <td>3 ano</td>
-            <td>RDC-24-106-0001</td>
-            <td><span class="badge badge--aguardando">Aguardando</span></td>
-            <td>
-              <!-- data-action="revisar" -> usado pelo JS para identificar o clique -->
-              <button type="button" class="btn-app--review" data-action="revisar" data-id="1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                </svg>
-                Revisar
-              </button>
-            </td>
-          </tr>
-
-          <tr data-id="2 ticket">
-            <td>Carla Mendes</td>
-            <td>agropecuaria</td>
-            <td>3 ano</td>
-            <td>AGRO-24-106-0002</td>
-            <td><span class="badge badge--resgatado">Resgatado</span></td>
-            <td>
-              <button type="button" class="btn-app--review"
-              data-action="revisar" data-id="2">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                </svg>
-                Revisar
-              </button>
-            </td>
-          </tr>
-
-        </tbody>
-      </table>
-
-    </div>
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  </section>
 
 
 

@@ -25,6 +25,7 @@
 @import url('components/Sidebar.css');
 @import url('components/Topbar.css');
 @import url('components/table.css');
+@import url('components/pagination.css');
 
 @import url('pages/landing.css');
 @import url('pages/auth.css');
@@ -33,3 +34,4 @@
 @import url('pages/usuarios.css');
 @import url('pages/desperdicio.css');
 @import url('pages/tickets.css');
+@import url('pages/notificaçoes.css');

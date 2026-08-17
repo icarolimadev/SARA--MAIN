@@ -1,0 +1,42 @@
+.desperdicio-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* ============================ CABEÇALHO ================================ */
+
+.notificaçoes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.notificaçoes-header_title {
+  margin:0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-main, #1f2937);
+}
+
+.notificaçoes-header_subtitle {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted, #6b7280);
+}
+
+.notificaçoes-header__{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+
+.notificaçoes-header__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}

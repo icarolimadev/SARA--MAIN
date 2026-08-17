@@ -5,38 +5,57 @@
 
 /* Envolve a tabela e permite rolagem horizontal em telas pequenas,
    sem quebrar o restante do layout da página */
-.table-wrapper {
-  overflow-x: auto;
-  width: 100%;
+/* ==========================================================
+   COMPONENTE: Tabela padrão da aplicação (.table-app)
+   Reaproveitável em: Desperdício, Cardápio, Tickets, Usuários
+   ========================================================== */
+
+.table-app__wrapper {
+  max-height: 360px;   /* <- é AQUI que a altura fixa é definida */
+  overflow-y: auto;    /* scroll vertical quando passar da altura */
+  overflow-x: auto;    /* scroll horizontal em telas pequenas (tabela é larga) */
+  border-top: 1px solid var(--color-border);
 }
 
-/* Tabela base */
 .table-app {
   width: 100%;
-  border-collapse: collapse; /* remove espaçamento duplicado entre bordas */
+  border-collapse: collapse;
   font-size: 0.9rem;
 }
 
-/* Cabeçalho das colunas (NOME, E-MAIL, CURSO...) */
-.table-app thead th {
+.table-app th,
+.table-app td {
+  padding: 14px 16px;
   text-align: left;
-  padding: 12px 16px;
+  white-space: nowrap;
+}
+
+.table-app__head th {
+  position: sticky;   /* cabeçalho "gruda" no topo durante o scroll */
+  top: 0;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
   font-size: 0.75rem;
-  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: var(--color-text-muted); /* ajuste o nome se sua variável for diferente */
+  border-bottom: 1px solid var(--color-border);
+  z-index: 1;
+}
+
+.table-app tbody tr {
   border-bottom: 1px solid var(--color-border);
 }
 
-/* Células do corpo da tabela */
-.table-app tbody td {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-text);
-}
-
-/* Remove a borda inferior da última linha, evitando linha "sobrando" */
-.table-app tbody tr:last-child td {
+.table-app tbody tr:last-child {
   border-bottom: none;
+}
+
+.text-danger {
+  color: var(--color-danger, #d64545);
+  font-weight: 600;
+}
+
+.table-app__contador {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
 }

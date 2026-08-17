@@ -51,3 +51,25 @@
   background-color: #fee2e2;
   color: #991b1b;
 }
+
+
+
+
+
+
+
+/* ---- Variações de badge para TIPO de refeição (página Desperdício) ---- */
+.badge--almoco {
+  background-color: #e6f4ea;
+  color: #1e7d34;
+}
+
+.badge--cafe-manha {
+  background-color: #fdf1e0;
+  color: #b5690a;
+}
+
+.badge--lanche {
+  background-color: #e5f0fb;
+  color: #1c64c9;
+}

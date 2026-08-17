@@ -122,3 +122,22 @@
   transition: all 0.2s ease;
 }
 
+/* ============== BUTTON DE EXCLUIR REGISTRO DC ============== */
+.btn-registro--delete
+{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: var(--radius-md-app);
+
+  color: var(--ifce-red-light);
+  background: var(--ifce-red);
+  border: 1px solid rgba(191, 18, 18, 0.15);
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+

@@ -19,7 +19,7 @@ const rotas = {
   },
   usuarios: {
     arquivo: '../nutri/usuarios.html',
-    modulo: '../pages/usuarios.js',
+    modulo: '../pages/usuarios.js', 
   },
   tickets: {
     arquivo: '../nutri/tickets.html',
@@ -29,6 +29,15 @@ const rotas = {
     arquivo: '../nutri/desperdicio.html',
     modulo: '../pages/desperdicio.js',
   },
+  notificaçoes: {
+    arquivo: '../nutri/notificaçoes.html',
+    modulo: '../pages/notificaçoes.js',
+  },
+  perfil: {
+    arquivo: '../nutri/perfil.html',
+    modulo: '../pages/perfil.js',
+  },
+  // Adicione novas rotas aqui conforme necessário.
 };
 
 let requisicaoAtual = 0;

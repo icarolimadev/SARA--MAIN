@@ -115,6 +115,7 @@
   flex-direction: column;
   border: 1px solid var(--color-border);   /* NOVO: contorno fino cinza */
   border-radius: var(--radius-md-app);      /* NOVO: cantos arredondados */
+  background-color: var(--color-bg-card);
 }
 
 

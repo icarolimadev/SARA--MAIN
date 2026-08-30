@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>config - SARA</title>
+    <link rel="stylesheet" href="../../../assets/css/main.css">
+</head>
+<body class="app-page">
+
+   <div class="app-layout"></div>
+  <div id="sidebar-placeholder"></div>
+
+  <div class="main-content">
+    <div id="topbar-placeholder"></div> 
+<main id="gerirconfig" class="dashboard-content" data-page="config">
+
+<!-- ===================== CABEÇALHO DA PÁGINA ===================== -->
+
+
+<selection class="config-page">
+  <header class="config-header">
+
+    <div class="config-header_text">
+      <h1 class="config-header_title">Configuraçoẽs</h1>
+      <p class="config-header_subtitle">Verifique suas informaçoes </p>
+    </div>
+  </header>
+
+<!-- ===================== CABEÇALHO DO PERFIL ===================== -->
+
+
+
+
+
+
+<!-- Cabeçalho da área de Configurações -->
+<header class="cfg-header">
+
+  <!-- Avatar circular com ícone de pessoa -->
+  <div class="cfg-header__avatar">
+    <svg class="cfg-header__avatar-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+         stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+      <path d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+    </svg>
+  </div>
+
+  <!-- Nome, cargo e instituição -->
+  <div class="cfg-header__info">
+    <h2 class="cfg-header__name">jessica ferreira</h2>
+
+    <div class="cfg-header__meta">
+      <span class="cfg-header__badge">Nutricionista</span>
+      <span class="cfg-header__separator">&middot;</span>
+      <span class="cfg-header__institution">IFCE — Campus Boa Viagem</span>
+    </div>
+  </div>
+
+  <!-- Botão de ação -->
+  <button type="button" class="cfg-header__btn">
+    <svg class="cfg-header__btn-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+         stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+      <path d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
+    </svg>
+    Editar dados
+  </button>
+
+</header>
+
+
+
+
+<!-- ===================== ARÉA DE DADOS ===================== -->
+
+
+
+<!-- Bloco de dados pessoais e profissionais -->
+<section class="cfg-fields">
+
+  <!-- Coluna 1: Dados pessoais -->
+  <div class="cfg-fields__column">
+    <h3 class="cfg-fields__title">Dados pessoais</h3>
+
+    <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-nome">Nome completo</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="text" id="cfg-nome" class="cfg-fields__input-text" value="Maria Eduarda Silva" readonly>
+      </div>
+    </div>
+
+    <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-cpf">CPF</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="text" id="cfg-cpf" class="cfg-fields__input-text" value="432.891.073-15" readonly>
+      </div>
+    </div>
+
+    <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-nascimento">Data de nascimento</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="text" id="cfg-nascimento" class="cfg-fields__input-text" value="14/03/1988" readonly>
+      </div>
+    </div>
+
+    <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-telefone">Telefone</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="text" id="cfg-telefone" class="cfg-fields__input-text" value="(88) 99742-3361" readonly>
+      </div>
+    </div>
+
+    <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-email">E-mail</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="email" id="cfg-email" class="cfg-fields__input-text" value="maria.silva@gmail.com" readonly>
+      </div>
+    </div>
+  </div>
+
+  
+
+ 
+
+  <!-- Linha divisória vertical -->
+  <div class="cfg-fields__divider"></div>
+
+  <!-- Coluna 2: Dados profissionais -->
+  <div class="cfg-fields__column">
+    <h3 class="cfg-fields__title">Dados profissionais</h3>
+
+    <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-crn">CRN</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="text" id="cfg-crn" class="cfg-fields__input-text" value="CRN-3 / 18247" readonly>
+      </div>
+    </div>
+
+    <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-campus">Campus</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="text" id="cfg-campus" class="cfg-fields__input-text" value="IFCE — Campus Boa Viagem" readonly>
+      </div>
+    </div>
+
+    <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-cargo">Cargo</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="text" id="cfg-cargo" class="cfg-fields__input-text" value="Nutricionista" readonly>
+      </div>
+    </div>
+
+    <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-siape">Matrícula SIAPE</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="text" id="cfg-siape" class="cfg-fields__input-text" value="1847392" readonly>
+      </div>
+    </div>
+
+    <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-email-institucional">E-mail institucional</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="email" id="cfg-email-institucional" class="cfg-fields__input-text" value="maria.silva@ifce.edu.br" readonly>
+      </div>
+    </div>
+  </div>
+
+    <!-- Linha divisória vertical -->
+  <div class="cfg-fields__divider"></div>
+
+
+  <div class="cfg-fields__column">
+    <h3 class="cfg-fields__title">Dados da conta</h3>
+
+     <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-nome">Nome social</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="text" id="cfg-nome" class="cfg-fields__input-text" value="Maria Eduarda Silva" readonly>
+      </div>
+    </div>
+
+    <div class="cfg-fields__group">
+      <label class="cfg-fields__label" for="cfg-nome">Nome de usuario</label>
+      <div class="cfg-fields__input">
+        <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+        <input type="text" id="cfg-nome" class="cfg-fields__input-text" value="Maria Eduarda Silva" readonly>
+      </div>
+    </div>
+
+   <div class="cfg-fields__group">
+  <label class="cfg-fields__label" for="cfg-senha">Senha</label>
+  <div class="cfg-fields__input">
+    <svg class="cfg-fields__lock-icon" fill="none" stroke="currentColor" stroke-width="1.5"
+         stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+      <path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+    </svg>
+    <input type="password" id="cfg-senha" class="cfg-fields__input-text" value="senha123456" readonly>
+  </div>
+</div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</selection>
+
+</main>
+<script type="module" src="../../../assets/js/main.js"></script>
+</body>
+</html>

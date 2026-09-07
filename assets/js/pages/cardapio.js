@@ -1,29 +1,18 @@
+/* importaçoes dos script de utilidades para atualizar a data e semana da sessão de cardapio*/
+import { preencherFiltroDeAno } from "../utils/dataUtils.js";
+import { atualizarSemanaCardapio } from "../utils/dataUtils.js";
+
 
 export function enter(container) {
   const controller = new AbortController();
-  const botao = container.querySelector('#gerirCardapio');
 
-const btnRefeicao = document.getElementById ('btn-novarefeicao')
-const modalNovarefeicao = document.getElementById ('modal-nova-refeicao')
+  preencherFiltroDeAno();
+  atualizarSemanaCardapio();
 
 
-  botao?.addEventListener('click', () => {
-    console.log('areá das refeicoes');
-  }, 
-  
-  
-  btnRefeicao.addEventListener ('click', (evento)=> {
-    evento.modalNovarefeicao.hidden = false
-    
-  }),
-  
-  {
-    signal: controller.signal
-  });
+
 
   return () => {
     controller.abort();
-  };
+  }
 }
-
-    

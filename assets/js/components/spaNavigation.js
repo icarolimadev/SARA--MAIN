@@ -33,10 +33,10 @@ const rotas = {
     arquivo: '../nutri/notificaçoes.html',
     modulo: '../pages/notificaçoes.js',
   },
- config: {
+  config: {
   arquivo: '../nutri/config.html',
   modulo: '../pages/config.js',
- },
+  },
  
   // Adicione novas rotas aqui conforme necessário.
 };

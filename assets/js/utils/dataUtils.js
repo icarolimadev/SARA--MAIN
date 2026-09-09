@@ -16,7 +16,7 @@ function normalizarDate(date) {
   return novaData;
 }
 
-/* Esta função formata uma data no formato "dd/mm" para exibição na página de cardápio.
+/* Esta função formata uma data no formato "dd/mm" para exibição na página de cardápio*/
 
 function formataDataCurta(date) {
   const dia = String(date.getDate()).padStart(2, '0');
@@ -89,10 +89,8 @@ export function atualizarSemanaCardapio(referenceDate = new Date()) {
 
   meta.innerHTML = `
     <strong>Semana de ${primeiraData.getDate()} a ${ultimaData.getDate()} de ${nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1)}</strong>
-    <span class="cardapio-week__count">· ${totalRefeicoes} refeiç${textoSingular ? 'ão' : 'ões'} cadastrada${textoSingular ? '' : 's'}</span>
-  `;
+    <span class="cardapio-week__count">· ${totalRefeicoes} refeiç${textoSingular ? 'ão' : 'ões'} cadastrada${textoSingular ? '' : 's'}</span>`;
 }
-
 
 
 

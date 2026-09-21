@@ -17,7 +17,7 @@
   <div class="main-content"> 
     <div id="topbar-placeholder"></div>
 
-    <main  id="gerirCardapio" class="dashboard-content" data-page="cardapio">
+    <main  id="page-content" class="dashboard-content" data-page="cardapio">
   <!-- ===================== CABEÇALHO DA PÁGINA ===================== -->
   <section class="cardapio-page__inner">
     <header class="cardapio-header">
@@ -37,6 +37,8 @@
       </div>
     </header>
 
+    <p id="cardapio-status" role="status" aria-live="polite"></p>
+    <button type="button" id="cardapio-retry" class="btn-secondary" hidden>Tentar novamente</button>
     <!-- ===================== BARRA DE FILTROS ===================== -->
    
     <div class="filterbar" id="BDF">    <!-- a sigla BDF significa Barra de Filtros -->
@@ -106,8 +108,8 @@
     <!-- ===================== SEMANA / GRADE DE REFEIÇÕES ===================== -->
     <div class="cardapio-week">
     <p class="cardapio-week__meta" data="Data-New">
-      <strong>Semana de 21 a 26 de Julho · 2025</strong>
-      <span class="cardapio-week__count">· 6 refeições cadastradas</span>
+      <strong>Carregando semana…</strong>
+      <span class="cardapio-week__count">· 0 refeições cadastradas</span>
     </p>
  
     <div class="cardapio-grid">
@@ -119,40 +121,9 @@
           <span class="cardapio-day__date">21/07</span>
         </div>
         <div class="cardapio-day__meals">
-          <button type="button" class="meal-card meal-card--almoco" data-meal-id="seg-almoco">
-            <span class="meal-card__row">
-              <span class="meal-card__dot"></span>
-              <span class="meal-card__title">Almoço</span>
-            </span>
-            <span class="meal-card__macros">678 kcal · 46g prot</span>
-          </button>
- 
-          <button type="button" class="meal-card meal-card--cafe" data-meal-id="seg-cafe">
-            <span class="meal-card__row">
-              <span class="meal-card__dot"></span>
-              <span class="meal-card__title">Café da manhã</span>
-            </span>
-            <span class="meal-card__macros">486 kcal · 26g prot</span>
-          </button>
+          <div class="meal-card meal-card--empty">Vazio</div>
         </div>
       </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
  
       <!-- Terça-feira -->
@@ -162,21 +133,7 @@
           <span class="cardapio-day__date">22/07</span>
         </div>
         <div class="cardapio-day__meals">
-          <button type="button" class="meal-card meal-card--almoco" data-meal-id="ter-almoco">
-            <span class="meal-card__row">
-              <span class="meal-card__dot"></span>
-              <span class="meal-card__title">Almoço</span>
-            </span>
-            <span class="meal-card__macros">657 kcal · 43g prot</span>
-          </button>
-
-          <button type="button" class="meal-card meal-card--jantar" data-meal-id="ter-jantar">
-            <span class="meal-card__row">
-              <span class="meal-card__dot"></span>
-              <span class="meal-card__title">lanche da noite</span>
-            </span>
-            <span class="meal-card__macros">358 kcal · 29g prot</span>
-          </button>
+          <div class="meal-card meal-card--empty">Vazio</div>
         </div>
       </div>
  
@@ -187,13 +144,7 @@
           <span class="cardapio-day__date">23/07</span>
         </div>
         <div class="cardapio-day__meals">
-          <button type="button" class="meal-card meal-card--lanche" data-meal-id="qua-lanche">
-            <span class="meal-card__row">
-              <span class="meal-card__dot"></span>
-              <span class="meal-card__title">Lanche da tarde</span>
-            </span>
-            <span class="meal-card__macros">576 kcal · 33g prot</span>
-          </button>
+          <div class="meal-card meal-card--empty">Vazio</div>
         </div>
       </div>
  
@@ -204,13 +155,7 @@
           <span class="cardapio-day__date">24/07</span>
         </div>
         <div class="cardapio-day__meals">
-          <button type="button" class="meal-card meal-card--almoco" data-meal-id="qui-almoco">
-            <span class="meal-card__row">
-              <span class="meal-card__dot"></span>
-              <span class="meal-card__title">Almoço</span>
-            </span>
-            <span class="meal-card__macros">636 kcal · 43g prot</span>
-          </button>
+          <div class="meal-card meal-card--empty">Vazio</div>
         </div>
       </div>
  
@@ -221,13 +166,7 @@
           <span class="cardapio-day__date">25/07</span>
         </div>
         <div class="cardapio-day__meals">
-          <button type="button" class="meal-card meal-card--almoco" data-meal-id="sex-almoco">
-            <span class="meal-card__row">
-              <span class="meal-card__dot"></span>
-              <span class="meal-card__title">Almoço</span>
-            </span>
-            <span class="meal-card__macros">711 kcal · 39g prot</span>
-          </button>
+          <div class="meal-card meal-card--empty">Vazio</div>
         </div>
       </div>
  
@@ -245,7 +184,7 @@
     </div>
   </div>
  
-  </selection>
+  </section>
 </main>
 
 

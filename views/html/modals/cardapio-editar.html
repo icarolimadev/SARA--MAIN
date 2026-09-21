@@ -1,18 +1,5 @@
-<!--
-  views/html/modals/refeicao-detalhe-modal.html
-  Modal de VISUALIZAÇÃO de uma refeição já cadastrada.
-
-  Fica escondido por padrão (atributo "hidden"). No seu JS, pra abrir:
-    document.getElementById('modal-refeicao-detalhe').hidden = false;
-  Pra fechar, é só voltar o "hidden = true" (o botão .modal__close e o
-  .modal__overlay já estão prontos como "ganchos" pra você ligar o evento de clique).
-
-  O botão "Editar" aqui dentro (.js-editar-refeicao) é quem deve abrir o
-  modal-refeicao-form (o mesmo modal usado para criar), só que em modo edição.
--->
-
 <div class="modal" id="modal-refeicao-detalhe" hidden>
-  <div class="modal__overlay" id="overlay_modal"></div>
+  <div class="modal__overlay" data-modal-close></div>
 
   <div class="modal__dialog modal__dialog--detalhe" role="dialog" aria-modal="true" aria-labelledby="detalheModalTitulo">
 
@@ -33,7 +20,7 @@
           </svg>
           Editar
         </button>
-        <button type="button" class="modal__close" id="close_modal" aria-label="Fechar">
+        <button type="button" class="modal__close" data-modal-close aria-label="Fechar">
           <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>

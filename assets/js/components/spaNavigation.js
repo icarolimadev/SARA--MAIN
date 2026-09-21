@@ -106,7 +106,7 @@ async function carregarRota(rota, atualizarHistorico = true) {
 
 export function initSpaNavigation(){
   const iniciar = () => { 
-    const rotaInicial = window.location.hash.slice(1) || 'dashboard';
+    const rotaInicial = window.location.hash.slice(1) || document.querySelector('main[data-page]')?.dataset.page || 'dashboard';
     carregarRota(rotas[rotaInicial] ? rotaInicial : 'dashboard', false);
 
     document.addEventListener('click', (evento) => {

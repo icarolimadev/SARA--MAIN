@@ -1,0 +1,54 @@
+
+
+/* container principal da logo*/
+.sara-logo {
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    height: 40px;
+}
+
+
+/*LOGO INCIAL NO CENTRO DA LANDING PAGE*/
+
+.sara-logo--hero {
+    --logo-size: clamp(65px 8vw, 120px);
+    gap: 6px;
+    margin: 30px 0
+}
+/* Estilizaçao das letras */
+
+.sara-logo__letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    font-family: 'Oswald', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+
+    color: #FFFFFF;
+}
+
+/* Cores institucionais */
+
+.sara-logo__letter--green {
+    background-color: #2E7D32;
+}
+
+.sara-logo__letter--red {
+    background-color: #8f1b1b;
+}
+
+/* Separação entre as letras */
+
+.sara-logo__letter:not(:last-child) {
+    border-right: 3px solid #FFFFFF;
+}
+

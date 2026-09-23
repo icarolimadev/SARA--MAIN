@@ -1,0 +1,158 @@
+/* ============================================
+   VARIÁVEIS GLOBAIS
+   Todo valor que se repete pelo projeto (cor, fonte,
+   espaçamento, sombra) mora aqui. Se um dia mudar a
+   cor principal do sistema, muda em UM lugar só.
+   ============================================ */
+
+
+/* ALTERE AS IMAGENS DE FUNDO AQUI*/
+:root {
+   --auth-image: url('../../../assets/images/redes3.jpeg '); /* TROQUE AQUI a imagem de fundo da tela de auth */
+   --landing-image: url('../../images/ifce-bvg.jpeg'); /* TROQUE AQUI a imagem de fundo da landing page */
+   --memoriam-image: url('../../images/icaro.JPEG');
+}
+
+
+
+/*=========== cores da landing page ============*/
+
+
+
+:root {
+  /* Cores */
+  --green-primary: #1F5C3D;
+  --green-primary-v2: #1d6843;
+  --green-primary-dark: #164A31;
+  --green-primary-light: #2E7D32;
+   --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --green-deep: #0B2118;
+  --green-deep-2: #0D2B1D;
+  --cream: #F4F6F1;
+  --cream-2: #E9EEE5;
+  --gold: #D6A54C;
+  --gold-light: #E9C77E;
+  --ink: #16241C;
+  --ink-soft: #4A5C50;
+  --white: #FFFFFF;
+  --red-page: #8f1b1b;
+
+  /* Tipografia */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --container-w: 1180px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+
+  /* Efeitos */
+  --shadow-card: 0 20px 45px -25px rgba(11, 33, 24, 0.35);
+  --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+
+
+/* ============== cores das telas de auth ============== */
+:root{
+ 
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --card-bg: rgba(20, 40, 28, 0.55);
+  --card-border: rgba(255,255,255,0.12);
+  --input-bg: rgba(255,255,255,0.07);
+  --input-border: rgba(255,255,255,0.14);
+  --input-border-focus: rgba(34,197,94,0.65);
+  --text-primary: #f5f7f5;
+  --text-secondary: rgba(230,236,232,0.68);
+  --text-placeholder: rgba(230,236,232,0.45);
+  --overlay-dark: rgba(6, 20, 12, 0.55);
+  --overlay-green: rgba(10, 40, 20, 0.35);
+}
+
+*{ box-sizing: border-box; }
+
+
+
+
+
+/* ============================================
+   VARIÁVEIS DO DASHBOARD / ÁREA INTERNA
+   Mantidas no escopo do corpo da área interna para não
+   contaminar a landing page e a tela de auth.
+   ============================================ */
+
+body.app-page {
+  /* Cores principais */
+  --color-primary: #1f7a4c;
+  --color-primary-dark: #145c38;
+  --color-primary-light: #e5f5ec;
+
+  /* Cores de apoio (ícones dos cards) */
+  --color-accent-orange: #ea7317;
+  --color-accent-orange-light: #fdeee1;
+  --color-accent-blue: #2563eb;
+  --color-accent-blue-light: #dbeafe;
+  --color-accent-red: #dc2626;
+  --color-accent-red-light: #fde2e2;
+
+  /* Texto e fundo */
+  --color-text-main: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-bg-page: #f7f8fa;
+  --color-bg-card: #ffffff;
+
+  /* Refeições */
+  --meal-lunch: #198754;
+  --meal-lunch-bg: #EAF7F0;
+
+  --meal-breakfast: #F4B400;
+  --meal-breakfast-bg: #FFF8E6;
+
+  --meal-snack: #F28C28;
+  --meal-snack-bg: #FFF2E8;
+
+  --meal-dinner: #2A9D8F;
+  --meal-dinner-bg: #EDF7F8;
+
+  --meal-supper: #6B9080;
+  --meal-supper-bg: #F4F7F5;
+
+
+  /* Tipografia */
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --sidebar-width: 250px;
+  --topbar-height: 72px;
+  --radius-md-app: 10px;
+  --radius-lg-app: 14px;
+  --shadow-card-app: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* Tema escuro da área interna (ativado via JS em document.documentElement) */
+[data-theme="dark"] body.app-page {
+  --color-bg-page: #111827;
+  --color-bg-card: #1f2937;
+  --color-border: #374151;
+  --color-text-main: #f3f4f6;
+  --color-text-muted: #9ca3af;
+  --color-primary-light: #163a2a;
+}
+
+
+:root {
+  --ifce-green: #2E7D32;
+  --ifce-green-light: #E8F5E9;
+
+  --ifce-red: #C62828;
+  --ifce-red-light: #FFEBEE;
+
+  --ifce-dark: #1B5E20;
+}

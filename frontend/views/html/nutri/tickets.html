@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerir tickets - SARA</title>
+    <link rel="stylesheet" href="../../../assets/css/main.css">
+</head>
+<body class="app-page">
+
+   <div class="app-layout"></div>
+  <div id="sidebar-placeholder"></div>
+
+  <div class="main-content">
+    <div id="topbar-placeholder"></div> 
+<main id="gerirTickets" class="dashboard-content" data-page="tickets">
+
+<!-- ===================== CABEÇALHO DA PÁGINA ===================== -->
+
+
+<selection class="tickets-page">
+  <header class="tickets-header">
+
+    <div class="tickets-header_text">
+      <h1 class="tickets-header_title">Tickets</h1>
+      <p class="tickets-header_subtitle">Gerencie os tickets Gerados no Restaurante Estudantil do IFCE</p>
+    </div>
+  </header>
+
+ <!-- ===================== BARRA DE FILTROS ===================== -->
+
+<div class="filterbar" id="BDF">    <!-- a sigla BDF significa Barra de Filtros -->
+  <button type="button" class="btn btn-secondary cardapio-filterbar__toggle">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 5h16M7 12h10M10 19h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Filtros
+    </button>
+
+<div class="tickets-filterbar__selects">
+
+  <div class="select-field">
+       <select id="filtroMes-tickets" name="filtroMes">
+          <option value="" selected disabled>Mês</option>
+          <option value="1">Janeiro</option>
+          <option value="2">Fevereiro</option>
+          <option value="3">Março</option>
+          <option value="4">Abril</option>
+          <option value="5">Maio</option>
+          <option value="6">Junho</option>
+          <option value="7">Julho</option>
+          <option value="8">Agosto</option>
+          <option value="9">Setembro</option>
+          <option value="10">Outubro</option>
+          <option value="11">Novembro</option>
+          <option value="12">Dezembro</option>
+        </select>
+        <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+ 
+      <div class="select-field">
+        <select id="filtroAno-tickets" name="filtroAno">
+          <option value="" selected disabled>Ano</option>
+          <option value="2026">2026</option>
+        </select>
+        <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+ 
+      <div class="select-field">
+        <select id="filtroTurma-tickets" name="filtroTurma">
+          <option value="" selected disabled>Turma</option>
+          <option value="todas">Todas</option>
+          <option value="1ano">1 ano</option>
+           <option value="2ano">2 ano</option>
+          <option value="3ano">3 ano</option>
+        </select>
+        <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+ 
+      <div class="select-field">
+        <select id="filtroCurso-tickets" name="filtroCurso">
+          <option value="" selected disabled>Curso</option>
+          <option value="todos">Todos</option>
+          <option value="redes">redes de computadores</option>
+          <option value="agro">agropecuaria</option>
+        </select>
+        <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="select-field">
+        <select id="filtrostatus-tickets" name="filtrostatus">
+          <option value="" selected disabled>status</option>
+          <option value="todos">Todos</option>
+          <option value="confirmado">resgatado</option>
+          <option value="cancelado">cancelado</option>
+          <option value="aguardando">aguardando</option>
+        </select>
+        <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+ 
+      </div>
+    </div>
+ 
+
+<!-- ===================== LISTA DE ALUNOS ===================== -->
+  
+
+
+  <section class="card-card--tickets" >
+
+  <header class="card__header card__header--tickets">
+    <div>
+      <h2 class="card__title">Tickets Gerados</h2>
+      <p class="card__subtitle" data-tickes="contador-registros">
+        1 ticket encontrado
+      </p>
+    </div>
+  </header>
+
+  <!-- Este wrapper é quem cria a altura fixa + scroll -->
+  <div class="table-app__wrapper" data-tickets="tabela-wrapper">
+    <table class="table-app">
+      <thead class="table-app__head">
+        <tr>
+          <th>nome</th>
+          <th>curso</th>
+          <th>turma</th>
+          <th>ticket</th>
+          <th>status</th>
+          <th>tipo</th>
+         
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody data-tickets="tabela-corpo">
+        <!-- EXEMPLO — o JS vai gerar linhas assim -->
+        <tr data-id="1">
+          <td>antonio icaro</td>
+          <td><span>Redes de computadores</span></td>
+          <td>3 Ano</td>
+          <td>RDC-24-106-0001</td>
+          <td class="text-danger">cancelado</td>
+          <td>almoço</td>
+          <td>
+            <button
+              type="button"
+              class="btn-app--review"
+              data-action="revisar"
+              data-id="1">
+              revisar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="card__footer card__footer--tickets">
+    <p class="table-app__contador" data-tickets="contador-texto">
+      Mostrando 1–5 de 8 tickets
+    </p>
+
+    <nav class="pagination-app" data-tickets="paginacao" aria-label="Paginação de registros">
+      <button type="button" class="pagination-app__nav" data-action="pagina-anterior" aria-label="Página anterior">&larr;</button>
+      <button type="button" class="pagination-app__btn pagination-app__btn--active" data-page-number="1">1</button>
+      <button type="button" class="pagination-app__btn" data-page-number="2">2</button>
+      <button type="button" class="pagination-app__nav" data-action="proxima-pagina" aria-label="Próxima página">&rarr;</button>
+    </nav>
+  </footer>
+
+  </section>
+
+
+
+
+
+
+</selection>
+
+</main>
+<script type="module" src="../../../assets/js/main.js"></script>
+</body>
+</html>

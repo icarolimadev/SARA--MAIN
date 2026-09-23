@@ -1,0 +1,25 @@
+.toggle-group{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.toggle-group.cols-2{ grid-template-columns: repeat(2, 1fr); }
+.toggle-group.cols-3{ grid-template-columns: repeat(3, 1fr); }
+
+.toggle-btn{
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: inherit;
+  transition: all .15s ease;
+}
+.toggle-btn svg{ width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+.toggle-btn:hover{ border-color: var(--input-border-focus); color: var(--text-primary); }
+.toggle-btn.active{
+  background: linear-gradient(160deg, var(--green-500), var(--green-600));
+  border-color: transparent;
+  color: #fff;
+}
+.toggle-btn.full-row{ grid-column: 1 / -1; }

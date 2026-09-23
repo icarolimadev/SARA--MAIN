@@ -1,0 +1,8 @@
+.progress-wrap{ margin-bottom: 20px; }
+.progress-bar{ display: flex; gap: 6px; margin-bottom: 10px; }
+.progress-seg{ height: 4px; flex: 1; border-radius: 4px; background: rgba(255,255,255,0.15); }
+.progress-seg.filled{ background: linear-gradient(90deg, var(--green-500), var(--green-600)); }
+
+.progress-meta{ display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.progress-meta .step-count{ color: var(--text-secondary); }
+.progress-meta .step-label{ color: var(--green-500); font-weight: 700; }

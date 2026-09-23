@@ -1,0 +1,41 @@
+.success-icon-wrap{ display: flex; justify-content: center; margin: 6px 0 20px; }
+.success-icon{
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--green-500), var(--green-700));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 8px rgba(34,197,94,0.14);
+  animation: pop .4s ease;
+}
+.success-icon svg{ width: 34px; height: 34px; stroke: #fff; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes pop{ from{ transform: scale(0.7); opacity: 0; } to{ transform: scale(1); opacity: 1; } }
+
+.success-title{ text-align: center; font-size: 19px; font-weight: 700; margin: 0 0 8px; }
+
+.success-text{ text-align: center; font-size: 13.5px; line-height: 1.6; color: var(--text-secondary); margin: 0 0 22px; }
+.success-text b{ color: var(--green-500); font-weight: 700; }
+
+.checklist{ display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+
+.check-item{
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  font-size: 13px; gap: 10px;
+}
+.check-item .left{ display: flex; align-items: center; gap: 10px; min-width: 0; }
+.check-item .dot{
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.check-item .dot svg{ width: 12px; height: 12px; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.check-item.done .dot{ background: rgba(34,197,94,0.2); }
+.check-item.done .dot svg{ stroke: #4ade80; }
+.check-item.pending .dot{ background: rgba(234,179,8,0.18); }
+.check-item.pending .dot svg{ stroke: #eab308; animation: spin 1.4s linear infinite; }
+
+@keyframes spin{ from{ transform: rotate(0deg); } to{ transform: rotate(360deg); } }

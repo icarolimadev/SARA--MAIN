@@ -1,0 +1,313 @@
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SARA — Sistema de Administração do Restaurante Acadêmico | IFCE</title>
+<meta name="description" content="SARA — Sistema de Administração do Restaurante Acadêmico do IFCE. Uma plataforma completa desenvolvida com dedicação e carregando um nome especial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<!-- HEADER --> 
+ <!-- COMEÇO DA LANDING PAGE-->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <div class="sara-logo">
+      <span class="sara-logo__letter sara-logo__letter--green">S</span>
+      <span class="sara-logo__letter sara-logo__letter--red">A</span>
+      <span class="sara-logo__letter sara-logo__letter--green">R</span>
+       <span class="sara-logo__letter sara-logo__letter--red">A</span>
+    </div>
+ 
+    <nav class="nav" id="nav">
+      <a href="#sobre" class="nav__link">Sobre</a>
+      <a href="#funcionalidades" class="nav__link">Funcionalidades</a>
+      <a href="#homenagem" class="nav__link">Nossa Homenagem</a>
+      <a href="#Numeros" class="nav__link">Nossos números</a>
+    </nav>
+
+   
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+   
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="sobre">
+    <div class="hero__glow hero__glow--1"></div>
+    <div class="hero__glow hero__glow--2"></div>
+
+    <div class="container hero__inner">
+      <span class="eyebrow eyebrow--pill" data-reveal>
+        <span class="eyebrow__dot"></span> IFCE — Instituto Federal do Ceará
+      </span>
+
+      <div class="sara-logo hero__logo" data-reveal aria-hidden="true">
+        <span class="sara-logo__letter sara-logo__letter--green">S</span>
+        <span class="sara-logo__letter sara-logo__letter--red">A</span>
+        <span class="sara-logo__letter sara-logo__letter--green">R</span>
+        <span class="sara-logo__letter sara-logo__letter--red">A</span>
+      </div>
+
+      
+        
+      <p class="hero__kicker" data-reveal>Sistema de Administração do Restaurante Acadêmico</p>
+
+      <p class="hero__lead" data-reveal>
+        Uma plataforma completa para gestão do restaurante Acadêmico,
+        desenvolvida com dedicação e carregando um nome especial.
+      </p>
+
+      <div class="hero__actions" data-reveal>
+        <a href="views/html/auth/auth.html" class="btn btn--green">Acessar Sistema</a>
+        <a href="#homenagem" class="btn btn--outline">Conhecer o projeto</a>
+      </div>
+    </div>
+
+    <button class="scroll-hint" id="scrollHint" aria-label="Rolar para baixo">
+      <span>Rolar</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </section>
+
+
+
+
+
+  <!-- SOBRE -->
+
+
+    
+  <section class="quote-banner">
+    <div class="container">
+      <figure class="quote-card" data-reveal>
+        <blockquote>
+          Alimentar é cuidar. O SARA garante que cada estudante tenha acesso a uma refeição de qualidade.
+        </blockquote>
+      </figure>
+    </div>
+  </section>
+
+
+
+
+  <!-- FUNCIONALIDADES -->
+  <section class="features" id="funcionalidades">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Funcionalidades</span>
+        <h2 class="section-title">Tudo que o restaurante <em>precisa em um só lugar.</em></h2>
+      </div>
+
+      <div class="features__grid">
+
+        <article class="feature-card" data-reveal>
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <h3>Dashboard do Aluno</h3>
+          <p>Acompanhe indicadores nutricionais, refeições realizadas, avisos e todas as informações importantes em um único lugar.</p>
+        </article>
+
+        <article class="feature-card" data-reveal>
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 5.5a3 3 0 010 5.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M15.5 14.7c2.4.4 4.2 2.4 4.5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Reserva de Refeições</h3>
+          <p>Reserve sua refeição de forma rápida, garantindo mais organização no atendimento do restaurante.</p>
+        </article>
+
+        <article class="feature-card" data-reveal>
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M9 3.5h6a1 1 0 011 1V6H8V4.5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Cardápio Digital</h3>
+          <p>Planejamento e publicação de cardápios semanais com informações nutricionais.</p>
+        </article>
+
+        <article class="feature-card" data-reveal>
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v4a5 5 0 01-5 5 5 5 0 01-5-5V4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 5H4.5a1.5 1.5 0 000 3H7M17 5h2.5a1.5 1.5 0 010 3H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 13v3M9 20h6M10 20v-2.5a2 2 0 014 0V20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Ranking Sustentável</h3>
+          <p>Acompanhe as turmas que menos desperdiçam alimentos e incentive a sustentabilidade.</p>
+        </article>
+
+        <article class="feature-card" data-reveal>
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 20V11M10 20V6M16 20v-8M20.5 20V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Análises</h3>
+          <p>Visualize gráficos e indicadores para acompanhar o desempenho do restaurante.</p>
+        </article>
+
+        <article class="feature-card" data-reveal>
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 6.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.8 2.2"/></svg>
+          </span>
+          <h3>Tickets Digitais</h3>
+          <p>Gerencie reservas por tickets digitais com mais segurança e organização.</p>
+        </article>
+
+        <article class="feature-card" data-reveal>
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 18c-1.5-6 1.5-12.5 12-13-1 9-4.5 12.5-12 13z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 17c2-3.5 4.5-6.5 9.5-10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Controle de Desperdício</h3>
+          <p>Monitoramento do desperdício para uma gestão mais sustentável.</p>
+        </article>
+
+        <article class="feature-card" data-reveal>
+          <span class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3.2v5c0 4.6-3 8.8-7 9.8-4-1-7-5.2-7-9.8v-5L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.3 12l1.9 1.9 3.5-3.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Gestão de Alunos</h3>
+          <p>Controle alunos, reservas e acompanhamento do Ranking Sustentável.</p>
+        </article>
+
+      </div>
+  </section>
+
+  <!-- HOMENAGEM / IN MEMORIAM -->
+  <section class="memoriam" id="homenagem">
+    <div class="container">
+      <div class="memoriam__divider" data-reveal>
+        <span class="memoriam__line"></span>
+        <span class="memoriam__heart">
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+    <path d="M12 21s-6.716-4.35-9.428-8.03C.36 10.29 1.02 6.6 4.2 5.02 6.6 3.82 9.3 4.6 12 7.3c2.7-2.7 5.4-3.48 7.8-2.28 3.18 1.58 3.84 5.27 1.628 7.95C18.716 16.65 12 21 12 21z"/>
+  </svg>
+</span>
+        <span class="memoriam__line"></span>
+      </div>
+
+      <div class="section-head section-head--center" data-reveal>
+        <span class="eyebrow">In Memoriam</span>
+        <h2 class="memoriam__name">Sarah Farias Pimentel</h2>
+        <p class="memoriam__subtitle">Estudante do IFCE — sempre presente em nossos corações.</p>
+      </div>
+
+      <div class="memoriam__grid">
+        <div class="memoriam__portrait" data-reveal>
+          <div class="memoriam__portrait-frame">
+            <img src="assets/images/images.png" class="memoriamImage"> <!-- coloque a imagem aqui-->
+            </svg>
+          </div>
+         
+        </div>
+
+        <div class="memoriam__text" data-reveal>
+          <p>
+            Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem. Este espaço será preenchido futuramente com a homenagem oficial. Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem.
+          </p>
+          <p>
+            Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem. Este espaço será preenchido futuramente com a homenagem oficial. Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem.
+          </p>
+          <p>
+            Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem. Este espaço será preenchido futuramente com a homenagem oficial. Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem.
+          </p>
+
+          <blockquote class="memoriam__quote">
+            "Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem. Este espaço será preenchido futuramente com a homenagem oficial. Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem."
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="stats" id="Numeros">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <span class="eyebrow eyebrow--light">Números que importam</span>
+        <h2 class="section-title section-title--light">Transformando a Gestão</h2>
+      </div>
+
+      <div class="stats__grid">
+        <div class="stat" data-reveal>
+          <span class="stat__value" data-count="2400" data-suffix="+">0</span>
+          <span class="stat__label">Refeições servidas por dia</span>
+          <span class="stat__hint">em todos os campi do IFCE</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat__value" data-count="18">0</span>
+          <span class="stat__label">Campi atendidos</span>
+          <span class="stat__hint">em todo o estado do Ceará</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat__value" data-count="98" data-suffix="%">0</span>
+          <span class="stat__label">Satisfação dos usuários</span>
+          <span class="stat__hint">nas pesquisas de qualidade</span>
+        </div>
+        <div class="stat" data-reveal>
+         <span class="stat__value" data-count="98" data-suffix="%">0</span>
+          <span class="stat__label">redução do desperdício</span>
+          <span class="stat__hint">em relação ao ano anterior</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- DESENVOLVEDORES-->
+
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="sistema">
+  <div class="container footer__inner">
+
+    <div class="footer__brand">
+      <a href="#top" class="brand brand--footer">
+        <span class="brand__badge">IFCE</span>
+        <span class="brand__text">
+          <span class="brand__name">SARA</span>
+          <span class="brand__sub">Rest. Acadêmico</span>
+        </span>
+      </a>
+      <p class="footer__desc">
+        Sistema de Administração do Restaurante Acadêmico do IFCE — desenvolvido com dedicação
+        e carregando um nome especial.
+      </p>
+    </div>
+
+    <div class="footer__nav">
+      <span class="footer__heading">Navegação</span>
+      <a href="#sobre">Sobre o SARA</a>
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#homenagem">Nossa Homenagem</a>
+      <a href="views/html/auth/auth.html">Acessar Sistema</a>
+    </div>
+
+    <div class="footer__memoriam">
+      <span class="footer__heading">In Memoriam</span>
+      <blockquote>
+        Em memória de Sara, cuja presença transformou nossa comunidade e cujo nome agora
+        alimenta, cuida e inspira cada um de nós.
+      </blockquote>
+    </div>
+
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <span>© <span id="year">2026</span> IFCE — Instituto Federal de Educação, Ciência e Tecnologia do Ceará. Todos os direitos reservados.</span>
+      <span>Sistema desenvolvido pelo IFCE Campus Boa Viagem.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</button>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

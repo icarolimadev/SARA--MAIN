@@ -136,7 +136,7 @@
 .quote-card {
   margin: 0;
   background: linear-gradient(120deg, rgba(11, 33, 24, 0.92), rgba(31, 92, 61, 0.85)),
-    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="%23163826"/></svg>');
+    url('https://guiaprograd.ufc.br/wp-content/uploads/2016/11/1.jpg');
   background-size: cover;
   background-position: center;
   border-radius: var(--radius-lg);
@@ -148,14 +148,119 @@
 
 .quote-card blockquote {
   margin: 0;
-  max-width: 640px;
+  max-width: 10000px;
   color: var(--white);
   font-family: var(--font-display);
   font-style: Fraunces;
   font-size: clamp(1.4rem, 2.6vw, 1.9rem);
   line-height: 1.4;
-  font-weight: 500;
+  font-weight: 600;
 }
+
+
+
+/* CARDS DA SESSAO SOBRE */
+
+
+/* cabeçalho e estrtura de apresentaçao da sessao sobre */
+.sobre {
+  padding: 80px 24px;
+}
+
+.sobre__cabecalho {
+  max-width: 650px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.sobre__tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sobre__cabecalho h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.sobre__cabecalho p {
+  line-height: 1.6;
+}
+
+/* personalizaçao para as colunas, distancia e etc*/
+.sobre__cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 24px;
+
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* design dos cards */
+
+.sobre-card {
+  position: relative;
+
+  padding: 32px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.sobre-card:hover {
+  transform: translateY(-5px);
+
+  border-color: #2e7d32;
+
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.sobre-card h1 {
+  margin: 24px 0 12px;
+
+  font-size: 1.8rem;
+}
+
+
+
+.sobre-card h3 {
+  margin: 0;
+
+  line-height: 1.7;
+  color: #5f6368;
+}
+
+
+
+/* design dos numeros */
+
+.sobre-card__numero {
+  position: absolute;
+
+  top: 28px;
+  right: 32px;
+
+  font-size: 3rem;
+  font-weight: 700;
+
+  color: rgba(46, 125, 50, 0.08);
+}
+
+
+
 
 /* ---------- Features ---------- */
 .features { padding: 120px 0; background: var(--cream); }

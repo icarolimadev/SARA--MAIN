@@ -46,6 +46,33 @@
 .btn--sm { padding: 11px 22px; font-size: 0.85rem; }
 
 
+
+.sobre-card__video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 24px;
+  padding: 12px 18px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #2e7d32;
+  color: #ffffff;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.sobre-card__video-btn:hover {
+  background: #256629;
+  transform: translateY(-2px);
+}
+
+
 /* ============== botões das telas de auth ============== */
 
 .link{

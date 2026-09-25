@@ -10,7 +10,7 @@
 :root {
    --auth-image: url('../../../assets/images/redes3.jpeg '); /* TROQUE AQUI a imagem de fundo da tela de auth */
    --landing-image: url('../../images/ifce-bvg.jpeg'); /* TROQUE AQUI a imagem de fundo da landing page */
-   --memoriam-image: url('../../images/icaro.JPEG');
+  
 }
 
 

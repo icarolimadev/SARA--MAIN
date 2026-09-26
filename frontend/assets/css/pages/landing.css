@@ -426,6 +426,197 @@
 .stat__label { color: var(--white); font-weight: 600; font-size: 0.95rem; }
 .stat__hint { color: rgba(255, 255, 255, 0.6); font-size: 0.8rem; }
 
+
+
+
+
+/* ---------- Desenvolvedores ---------- */
+.statsDev {
+  background:var(--green-deep-2);
+  padding: 110px 0;
+}
+
+.dev-icons { position: absolute; overflow: hidden; }
+
+/* auto-fit reorganiza a grade quando cartões são adicionados ou removidos. */
+.dev-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 280px));
+  justify-content: center;
+  gap: 24px;
+}
+
+.dev-card {
+  width: 100%;
+  max-width: 280px;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--cream);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition);
+}
+
+.dev-card__photo {
+  position: relative;
+  aspect-ratio: 14 / 13;
+  isolation: isolate;
+  background:
+    repeating-linear-gradient(125deg, transparent 0 24px, var(--dev-decoration-line) 24px 25px, transparent 25px 48px),
+    radial-gradient(ellipse at 25% 15%, var(--dev-photo-highlight), var(--dev-photo-bg) 75%);
+  overflow: hidden;
+}
+
+/* Enfeites atrás do retrato, sem bloquear mouse ou foco. */
+.dev-card__photo::before,
+.dev-card__photo::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 170px;
+  height: 170px;
+  border: 1px solid var(--dev-decoration-line);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dev-card__photo::before { top: -55px; right: -45px; }
+.dev-card__photo::after { bottom: -75px; left: -70px; width: 230px; height: 230px; }
+
+/* cover preenche o retrato sem distorcer; estas variáveis permitem ajuste por foto. */
+.dev-card__image,
+.dev-card__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--dev-photo-fit, cover);
+  object-position: var(--dev-photo-position, center 40%);
+}
+
+.dev-card__placeholder {
+  padding: 32px 32px 0;
+  color: var(--green-primary);
+}
+
+/* O desfoque afeta o que está atrás da camada, mantendo o texto nítido. */
+.dev-card__intro {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px;
+  overflow-y: auto;
+  background: var(--dev-intro-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.dev-card__intro p {
+  margin: auto 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.dev-card:focus-within .dev-card__intro {
+  opacity: 1;
+}
+
+.dev-card__photo:focus-visible {
+  outline: 3px solid var(--green-primary);
+  outline-offset: -3px;
+}
+
+.dev-card__info {
+  padding: 18px 20px;
+  text-align: center;
+}
+
+.dev-card__name {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--green-primary-dark);
+  overflow-wrap: anywhere;
+}
+
+.dev-card__descriçao {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+
+   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+.dev-card__socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dev-card__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--dev-decoration-line);
+  border-radius: 50%;
+  background: var(--dev-photo-highlight);
+  transition: color var(--transition), background-color var(--transition);
+  color: var(--green-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dev-card__social[href]:hover {
+  color: var(--cream);
+  background-color: var(--green-primary);
+}
+
+.dev-card__social:focus-visible {
+  outline: 2px solid var(--green-primary);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.dev-card__social[aria-disabled="true"] {
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dev-card:hover { transform: translateY(-5px); }
+  .dev-card__photo:hover .dev-card__intro { opacity: 1; }
+}
+
+/* Sem mouse, a apresentação fica abaixo da foto e antes do nome/redes. */
+@media (hover: none), (pointer: coarse) {
+  .dev-card__photo { aspect-ratio: auto; }
+  .dev-card__image,
+  .dev-card__placeholder { aspect-ratio: 14 / 13; height: auto; }
+  .dev-card__intro { position: static; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-card:hover { transform: none; }
+  .dev-grid[data-reveal] { opacity: 1; transform: none; }
+}
+
+
+
 /* ---------- Responsivo desta página ---------- */
 @media (max-width: 960px) {
   .features__grid { grid-template-columns: repeat(2, 1fr); }
@@ -440,6 +631,7 @@
   .features__grid { grid-template-columns: 1fr; }
   .memoriam { padding: 80px 0; }
   .stats { padding: 80px 0; }
+  .statsDev { padding: 80px 0; }
   .stats__grid { grid-template-columns: 1fr 1fr; gap: 28px; }
   .quote-card { padding: 36px 26px; }
 }

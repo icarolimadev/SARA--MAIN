@@ -39,6 +39,13 @@
   --white: #FFFFFF;
   --red-page: #8f1b1b;
 
+  /* Cartões dos desenvolvedores */
+  --dev-photo-bg: #DCEBDF;
+  --dev-photo-highlight: #EDF5E9;
+  --dev-decoration-line: rgba(31, 92, 61, 0.12);
+  --dev-section-line: rgba(233, 199, 126, 0.06);
+  --dev-intro-bg: rgba(244, 246, 241, 0.88);
+
   /* Tipografia */
   --font-display: 'Fraunces', Georgia, serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;

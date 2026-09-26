@@ -26,8 +26,9 @@
     <nav class="nav" id="nav">
       <a href="#sobre" class="nav__link">Sobre</a>
       <a href="#funcionalidades" class="nav__link">Funcionalidades</a>
-      <a href="#homenagem" class="nav__link">Nossa Homenagem</a>
-      <a href="#Numeros" class="nav__link">Nossos números</a>
+      <a href="#homenagem" class="nav__link">Homenagem</a>
+      <a href="#Numeros" class="nav__link"> Números</a>
+      <a href="#Dev" class="nav__link">Equipe</a>
     </nav>
 
    
@@ -85,7 +86,7 @@
   <!-- SOBRE -->
 
 
- <section class="sobre" id="sobre">
+ <section class="sobre" id="sobre" data-reveal>
 
   <div class="sobre__cabecalho">
     <span class="sobre__tag">CONHEÇA O PROJETO</span>
@@ -96,7 +97,7 @@
     </p>
   </div>
 
-  <div class="sobre__cards">
+  <div class="sobre__cards" data-reveal>
 
     <!-- Card: O que é o SARA -->
     <article class="sobre-card">
@@ -305,7 +306,7 @@
 
   <!-- DESENVOLVEDORES-->
 
-<section class="statsDev" id="DevStats" aria-labelledby="dev-title">
+<section class="statsDev" id="Dev" aria-labelledby="dev-title">
   <!-- Ícones compartilhados: cada rede reutiliza seu desenho com <use>. -->
   <svg class="dev-icons" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
@@ -443,16 +444,6 @@
   </div>
 </section>
 
-
-
-
-
-
-
-
-
-
-
 </main>
 
 <!-- FOOTER -->
@@ -461,11 +452,13 @@
 
     <div class="footer__brand">
       <a href="#top" class="brand brand--footer">
-        <span class="brand__badge">IFCE</span>
-        <span class="brand__text">
-          <span class="brand__name">SARA</span>
-          <span class="brand__sub">Rest. Acadêmico</span>
-        </span>
+        <div class="sara-logo">
+      <span class="sara-logo__letter sara-logo__letter--green">S</span>
+      <span class="sara-logo__letter sara-logo__letter--red">A</span>
+      <span class="sara-logo__letter sara-logo__letter--green">R</span>
+       <span class="sara-logo__letter sara-logo__letter--red">A</span>
+    </div>
+        
       </a>
       <p class="footer__desc">
         Sistema de Administração do Restaurante Acadêmico do IFCE — desenvolvido com dedicação

@@ -162,6 +162,31 @@
 /* CARDS DA SESSAO SOBRE */
 
 
+/* video apresentando soluçao, homenagem e experiencia*/
+
+.modal__dialog--video {
+  max-width: 900px;
+}
+
+#videoModal .modal__overlay {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+#videoPage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 140px);
+  flex-shrink: 0;
+  background: #000;
+}
+
+
+
+
+
+
 /* cabeçalho e estrtura de apresentaçao da sessao sobre */
 .sobre {
   padding: 80px 24px;

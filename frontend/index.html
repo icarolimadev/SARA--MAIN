@@ -1,6 +1,5 @@
   <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR" data-page="landing">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SARA — Sistema de Administração do Restaurante Acadêmico | IFCE</title>
@@ -125,12 +124,11 @@
       <h3>
           O SARA (Sistema de Administração do Restaurante Acadêmico) foi desenvolvido para modernizar a gestão das refeições do IFCE Campus Boa Viagem e contribuir para a redução do desperdício de alimentos. Por meio da tecnologia, o projeto busca melhorar a organização e o planejamento das refeições, promovendo uma gestão mais eficiente, sustentável e consciente.
         </h3>
-      <button class="sobre-card__video-btn" type="button">
-        <i class="fa-solid fa-play"></i>
+      <button class="sobre-card__video-btn" id="videoSobre" type="button">
         Conheça nossa história
       </button>
-    </article>
 
+    </article>
 
   </div>
 </section>
@@ -493,6 +491,19 @@
 </footer>
 
 <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</button>
+
+<div id="videoModalHost">
+  <div class="modal" id="videoModal" hidden>
+    <div class="modal__overlay" data-modal-close></div>
+    <div class="modal__dialog modal__dialog--video" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <video id="videoPage" controls playsinline preload="metadata" tabindex="0">
+        <source src="assets/video/videoTeste.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</div>
+
+
 
 <script type="module" src="assets/js/main.js"></script>
 </body>

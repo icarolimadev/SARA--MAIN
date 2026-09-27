@@ -8,7 +8,7 @@
 
 /* ALTERE AS IMAGENS DE FUNDO AQUI*/
 :root {
-   --auth-image: url('../../../assets/images/redes3.jpeg '); /* TROQUE AQUI a imagem de fundo da tela de auth */
+   --auth-image: url('../../../assets/images/redes.jpeg '); /* TROQUE AQUI a imagem de fundo da tela de auth */
    --landing-image: url('../../images/ifce-bvg.jpeg'); /* TROQUE AQUI a imagem de fundo da landing page */
   
 }

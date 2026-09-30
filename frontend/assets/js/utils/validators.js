@@ -5,11 +5,18 @@
 // Senha: mínimo de 8 caracteres, não apenas números; nunca remover seus espaços.
 export const REGRAS_ALUNO = {
   matriculaDigitos: 14,
+  matriculaprefixo: 128,
+  matriculablocofixo: 1000,
+  anoEntradaMin: 2024,
+  anoEntradaMax: new Date().getFullYear(),
+  EmailDevecorresponderNome: true,
   dominio: 'aluno.ifce.edu.br',
   senhaMin: 8,
   senhaMax: 12,
   nomeMax: 150,
   cidadeMax: 100,
+  // Corte fixo de nascimento: permite 01/01/2000 e datas posteriores.
+  nascimentoMin: '2000-01-01',
   turmaMax: 40,
   // Formatos auxiliares: ajustar aqui se a instituição adotar outra convenção.
   telefoneFormato: /^(?:\([1-9][0-9]\)|[1-9][0-9])\s*(?:[0-9]\s*)?[0-9]{4}[ -]?[0-9]{4}$/,
@@ -45,7 +52,8 @@ function nascimentoValido(valor, hoje) {
   data.setHours(0, 0, 0, 0);
   const limite = new Date(hoje);
   limite.setHours(0, 0, 0, 0);
-  return ano > 0 && data.getFullYear() === ano && data.getMonth() === mes - 1 && data.getDate() === dia && data <= limite;
+  return valor >= REGRAS_ALUNO.nascimentoMin && ano > 0 && data.getFullYear() === ano && data.getMonth() === mes - 1 && data.getDate() === dia && data <= limite;
+
 }
 
 // Validação preliminar de arquivo. O backend precisa inspecionar o conteúdo real.
@@ -89,17 +97,26 @@ export function validarAluno(dados = {}, etapa = null, hoje = new Date()) {
     const opcoes = { sexo: r.sexos, curso: r.cursos, restricao: ['sim', 'nao'], tipoRestricao: r.restricoes, raca: r.racas, pcd: ['sim', 'nao'] };
     if (opcoes[campo] && !opcoes[campo].includes(valor)) erros[campo] = 'Selecione uma opção válida.';
     if (campo === 'nome' && (tamanho(valor) > r.nomeMax || !/^[\p{L}\p{M}]+(?:[-'’][\p{L}\p{M}]+)*(?:\s+[\p{L}\p{M}]+(?:[-'’][\p{L}\p{M}]+)*)+$/u.test(valor))) erros.nome = `Informe nome e sobrenome, com até ${r.nomeMax} caracteres.`;
-    if (campo === 'nascimento' && !nascimentoValido(valor, hoje)) erros.nascimento = 'Informe uma data de nascimento válida, não futura.';
-    if (campo === 'cidade' && (tamanho(valor) > r.cidadeMax || !/\p{L}/u.test(valor))) erros.cidade = `Informe uma cidade com até ${r.cidadeMax} caracteres.`;
+    if (campo === 'nascimento' && !nascimentoValido(valor, hoje)) erros.nascimento = `Informe uma data válida a partir de ${r.nascimentoMin.split('-').reverse().join('/')}, não futura.`;
+    
     if (campo === 'telefone' && !r.telefoneFormato.test(valor)) erros.telefone = 'Informe telefone com DDD e 10 ou 11 dígitos.';
-    if (campo === 'matricula' && !new RegExp(`^[0-9]{${r.matriculaDigitos}}$`).test(valor)) erros.matricula = `A matrícula deve conter exatamente ${r.matriculaDigitos} dígitos.`;
-    if (campo === 'turma' && (tamanho(valor) > r.turmaMax || !/^[\p{L}\p{N} ._/-]+$/u.test(valor))) erros.turma = `Informe uma turma válida, com até ${r.turmaMax} caracteres.`;
+    // Matrícula: AAAA + 128 + 1000 + NNN. Os blocos e anos são administrados acima.
+    if (campo === 'matricula') {
+      const bloco = `${r.matriculaprefixo}${r.matriculablocofixo}`;
+      const ano = Number(valor.slice(0, 4));
+      if (!new RegExp(`^[0-9]{${r.matriculaDigitos}}$`).test(valor) || valor.slice(4, 4 + bloco.length) !== bloco || ano < r.anoEntradaMin || ano > r.anoEntradaMax) {
+        erros.matricula = `Use ano de ingresso (${r.anoEntradaMin} a ${r.anoEntradaMax}), ${bloco} e os 3 dígitos do aluno.`;
+      }
+    }
+    if (campo === 'turma' && (tamanho(valor) > r.turmaMax || !/^[0-9]+$/.test(valor))) erros.turma = `Informe somente números na turma, com até ${r.turmaMax} dígitos.`;
     // Primeiro e último nomes sem acentos, seguidos obrigatoriamente de números.
     if (campo === 'email') {
       const nomes = texto(dados.nome).split(/\s+/);
       const [local, dominio, extra] = valor.toLowerCase().split('@');
-      const prefixo = `${parteEmail(nomes[0])}.${parteEmail(nomes.at(-1))}`;
-      if (valor.length > 254 || nomes.length < 2 || extra !== undefined || dominio !== r.dominio || !local.startsWith(prefixo) || !/^[0-9]+$/.test(local.slice(prefixo.length))) {
+      // Separa os nomes e o sufixo numérico e compara os nomes por igualdade exata.
+      const partes = /^([a-z]+)\.([a-z]+)([0-9]+)$/.exec(local);
+      const nomeCorreto = nomes.length >= 2 && partes && partes[1] === parteEmail(nomes[0]) && partes[2] === parteEmail(nomes.at(-1));
+      if (valor.length > 254 || extra !== undefined || dominio !== r.dominio || !partes || (r.EmailDevecorresponderNome && !nomeCorreto)) {
         erros.email = `Use primeiro.ultimo seguido de números e @${r.dominio}, conforme seu nome completo.`;
       }
     }

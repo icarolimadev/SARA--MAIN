@@ -97,6 +97,7 @@ export function initAuthPage() {
     const corrigir = () => {
       status.textContent = '';
       if (etapasTentadas.has(etapa)) validar(etapa, false);
+      if (etapa === 1 && campos.email.value) mostrarErro('email', validarAluno(lerDados(), 2).erros.email);
     };
     view.addEventListener('input', corrigir);
     view.addEventListener('change', corrigir);

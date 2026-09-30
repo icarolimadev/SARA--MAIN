@@ -161,46 +161,47 @@
       </div>
     </div>
 
-    <form onsubmit="return false;">
+    <!-- Validação controlada por auth.js para permitir foco em etapas ocultas. -->
+    <form novalidate>
       <div class="field">
-        <label>Nome completo <span class="req">*</span></label>
-        <div class="input-wrap" required>
+        <label id="aluno-nome-label" for="aluno-nome">Nome completo <span class="req">*</span></label>
+        <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-          <input type="text" placeholder="Seu nome completo">
+          <input type="text" placeholder="Seu nome completo" id="aluno-nome" name="nome" data-aluno-field="nome" required>
         </div>
       </div>
 
       <div class="field">
-        <label>Data de nascimento <span class="req">*</span></label>
-        <div class="input-wrap" required>
+        <label id="aluno-nascimento-label" for="aluno-nascimento">Data de nascimento <span class="req">*</span></label>
+        <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-          <input type="date">
+          <input type="date" id="aluno-nascimento" name="nascimento" data-aluno-field="nascimento" required>
         </div>
       </div>
 
       <div class="field">
-        <label>Sexo</label>
-        <div class="toggle-group cols-3" data-group="sexo">
-          <button type="button" class="toggle-btn">Masculino</button>
-          <button type="button" class="toggle-btn">Feminino</button>
-          <button type="button" class="toggle-btn">Outro</button>
-          <button type="button" class="toggle-btn full-row">Prefiro não informar</button>
+        <label id="aluno-sexo-label" for="aluno-sexo">Sexo <span class="req">*</span></label>
+        <div class="toggle-group cols-3" data-group="sexo" id="aluno-sexo" data-aluno-field="sexo" role="group" aria-labelledby="aluno-sexo-label" aria-required="true">
+          <button type="button" class="toggle-btn" data-value="masculino">Masculino</button>
+          <button type="button" class="toggle-btn" data-value="feminino">Feminino</button>
+          <button type="button" class="toggle-btn" data-value="outro">Outro</button>
+          <button type="button" class="toggle-btn full-row" data-value="nao-informar">Prefiro não informar</button>
         </div>
       </div>
 
       <div class="field">
-        <label>Cidade</label>
-        <div class="input-wrap" required>
+        <label id="aluno-cidade-label" for="aluno-cidade">Cidade <span class="req">*</span></label>
+        <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-          <input type="text" placeholder="Fortaleza, CE">
+          <input type="text" placeholder="Fortaleza, CE" id="aluno-cidade" name="cidade" data-aluno-field="cidade" required>
         </div>
       </div>
 
       <div class="field">
-        <label>Contato do responsável (telefone)</label>
-        <div class="input-wrap" required>
+        <label id="aluno-telefone-label" for="aluno-telefone">Contato do responsável (telefone) <span class="req">*</span></label>
+        <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h4l2 6-3 2a12 12 0 0 0 6 6l2-3 6 2v4a2 2 0 0 1-2 2A16 16 0 0 1 2 6a2 2 0 0 1 2-2z"/></svg>
-          <input type="text" placeholder="(85) 9 9999-9999">
+          <input type="text" placeholder="(85) 9 9999-9999" id="aluno-telefone" name="telefone" data-aluno-field="telefone" required>
         </div>
       </div>
 
@@ -209,7 +210,7 @@
           <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           Cargo
         </button>
-        <button type="button" class="btn-primary flex" data-goto="aluno-2">
+        <button type="button" class="btn-primary flex" data-aluno-next="2">
           Continuar
           <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
         </button>
@@ -238,45 +239,42 @@
       </div>
     </div>
 
-    <form onsubmit="return false;">
+    <!-- Validação controlada por auth.js para permitir foco em etapas ocultas. -->
+    <form novalidate>
       <div class="field">
-        <label>Matrícula <span class="req">*</span></label>
-        <div class="input-wrap" required>
+        <label id="aluno-matricula-label" for="aluno-matricula">Matrícula <span class="req">*</span></label>
+        <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
-          <input type="text" placeholder="20241234567">
+          <input type="text" placeholder="20241234567890" id="aluno-matricula" name="matricula" data-aluno-field="matricula" required inputmode="numeric">
         </div>
       </div>
 
       <div class="field">
-        <label>Curso</label>
+        <label id="aluno-curso-label" for="aluno-curso">Curso <span class="req">*</span></label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg>
-          <select>
+          <select id="aluno-curso" name="curso" data-aluno-field="curso" required>
             <option value="" selected disabled>Selecione seu curso</option>
-            <option>Análise e Desenvolvimento de Sistemas</option>
-            <option>Engenharia Civil</option>
-            <option>Engenharia Elétrica</option>
-            <option>Licenciatura em Matemática</option>
-            <option>Administração</option>
-            <option>Outro</option>
+            <option>Redes de computadores</option>
+            <option>Agropecuaria</option>
           </select>
           <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
         </div>
       </div>
 
       <div class="field">
-        <label>Turma</label>
+        <label id="aluno-turma-label" for="aluno-turma">Turma <span class="req">*</span></label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/><circle cx="17" cy="7" r="2.4"/><path d="M15.5 14.2c2.8.4 4.5 2.2 4.5 4.8"/></svg>
-          <input type="text" placeholder="Ex: 2024.1">
+          <input type="text" placeholder="Ex: 2024.1" id="aluno-turma" name="turma" data-aluno-field="turma" required>
         </div>
       </div>
 
       <div class="field">
-        <label>E-mail institucional <span class="req">*</span></label>
+        <label id="aluno-email-label" for="aluno-email">E-mail institucional <span class="req">*</span></label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><path d="M3 6l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
-          <input type="email" placeholder="nome@ifce.edu.br">
+          <input type="email" placeholder="primeiro.ultimo01@aluno.ifce.edu.br" id="aluno-email" name="email" data-aluno-field="email" required>
         </div>
       </div>
 
@@ -285,7 +283,7 @@
           <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           Voltar
         </button>
-        <button type="button" class="btn-primary flex" data-goto="aluno-3">
+        <button type="button" class="btn-primary flex" data-aluno-next="3">
           Continuar
           <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
         </button>
@@ -314,10 +312,11 @@
       </div>
     </div>
 
-    <form onsubmit="return false;">
+    <!-- Validação controlada por auth.js para permitir foco em etapas ocultas. -->
+    <form novalidate>
       <div class="field">
-        <label>Possui restrições alimentares?</label>
-        <div class="toggle-group cols-2" data-group="restricao">
+        <label id="aluno-restricao-label" for="aluno-restricao">Possui restrições alimentares? <span class="req">*</span></label>
+        <div class="toggle-group cols-2" data-group="restricao" id="aluno-restricao" data-aluno-field="restricao" role="group" aria-labelledby="aluno-restricao-label" aria-required="true">
           <button type="button" class="toggle-btn" data-value="sim">
             <svg viewBox="0 0 24 24" style="display:none;"><path d="M20 6L9 17l-5-5"/></svg>
             Sim
@@ -328,12 +327,12 @@
 
       <div id="restricao-extra">
         <div class="field">
-          <label>Tipo de restrição</label>
+          <label id="aluno-tipoRestricao-label" for="aluno-tipoRestricao">Tipo de restrição <span class="req">*</span></label>
           <div class="input-wrap">
             <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-            <select>
+            <select id="aluno-tipoRestricao" name="tipoRestricao" data-aluno-field="tipoRestricao" required>
               <option value="" selected disabled>Selecione</option>
-              <option>Vegetariano(a)</option>
+              <option>seletivadade alimentar</option>
               <option>Vegano(a)</option>
               <option>Intolerância à lactose</option>
               <option>Doença celíaca (glúten)</option>
@@ -345,19 +344,19 @@
         </div>
 
         <div class="field">
-          <label>Alimentos que não consome</label>
-          <textarea placeholder="Liste os alimentos que você não consome..."></textarea>
+          <label id="aluno-alimentos-label" for="aluno-alimentos">Alimentos que não consome <span class="req">*</span></label>
+          <textarea placeholder="Liste os alimentos que você não consome..." id="aluno-alimentos" name="alimentos" data-aluno-field="alimentos" required></textarea>
         </div>
 
         <div class="field">
-          <label>Alergias alimentares</label>
-          <textarea placeholder="Descreva suas alergias alimentares..."></textarea>
+          <label id="aluno-alergias-label" for="aluno-alergias">Alergias alimentares <span class="req">*</span></label>
+          <textarea placeholder="Descreva suas alergias ou informe Nenhuma" id="aluno-alergias" name="alergias" data-aluno-field="alergias" required></textarea>
         </div>
       </div>
 
       <div class="field">
-        <label>Observações adicionais</label>
-        <textarea placeholder="Informações complementares sobre sua alimentação..."></textarea>
+        <label id="aluno-observacoes-label" for="aluno-observacoes">Observações adicionais</label>
+        <textarea placeholder="Informações complementares sobre sua alimentação..." id="aluno-observacoes" name="observacoes" data-aluno-field="observacoes"></textarea>
       </div>
 
       <div class="btn-row">
@@ -365,7 +364,7 @@
           <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           Voltar
         </button>
-        <button type="button" class="btn-primary flex" data-goto="aluno-4">
+        <button type="button" class="btn-primary flex" data-aluno-next="4">
           Continuar
           <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
         </button>
@@ -394,12 +393,13 @@
       </div>
     </div>
 
-    <form onsubmit="return false;">
+    <!-- Validação controlada por auth.js para permitir foco em etapas ocultas. -->
+    <form novalidate>
       <div class="field">
-        <label>Raça / Cor étnica</label>
+        <label id="aluno-raca-label" for="aluno-raca">Raça / Cor étnica <span class="req">*</span></label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-          <select>
+          <select id="aluno-raca" name="raca" data-aluno-field="raca" required>
             <option value="" selected disabled>Selecione</option>
             <option>Branca</option>
             <option>Preta</option>
@@ -418,10 +418,10 @@
       </div>
 
       <div class="field">
-        <label>É pessoa com deficiência (PCD)?</label>
-        <div class="toggle-group cols-2" data-group="pcd">
-          <button type="button" class="toggle-btn">Sim</button>
-          <button type="button" class="toggle-btn">Não</button>
+        <label id="aluno-pcd-label" for="aluno-pcd">É pessoa com deficiência (PCD)? <span class="req">*</span></label>
+        <div class="toggle-group cols-2" data-group="pcd" id="aluno-pcd" data-aluno-field="pcd" role="group" aria-labelledby="aluno-pcd-label" aria-required="true">
+          <button type="button" class="toggle-btn" data-value="sim">Sim</button>
+          <button type="button" class="toggle-btn" data-value="nao">Não</button>
         </div>
       </div>
 
@@ -430,7 +430,7 @@
           <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
           Voltar
         </button>
-        <button type="button" class="btn-primary flex" data-goto="aluno-5">
+        <button type="button" class="btn-primary flex" data-aluno-next="5">
           Continuar
           <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
         </button>
@@ -459,9 +459,10 @@
       </div>
     </div>
 
-    <form onsubmit="return false;">
+    <!-- Validação controlada por auth.js para permitir foco em etapas ocultas. -->
+    <form novalidate>
       <div class="field">
-        <label>Foto de perfil</label>
+        <label id="aluno-avatar-input-label" for="aluno-avatar-input">Foto de perfil <span class="req">*</span></label>
         <div class="avatar-row">
           <div class="avatar-circle" id="aluno-avatar">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
@@ -470,15 +471,15 @@
             <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>
             Escolher foto
           </button>
-          <input type="file" accept="image/*" id="aluno-avatar-input" style="display:none;">
+          <input type="file" accept="image/jpeg,image/png,image/webp" id="aluno-avatar-input" style="display:none;" name="foto" data-aluno-field="foto" required>
         </div>
       </div>
 
       <div class="field">
-        <label>Senha <span class="req">*</span></label>
+        <label id="aluno-pass-label" for="aluno-pass">Senha <span class="req">*</span></label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-          <input id="aluno-pass" type="password" placeholder="Mínimo 8 caracteres">
+          <input id="aluno-pass" type="password" placeholder="Mínimo 8 caracteres" name="senha" data-aluno-field="senha" required>
           <button type="button" class="toggle-visibility" data-target="aluno-pass">
             <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
@@ -486,10 +487,10 @@
       </div>
 
       <div class="field">
-        <label>Confirmar senha <span class="req">*</span></label>
+        <label id="aluno-pass2-label" for="aluno-pass2">Confirmar senha <span class="req">*</span></label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-          <input id="aluno-pass2" type="password" placeholder="Repita a senha">
+          <input id="aluno-pass2" type="password" placeholder="Repita a senha" name="confirmacao" data-aluno-field="confirmacao" required>
           <button type="button" class="toggle-visibility" data-target="aluno-pass2">
             <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
@@ -497,12 +498,13 @@
       </div>
 
       <div class="checkbox-row">
-        <input type="checkbox" id="aluno-terms">
+        <input type="checkbox" id="aluno-terms" name="termos" data-aluno-field="termos" required>
         <label for="aluno-terms">Li e concordo com os <a href="#">Termos de Uso</a> e a <a href="#">Política de Privacidade</a> do sistema SARA.</label>
       </div>
 
-      <button type="button" class="btn-primary" id="aluno-submit" data-goto="aluno-success" disabled>Criar conta</button>
+      <button type="button" class="btn-primary" id="aluno-submit">Criar conta</button>
 
+      <p id="aluno-validation-status" role="status" aria-live="polite"></p>
       <div class="btn-row" style="margin-top:2px;">
         <button type="button" class="btn-secondary" data-goto="aluno-4" style="flex:1;justify-content:center;">
           <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>

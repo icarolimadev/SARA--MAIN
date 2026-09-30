@@ -42,3 +42,9 @@ body.auth-page .view.active{ display: block; }
    
 } 
 
+
+/* Erros exclusivos da validação de cadastro: texto e borda, sem depender só da cor. */
+.auth-page .auth-field-error { color: #e55353; font-size: .875rem; margin: 6px 0 0; }
+.auth-page [aria-invalid="true"] { outline: 2px solid #e55353; outline-offset: 2px; }
+.auth-page .checkbox-row { flex-wrap: wrap; }
+.auth-page .checkbox-row .auth-field-error { flex-basis: 100%; }

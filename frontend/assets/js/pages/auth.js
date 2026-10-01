@@ -8,7 +8,7 @@ export function initAuthPage() {
   // Evita listeners duplicados se o inicializador for chamado novamente.
   if (!root || root.dataset.alunoValidation === 'ready') return;
   root.dataset.alunoValidation = 'ready';
-  const campos = Object.fromEntries([...root.querySelectorAll('[data-aluno-field]')].map(el => [el.dataset.alunoField, el]));
+  const campos = Object.fromEntries([...root.querySelectorAll('.view[id^="view-aluno-"] [data-aluno-field]')].map(el => [el.dataset.alunoField, el]));
   const status = document.getElementById('aluno-validation-status');
   let erroFoto = '';
   let versaoFoto = 0;

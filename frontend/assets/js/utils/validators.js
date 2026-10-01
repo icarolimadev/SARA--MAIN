@@ -36,7 +36,7 @@ export const ETAPAS_ALUNO = {
   2: ['matricula', 'curso', 'turma', 'email'],
   3: ['restricao', 'tipoRestricao', 'alimentos', 'alergias', 'observacoes'],
   4: ['raca', 'pcd'],
-  5: ['foto', 'nome social', 'senha', 'confirmacao', 'termos'],
+  5: ['foto', 'nomeSocial', 'senha', 'confirmacao', 'termos'],
 };
 
 // Normalização exclusiva de textos comuns; senhas e matrícula não são convertidas.
@@ -122,7 +122,7 @@ export function validarAluno(dados = {}, etapa = null, hoje = new Date()) {
       }
     }
     if (['alimentos', 'alergias', 'observacoes'].includes(campo) && tamanho(valor) > r.textoMax) erros[campo] = `Use no máximo ${r.textoMax} caracteres.`;
-    if (campo === 'nome social' && tamanho(valor) > r.nomeSocialMax) erros[campo] = `Use no máximo ${r.nomeSocialMax} caracteres.`;
+    if (campo === 'nomeSocial' && tamanho(valor) > r.nomeSocialMax) erros[campo] = `Use no máximo ${r.nomeSocialMax} caracteres.`;
     if (campo === 'senha' && (tamanho(dados.senha) < r.senhaMin || tamanho(dados.senha) > r.senhaMax)) erros.senha = `Use entre ${r.senhaMin} e ${r.senhaMax} caracteres.`;
     if (campo === 'confirmacao' && dados.confirmacao !== dados.senha) erros.confirmacao = 'As senhas devem ser iguais.';
   }

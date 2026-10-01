@@ -1,7 +1,7 @@
 /* Validação de cadastro: funções puras, sem DOM, rede ou armazenamento.
  * O servidor deverá repetir as regras; aprovação local não autentica ninguém. */
 
-// CONFIGURAÇÃO DAS REGRAS — ALTERAR AQUI. Limites auxiliares são ajustáveis.
+  // CONFIGURAÇÃO DAS REGRAS DOS ALUNOS  — ALTERAR AQUI. Limites auxiliares são ajustáveis.
 // Senha: mínimo de 8 caracteres, não apenas números; nunca remover seus espaços.
 export const REGRAS_ALUNO = {
   matriculaDigitos: 14,
@@ -14,6 +14,7 @@ export const REGRAS_ALUNO = {
   senhaMin: 8,
   senhaMax: 12,
   nomeMax: 150,
+  nomeSocialMax: 150,
   cidadeMax: 100,
   // Corte fixo de nascimento: permite 01/01/2000 e datas posteriores.
   nascimentoMin: '2000-01-01',
@@ -35,7 +36,7 @@ export const ETAPAS_ALUNO = {
   2: ['matricula', 'curso', 'turma', 'email'],
   3: ['restricao', 'tipoRestricao', 'alimentos', 'alergias', 'observacoes'],
   4: ['raca', 'pcd'],
-  5: ['foto', 'senha', 'confirmacao', 'termos'],
+  5: ['foto', 'nome social', 'senha', 'confirmacao', 'termos'],
 };
 
 // Normalização exclusiva de textos comuns; senhas e matrícula não são convertidas.
@@ -121,6 +122,7 @@ export function validarAluno(dados = {}, etapa = null, hoje = new Date()) {
       }
     }
     if (['alimentos', 'alergias', 'observacoes'].includes(campo) && tamanho(valor) > r.textoMax) erros[campo] = `Use no máximo ${r.textoMax} caracteres.`;
+    if (campo === 'nome social' && tamanho(valor) > r.nomeSocialMax) erros[campo] = `Use no máximo ${r.nomeSocialMax} caracteres.`;
     if (campo === 'senha' && (tamanho(dados.senha) < r.senhaMin || tamanho(dados.senha) > r.senhaMax)) erros.senha = `Use entre ${r.senhaMin} e ${r.senhaMax} caracteres.`;
     if (campo === 'confirmacao' && dados.confirmacao !== dados.senha) erros.confirmacao = 'As senhas devem ser iguais.';
   }
@@ -132,3 +134,9 @@ export function validarCadastro(perfil, dados, etapa = null) {
   if (perfil !== 'aluno') return { valido: false, erros: { perfil: 'Validação deste perfil ainda não implementada.' } };
   return validarAluno(dados, etapa);
 }
+
+
+
+// CONFIGURAÇÃO DAS REGRAS DA NUTRICIONISTA 
+
+

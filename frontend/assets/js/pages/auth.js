@@ -1,9 +1,11 @@
-/* Integração exclusiva do cadastro de aluno. Os componentes compartilhados
- * (navegação, seleção e senha) já são inicializados uma vez pelo main.js. */
+/* Cadastro de aluno e inicialização independente da nutricionista.
+ * Navegação, seleção e senha já são inicializados uma vez pelo main.js. */
+import { initNutriCadastro } from './authNutri.js';
 import { showView } from '../components/viewNavigation.js';
 import { ETAPAS_ALUNO, REGRAS_ALUNO, validarAluno, validarFoto } from '../utils/validators.js';
 
-export function initAuthPage() {
+export function initAuthPage({ enviarCadastroNutri } = {}) {
+  initNutriCadastro({ enviar: enviarCadastroNutri });
   const root = document.querySelector('.card-auth');
   // Evita listeners duplicados se o inicializador for chamado novamente.
   if (!root || root.dataset.alunoValidation === 'ready') return;

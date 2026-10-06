@@ -2,7 +2,7 @@
 // importaçao das funçoes que compoẽ op fucionamento da pagina inteira 
 import { obterSemanaCardapio, preencherFiltroDeAno } from '../utils/dataUtils.js';
 import { criarModalManager } from '../components/modal.js';
-import { criarRepositorio, TIPOS, COMPONENTES, MACROS, calcularTotais } from '../../../models/modelCardapio.js';
+import { criarRepositorio, TIPOS, COMPONENTES, MACROS, calcularTotais } from '../../../modals/modelCardapio.js';
 
 const DIAS = ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
 const iso = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;

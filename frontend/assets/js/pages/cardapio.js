@@ -134,6 +134,7 @@ export function enter(container) {
       }
     }
     atualizarFormulario(); inicial = snapshot(); manager.abrir(formModal, novo);
+    formModal.querySelector('.modal__body').scrollTop = 0;
   }
   function abrirDetalhe(id, trigger) {
     const refeicao = repo.buscar(id); detalheId = id;
@@ -148,6 +149,7 @@ export function enter(container) {
       lista.append(li);
     }
     atualizarPainel(detalheModal, refeicao.componentes); manager.abrir(detalheModal, trigger);
+    detalheModal.querySelector('.modal__body').scrollTop = 0;
   }
 
   async function carregar() {

@@ -1,4 +1,4 @@
-<div class="modal" id="modal_refeicao_form" data-mode="create" hidden>
+<div class="modal meal-modal" id="modal_refeicao_form" data-mode="create" hidden>
   <div class="modal__overlay" data-modal-close></div>
 
   <div class="modal__dialog modal__dialog--form" role="dialog" aria-modal="true" aria-labelledby="formModalTitulo">
@@ -189,24 +189,34 @@
       </form>
 
       <!-- ===================== PAINEL NUTRICIONAL (lateral) ===================== -->
-      <aside class="nutrition-panel">
-        <h3 class="nutrition-panel__title">PAINEL NUTRICIONAL</h3>
+      <aside class="nutrition-panel" aria-labelledby="formNutritionTitulo">
+        <h3 class="nutrition-panel__title" id="formNutritionTitulo">Informações nutricionais</h3>
+        <p class="nutrition-panel__note">Totais da refeição. Percentuais sobre a massa de macronutrientes.</p>
 
         <ul class="nutrition-panel__list">
           <li class="nutrition-panel__row">
             <span class="nutrition-dot nutrition-dot--carb"></span>
             <span class="nutrition-panel__label">Carboidratos</span>
             <span class="nutrition-panel__value" data-total="carb">0.0<small>g</small></span>
+            <span class="nutrition-ring nutrition-ring--carb" style="--ring-percent:0">
+              <span class="nutrition-ring__percent">0%</span>
+            </span>
           </li>
           <li class="nutrition-panel__row">
             <span class="nutrition-dot nutrition-dot--prot"></span>
             <span class="nutrition-panel__label">Proteínas</span>
             <span class="nutrition-panel__value" data-total="prot">0.0<small>g</small></span>
+            <span class="nutrition-ring nutrition-ring--prot" style="--ring-percent:0">
+              <span class="nutrition-ring__percent">0%</span>
+            </span>
           </li>
           <li class="nutrition-panel__row">
             <span class="nutrition-dot nutrition-dot--lip"></span>
             <span class="nutrition-panel__label">Lipídios</span>
             <span class="nutrition-panel__value" data-total="lip">0.0<small>g</small></span>
+            <span class="nutrition-ring nutrition-ring--lip" style="--ring-percent:0">
+              <span class="nutrition-ring__percent">0%</span>
+            </span>
           </li>
           <li class="nutrition-panel__row">
             <span class="nutrition-dot nutrition-dot--kcal"></span>
@@ -243,17 +253,6 @@
           </div>
         </div>
 
-        <div class="nutrition-rings nutrition-rings--compact">
-          <div class="nutrition-ring nutrition-ring--carb" style="--ring-percent:0">
-            <span class="nutrition-ring__percent">0%</span>
-          </div>
-          <div class="nutrition-ring nutrition-ring--prot" style="--ring-percent:0">
-            <span class="nutrition-ring__percent">0%</span>
-          </div>
-          <div class="nutrition-ring nutrition-ring--lip" style="--ring-percent:0">
-            <span class="nutrition-ring__percent">0%</span>
-          </div>
-        </div>
       </aside>
 
     </div>

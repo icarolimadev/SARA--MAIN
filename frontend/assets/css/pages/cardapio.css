@@ -233,65 +233,6 @@
   cursor: default;
 }
 
-/* ============================ FORMULÁRIO (modal) ========================= */
-.meal-form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.meal-form__section {
-  border: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.meal-form__section-title {
-  padding: 0;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-text-main, #374151);
-}
-
-.meal-form__grid {
-  display: grid;
-  gap: 12px;
-}
-
-.meal-form__grid--2 {
-  grid-template-columns: 1fr 1fr;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.form-group label {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--color-text-main, #374151);
-}
-
-.form-group input {
-  font-family: inherit;
-  font-size: 0.85rem;
-  color: var(--color-text-main, #1f2937);
-  background: var(--color-bg-card, #ffffff);
-  border: 1px solid var(--color-border, #d1d5db);
-  border-radius: var(--radius-sm, 10px);
-  padding: 8px 12px;
-}
-
-.form-group input:focus-visible {
-  outline: 2px solid var(--color-primary, #1f7a4c);
-  outline-offset: 1px;
-}
-
 /* ============================ RESPONSIVO (ajustar)================================= */
 @media (max-width: 1024px) {
   .cardapio-grid {
@@ -316,32 +257,288 @@
   .select-field select {
     width: 100%;
   }
-
-  .meal-form__grid--2 {
-    grid-template-columns: 1fr;
-  }
 }
-/* Dados e feedback dos modais de refeições. */
-.meal-error { color: #b42318; margin: 8px 0; }
-.meal-field-error { color: #b42318; font-size: .8rem; }
-.modal [aria-invalid="true"] { border-color: #b42318; }
 #cardapio-status:empty { display: none; }
-.nutrition-panel, .nutrition-summary { padding: 16px; border: 1px solid var(--color-border, #ddd); border-radius: 12px; background: var(--color-bg-page, #f7f8fa); }
-.nutrition-panel__title, .nutrition-panel__subtitle { font-size: .85rem; margin: 0 0 12px; }
-.nutrition-panel__list, .meal-detail-list { list-style: none; padding: 0; margin: 0; }
-.nutrition-panel__row, .distribution-row { display: flex; gap: 8px; justify-content: space-between; margin-bottom: 8px; font-size: .85rem; }
-.nutrition-panel__label { flex: 1; }
-.nutrition-panel__distribution { margin-top: 20px; }
-.distribution-bar { height: 6px; background: var(--color-border, #ddd); border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
-.distribution-bar__fill { display: block; height: 100%; width: calc(var(--bar-percent) * 1%); background: var(--color-primary, #1f7a4c); }
-.nutrition-rings { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
-.nutrition-ring { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: conic-gradient(var(--color-primary, #1f7a4c) calc(var(--ring-percent) * 1%), var(--color-border, #ddd) 0); }
-.nutrition-ring__percent { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-bg-card, white); font-size: .75rem; }
-.meal-detail-item { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--color-border, #ddd); overflow-wrap: anywhere; }
-.meal-detail-item__macros { font-size: .85rem; color: var(--color-text-muted, #667085); }
-.nutrition-summary { margin-top: 20px; }
-.nutrition-summary__totals { display: flex; flex-wrap: wrap; gap: 16px; }
-.nutrition-summary__item { display: flex; flex-direction: column; }
-.nutrition-summary__label { font-size: .8rem; }
 #cardapio-retry[hidden] { display: none; }
 .cardapio-page__inner button:disabled, .cardapio-page__inner select:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Cadastro, edição e detalhes compartilham este escopo; outros modais não mudam. */
+.meal-modal {
+  --meal-action: var(--ifce-green, #2e7d32);
+  --meal-focus: var(--meal-action);
+  --meal-error: var(--ifce-red, #c62828);
+  --meal-control-border: var(--color-text-muted, #6b7280);
+  color: var(--color-text-main, #1f2937);
+  color-scheme: light;
+}
+
+[data-theme="dark"] .meal-modal {
+  --meal-focus: var(--green-500, #22c55e);
+  --meal-error: var(--ifce-red-light, #ffebee);
+  --meal-error: color-mix(in srgb, var(--ifce-red, #c62828) 40%, var(--white, #fff));
+  color-scheme: dark;
+}
+
+.meal-modal .modal__dialog {
+  max-width: 1080px;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-lg-app, 14px);
+}
+
+.meal-modal .modal__header,
+.meal-modal .modal__footer {
+  position: static;
+  padding: 20px 24px;
+  border-radius: 0;
+}
+
+.meal-modal .modal__header {
+  border-top: 4px solid var(--meal-action);
+  align-items: flex-start;
+}
+
+.meal-modal .modal__header-text,
+.meal-modal .modal__title { min-width: 0; }
+
+.meal-modal .modal__title {
+  flex-wrap: wrap;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.meal-modal .modal__title-date {
+  flex-basis: 100%;
+  font-size: .875rem;
+}
+
+.meal-modal .modal__subtitle { line-height: 1.5; }
+
+.meal-modal .modal__close {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid var(--color-border, #e5e7eb);
+  color: var(--color-text-main, #1f2937);
+}
+
+.meal-modal .modal__body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scroll-padding-block: 16px;
+  padding: 24px;
+}
+
+.meal-modal .modal__body--split {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .7fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.meal-modal .meal-form {
+  min-width: 0;
+  gap: 24px;
+}
+
+.meal-modal .meal-form__section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 16px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-md-app, 10px);
+  background: var(--color-bg-card, #fff);
+}
+
+.meal-modal .meal-form__section-title {
+  padding: 0 6px;
+  font-size: .9375rem;
+  font-weight: 700;
+}
+
+.meal-modal .badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  background: var(--color-primary-light, #e5f5ec);
+  color: var(--color-text-main, #1f2937);
+  font-size: .75rem;
+  letter-spacing: .035em;
+}
+
+.meal-modal .meal-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.meal-modal .form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 6px;
+}
+
+.meal-modal .form-group label {
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.meal-modal .select-field {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+}
+
+.meal-modal .select-field__chevron { top: 15px; }
+
+.meal-modal .form-group :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--meal-control-border);
+  border-radius: var(--radius-sm, 10px);
+  background: var(--color-bg-card, #fff);
+  color: var(--color-text-main, #1f2937);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.meal-modal .form-group select { padding-right: 32px; }
+.meal-modal input::placeholder { color: var(--color-text-muted, #6b7280); opacity: 1; }
+.meal-modal :is(input, select):hover:not(:disabled) { border-color: var(--meal-focus); }
+.meal-modal :focus-visible,
+.meal-modal :is(button, input, select):focus-visible { outline: 3px solid var(--meal-focus); outline-offset: 2px; }
+.meal-modal :is(input, select)[aria-invalid="true"] { border: 2px solid var(--meal-error); }
+.meal-modal .meal-field-error { color: var(--meal-error); font-size: .8125rem; line-height: 1.5; }
+
+.meal-modal .meal-error {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--meal-error);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm, 10px);
+  background: var(--color-bg-page, #f7f8fa);
+  color: var(--meal-error);
+  font-size: .875rem;
+}
+
+.meal-modal .btn-app {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-color: var(--meal-control-border);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.meal-modal .btn-app--primary {
+  background: var(--meal-action);
+  border-color: var(--meal-action);
+  color: var(--white, #fff);
+}
+
+.meal-modal .btn-app--primary:hover:not(:disabled) {
+  background: var(--ifce-dark, #1b5e20);
+  border-color: var(--ifce-dark, #1b5e20);
+}
+
+.meal-modal :is(.btn-app--outline, .modal__close):hover:not(:disabled) {
+  background: var(--color-bg-page, #f7f8fa);
+  border-color: var(--meal-focus);
+}
+
+.meal-modal :is(button, input, select):disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  background: var(--color-bg-page, #f7f8fa);
+  border-color: var(--color-border, #e5e7eb);
+  color: var(--color-text-muted, #6b7280);
+  box-shadow: none;
+}
+
+.meal-modal :is(.nutrition-panel, .nutrition-summary) {
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: var(--radius-lg-app, 14px);
+  background: var(--color-bg-page, #f7f8fa);
+  box-shadow: var(--shadow-card-app);
+}
+
+.meal-modal .nutrition-panel__title { margin: 0; font-size: 1rem; }
+.meal-modal .nutrition-panel__note { margin: 8px 0 16px; color: var(--color-text-muted, #6b7280); font-size: .8125rem; line-height: 1.5; }
+.meal-modal :is(.nutrition-panel__list, .meal-detail-list) { min-width: 0; margin: 0; padding: 0; list-style: none; }
+
+.meal-modal :is(.nutrition-panel__row, .nutrition-summary__item) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 3rem;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border, #e5e7eb);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+
+.meal-modal :is(.nutrition-panel__row, .nutrition-summary__item):last-child { border-bottom: 0; }
+.meal-modal .nutrition-dot { display: none; }
+.meal-modal :is(.nutrition-panel__value, .nutrition-summary__value) { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.meal-modal :is(.nutrition-panel__value, .nutrition-summary__value) small { margin-left: 4px; font-size: inherit; }
+
+/* Os percentuais existentes ficam na linha do nutriente, sem mudar o cálculo. */
+.meal-modal .nutrition-ring {
+  display: block;
+  padding: 3px 5px;
+  border-radius: 6px;
+  background: var(--color-bg-card, #fff);
+  color: var(--color-text-main, #1f2937);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.meal-modal .nutrition-panel__distribution { margin-top: 24px; }
+.meal-modal .nutrition-panel__subtitle { margin: 0 0 16px; font-size: .875rem; }
+.meal-modal .distribution-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: .8125rem; }
+.meal-modal .distribution-row__value { font-variant-numeric: tabular-nums; }
+.meal-modal .distribution-bar { height: 6px; margin-bottom: 16px; border-radius: 8px; background: var(--color-border, #e5e7eb); overflow: hidden; }
+.meal-modal .distribution-bar__fill { display: block; height: 100%; width: calc(var(--bar-percent) * 1%); background: var(--meal-focus); }
+.meal-modal .distribution-bar:last-child { margin-bottom: 0; }
+
+.meal-modal .meal-detail-list { display: grid; gap: 16px; }
+.meal-modal .meal-detail-item { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--color-border, #e5e7eb); border-radius: var(--radius-md-app, 10px); overflow-wrap: anywhere; }
+.meal-modal .meal-detail-item__name { font-weight: 600; }
+.meal-modal .meal-detail-item__macros { color: var(--color-text-muted, #6b7280); font-size: .875rem; line-height: 1.7; }
+
+@media (max-width: 860px) {
+  .meal-modal .modal__body--split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .meal-modal { padding: 8px; }
+  .meal-modal .modal__dialog { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+  .meal-modal :is(.modal__header, .modal__body, .modal__footer) { padding: 16px; }
+  .meal-modal .modal__header { gap: 12px; }
+  .meal-modal .modal__title { font-size: 1.125rem; }
+  .meal-modal .modal__header-actions { gap: 6px; }
+  .meal-modal .js-editar-refeicao { padding-inline: 10px; }
+  .meal-modal .js-editar-refeicao .icon { display: none; }
+  .meal-modal .meal-form__grid { grid-template-columns: minmax(0, 1fr); }
+  .meal-modal .meal-form__section { padding: 12px; }
+  .meal-modal :is(.nutrition-panel, .nutrition-summary) { padding: 16px; }
+  .meal-modal .modal__footer { flex-wrap: wrap; gap: 8px; }
+  .meal-modal .modal__footer .btn-app { flex: 1 1 120px; }
+}

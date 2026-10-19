@@ -1,0 +1,142 @@
+/* Tickets do aluno: composição vertical da referência com largura limitada.
+   O conjunto é ilustrativo; os filtros abaixo não consultam armazenamento. */
+.aluno-tickets {
+  max-width: 760px;
+  --aluno-ticket-azul-bg: #243750;
+  --aluno-ticket-azul: #a5c6ff;
+  --aluno-ticket-vermelho-bg: #472a30;
+  --aluno-ticket-vermelho: #ffa5a5;
+}
+
+.aluno-tickets-filtros {
+  padding: 12px;
+  margin-bottom: 18px;
+}
+
+/* Summary mantém a ação nativa de abrir/recolher, sem marcador decorativo. */
+.aluno-tickets-resumo {
+  list-style: none;
+  cursor: pointer;
+}
+
+.aluno-tickets-resumo::-webkit-details-marker { display: none; }
+
+.aluno-tickets-resumo:focus-visible {
+  outline: 2px solid var(--aluno-texto-ativo);
+  outline-offset: 3px;
+}
+
+.aluno-tickets-resumo .aluno-icone { width: 16px; height: 16px; }
+
+.aluno-tickets-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.aluno-tickets-campo { min-width: 0; }
+
+.aluno-tickets-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--aluno-bg-barra);
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+/* Cabeçalho e cartões continuam em fluxo normal: a página pode rolar inteira. */
+.aluno-tickets-resultados { padding: 0; overflow-wrap: anywhere; }
+
+.aluno-tickets-cabecalho {
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.aluno-tickets-titulo { font-size: 1.125rem; line-height: 1.5; font-weight: 600; }
+.aluno-tickets-contagem { margin-top: 12px; font-size: 0.6875rem; line-height: 1.5; }
+.aluno-tickets-lista { display: grid; gap: 10px; padding: 12px; }
+
+.aluno-ticket {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--aluno-bg-barra);
+}
+
+.aluno-ticket-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.aluno-ticket-refeicao { min-width: 0; flex: 1 1 7rem; }
+.aluno-ticket-label { font-size: 0.5rem; line-height: 1.5; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); }
+.aluno-ticket-nome { margin-top: 6px; font-size: 0.875rem; line-height: 1.5; font-weight: 600; }
+.aluno-tickets .aluno-status-utilizado { background: var(--aluno-ticket-azul-bg); color: var(--aluno-ticket-azul); }
+.aluno-tickets .aluno-status-cancelado { background: var(--aluno-ticket-vermelho-bg); color: var(--aluno-ticket-vermelho); }
+
+/* A grade passa para uma coluna com fonte ampliada, evitando dividir datas.
+   Códigos longos podem quebrar sem aumentar a largura da página. */
+.aluno-ticket-dados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+  gap: 10px;
+  margin: 18px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.aluno-ticket-dado { min-width: 0; }
+.aluno-ticket-termo { color: var(--color-text-muted); font-size: 0.5625rem; line-height: 1.6; }
+.aluno-ticket-valor { margin: 4px 0 0; font-size: 0.625rem; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+
+.aluno-ticket-cancelar:disabled {
+  margin-top: 12px;
+  border-color: #93434e;
+  background: var(--aluno-ticket-vermelho-bg);
+  color: var(--aluno-ticket-vermelho);
+}
+
+.aluno-ticket-aviso { margin-top: 8px; color: var(--color-text-muted); font-size: 0.625rem; line-height: 1.5; }
+.aluno-tickets-vazio { padding: 20px 8px; color: var(--color-text-muted); font-size: 0.75rem; line-height: 1.6; text-align: center; }
+
+/* Filtros declarativos dos quatro exemplos. :checked acompanha os selects;
+   display:none também retira os cartões incompatíveis da árvore acessível. */
+.aluno-tickets:has(#aluno-filtro-mes option[value="09"]:checked) .aluno-ticket:not([data-aluno-mes="09"]),
+.aluno-tickets:has(#aluno-filtro-mes option[value="10"]:checked) .aluno-ticket:not([data-aluno-mes="10"]),
+.aluno-tickets:has(#aluno-filtro-ano option[value="2026"]:checked) .aluno-ticket:not([data-aluno-ano="2026"]),
+.aluno-tickets:has(#aluno-filtro-status option[value="reservado"]:checked) .aluno-ticket:not([data-aluno-status="reservado"]),
+.aluno-tickets:has(#aluno-filtro-status option[value="utilizado"]:checked) .aluno-ticket:not([data-aluno-status="utilizado"]),
+.aluno-tickets:has(#aluno-filtro-status option[value="cancelado"]:checked) .aluno-ticket:not([data-aluno-status="cancelado"]),
+.aluno-tickets:has(#aluno-filtro-status option[value="expirado"]:checked) .aluno-ticket:not([data-aluno-status="expirado"]) {
+  display: none;
+}
+
+/* Contagem estática restrita aos exemplos conhecidos. Não é uma regra de
+   negócio: os quatro registros se dividem em dois meses e quatro estados. */
+.aluno-total-dois, .aluno-total-um, .aluno-total-zero, .aluno-tickets-vazio { display: none; }
+.aluno-tickets:has(#aluno-filtro-mes option:not([value="todos"]):checked) .aluno-total-quatro { display: none; }
+.aluno-tickets:has(#aluno-filtro-mes option:not([value="todos"]):checked) .aluno-total-dois { display: inline; }
+.aluno-tickets:has(#aluno-filtro-status option:not([value="todos"]):checked) :is(.aluno-total-quatro, .aluno-total-dois) { display: none; }
+.aluno-tickets:has(#aluno-filtro-status option:not([value="todos"]):checked) .aluno-total-um { display: inline; }
+
+/* Setembro não possui reservado/utilizado; outubro não possui cancelado/expirado. */
+.aluno-tickets:has(#aluno-filtro-mes option[value="09"]:checked):has(#aluno-filtro-status option:is([value="reservado"], [value="utilizado"]):checked),
+.aluno-tickets:has(#aluno-filtro-mes option[value="10"]:checked):has(#aluno-filtro-status option:is([value="cancelado"], [value="expirado"]):checked) {
+  .aluno-total-um { display: none; }
+  .aluno-total-zero { display: inline; }
+  .aluno-tickets-vazio { display: block; }
+}
+
+@media (min-width: 768px) {
+  .aluno-tickets-campos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

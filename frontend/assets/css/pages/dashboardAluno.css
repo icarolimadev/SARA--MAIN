@@ -1,0 +1,251 @@
+/* Dashboard do aluno: compõe as superfícies e os estados compartilhados.
+   Só o conteúdo desta página recebe os arranjos abaixo. */
+.aluno-dashboard-data {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aluno-dashboard-data .aluno-icone {
+  width: 15px;
+  height: 15px;
+}
+
+/* Duas colunas desde 320px; altura mínima reproduz a referência sem cortar
+   descrições maiores nem impedir o aumento da fonte. */
+.aluno-indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.aluno-indicador {
+  min-height: 154px;
+  padding: 14px;
+  border-radius: 16px;
+}
+
+.aluno-indicador-icone {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-light);
+  color: var(--aluno-texto-ativo);
+}
+
+.aluno-indicador-icone .aluno-icone {
+  width: 18px;
+  height: 18px;
+}
+
+.aluno-indicador-azul {
+  background: var(--color-accent-blue-light);
+  color: var(--color-accent-blue);
+}
+
+.aluno-indicador-laranja {
+  background: var(--color-accent-orange-light);
+  color: var(--color-accent-orange);
+}
+
+.aluno-indicador-vermelho {
+  background: var(--color-accent-red-light);
+  color: var(--color-accent-red);
+}
+
+.aluno-indicador-valor {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.aluno-indicador-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.aluno-indicador-detalhe {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.6;
+}
+
+/* A ordem permanece semana → reserva, mesmo quando os painéis ficam lado a lado. */
+.aluno-dashboard-paineis {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+}
+
+.aluno-semana,
+.aluno-proxima {
+  padding: 14px;
+  border-radius: 20px;
+}
+
+.aluno-semana-periodo {
+  flex-shrink: 0;
+  padding-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.6;
+}
+
+/* A rolagem horizontal pertence apenas à faixa. O tabindex do HTML permite
+   usar as setas do teclado; não há arraste ou carrossel em JavaScript. */
+.aluno-semana-faixa {
+  margin-top: 16px;
+  padding: 2px 2px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--color-text-muted) var(--aluno-bg-barra);
+}
+
+.aluno-semana-lista {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(142px, 1fr);
+  gap: 8px;
+}
+
+.aluno-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 150px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--aluno-bg-barra);
+  scroll-snap-align: start;
+  overflow-wrap: anywhere;
+}
+
+.aluno-dia-reservado {
+  border-color: var(--color-primary);
+  background: linear-gradient(var(--color-primary-light), var(--aluno-bg-barra));
+}
+
+.aluno-dia-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.aluno-dia-nome,
+.aluno-dia-refeicao {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.aluno-dia-nome {
+  text-decoration: none;
+}
+
+.aluno-dia-data,
+.aluno-dia-horario {
+  color: var(--color-text-muted);
+  font-size: 0.5625rem;
+  line-height: 1.6;
+}
+
+.aluno-dia-horario {
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+
+.aluno-dia .aluno-status {
+  margin-top: auto;
+}
+
+/* Próxima reserva: informações rotuladas em lista de descrição, sem tabela
+   rígida. A ação ainda não conectada conserva espaço de toque acessível. */
+.aluno-proxima-selo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--aluno-texto-ativo);
+}
+
+.aluno-proxima-selo .aluno-icone {
+  width: 16px;
+  height: 16px;
+}
+
+.aluno-reserva {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--aluno-bg-barra);
+}
+
+.aluno-reserva-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.aluno-reserva-titulo .aluno-icone {
+  color: var(--aluno-texto-ativo);
+}
+
+.aluno-reserva-dados {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+}
+
+.aluno-reserva-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 8px;
+  font-size: 0.625rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.aluno-reserva-label {
+  color: var(--color-text-muted);
+}
+
+.aluno-reserva-valor {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.aluno-proxima .aluno-botao {
+  margin-top: 12px;
+}
+
+/* No tablet, quatro indicadores e dois painéis aproveitam a largura;
+   a reserva mantém proporções próximas às da referência mobile. */
+@media (min-width: 768px) {
+  .aluno-indicadores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .aluno-dashboard-paineis {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    gap: 20px;
+  }
+}

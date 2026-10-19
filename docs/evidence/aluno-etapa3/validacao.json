@@ -1,0 +1,481 @@
+{
+  "layouts": [
+    {
+      "viewport": [
+        320,
+        852
+      ],
+      "scrollWidth": 320,
+      "days": [
+        {
+          "x": 16,
+          "y": 217.78125,
+          "width": 44.65625,
+          "height": 54
+        },
+        {
+          "x": 64.65625,
+          "y": 217.78125,
+          "width": 44.671875,
+          "height": 54
+        },
+        {
+          "x": 113.328125,
+          "y": 217.78125,
+          "width": 44.671875,
+          "height": 54
+        },
+        {
+          "x": 162,
+          "y": 217.78125,
+          "width": 44.65625,
+          "height": 54
+        },
+        {
+          "x": 210.65625,
+          "y": 217.78125,
+          "width": 44.671875,
+          "height": 54
+        },
+        {
+          "x": 259.328125,
+          "y": 217.78125,
+          "width": 44.671875,
+          "height": 54
+        }
+      ],
+      "meals": [
+        {
+          "x": 29,
+          "y": 351.171875,
+          "width": 262,
+          "height": 72.78125
+        },
+        {
+          "x": 29,
+          "y": 431.953125,
+          "width": 262,
+          "height": 72.78125
+        },
+        {
+          "x": 29,
+          "y": 512.734375,
+          "width": 262,
+          "height": 72.78125
+        }
+      ],
+      "panel": {
+        "x": 16,
+        "y": 285.78125,
+        "width": 288,
+        "height": 312.734375
+      },
+      "scripts": 0
+    },
+    {
+      "viewport": [
+        393,
+        852
+      ],
+      "scrollWidth": 393,
+      "days": [
+        {
+          "x": 16,
+          "y": 199.78125,
+          "width": 55.15625,
+          "height": 54
+        },
+        {
+          "x": 77.15625,
+          "y": 199.78125,
+          "width": 55.171875,
+          "height": 54
+        },
+        {
+          "x": 138.328125,
+          "y": 199.78125,
+          "width": 55.171875,
+          "height": 54
+        },
+        {
+          "x": 199.5,
+          "y": 199.78125,
+          "width": 55.15625,
+          "height": 54
+        },
+        {
+          "x": 260.65625,
+          "y": 199.78125,
+          "width": 55.171875,
+          "height": 54
+        },
+        {
+          "x": 321.828125,
+          "y": 199.78125,
+          "width": 55.171875,
+          "height": 54
+        }
+      ],
+      "meals": [
+        {
+          "x": 29,
+          "y": 333.171875,
+          "width": 335,
+          "height": 66
+        },
+        {
+          "x": 29,
+          "y": 407.171875,
+          "width": 335,
+          "height": 66
+        },
+        {
+          "x": 29,
+          "y": 481.171875,
+          "width": 335,
+          "height": 66
+        }
+      ],
+      "panel": {
+        "x": 16,
+        "y": 267.78125,
+        "width": 361,
+        "height": 292.390625
+      },
+      "scripts": 0
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "scrollWidth": 430,
+      "days": [
+        {
+          "x": 16,
+          "y": 199.78125,
+          "width": 61.328125,
+          "height": 54
+        },
+        {
+          "x": 83.328125,
+          "y": 199.78125,
+          "width": 61.328125,
+          "height": 54
+        },
+        {
+          "x": 150.65625,
+          "y": 199.78125,
+          "width": 61.328125,
+          "height": 54
+        },
+        {
+          "x": 217.984375,
+          "y": 199.78125,
+          "width": 61.34375,
+          "height": 54
+        },
+        {
+          "x": 285.328125,
+          "y": 199.78125,
+          "width": 61.328125,
+          "height": 54
+        },
+        {
+          "x": 352.65625,
+          "y": 199.78125,
+          "width": 61.328125,
+          "height": 54
+        }
+      ],
+      "meals": [
+        {
+          "x": 29,
+          "y": 333.171875,
+          "width": 372,
+          "height": 66
+        },
+        {
+          "x": 29,
+          "y": 407.171875,
+          "width": 372,
+          "height": 66
+        },
+        {
+          "x": 29,
+          "y": 481.171875,
+          "width": 372,
+          "height": 66
+        }
+      ],
+      "panel": {
+        "x": 16,
+        "y": 267.78125,
+        "width": 398,
+        "height": 292.390625
+      },
+      "scripts": 0
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scrollWidth": 768,
+      "days": [
+        {
+          "x": 28,
+          "y": 207.78125,
+          "width": 113.65625,
+          "height": 54
+        },
+        {
+          "x": 147.65625,
+          "y": 207.78125,
+          "width": 113.671875,
+          "height": 54
+        },
+        {
+          "x": 267.328125,
+          "y": 207.78125,
+          "width": 113.65625,
+          "height": 54
+        },
+        {
+          "x": 386.984375,
+          "y": 207.78125,
+          "width": 113.671875,
+          "height": 54
+        },
+        {
+          "x": 506.65625,
+          "y": 207.78125,
+          "width": 113.671875,
+          "height": 54
+        },
+        {
+          "x": 626.328125,
+          "y": 207.78125,
+          "width": 113.65625,
+          "height": 54
+        }
+      ],
+      "meals": [
+        {
+          "x": 41,
+          "y": 341.171875,
+          "width": 686,
+          "height": 66
+        },
+        {
+          "x": 41,
+          "y": 415.171875,
+          "width": 686,
+          "height": 66
+        },
+        {
+          "x": 41,
+          "y": 489.171875,
+          "width": 686,
+          "height": 66
+        }
+      ],
+      "panel": {
+        "x": 28,
+        "y": 275.78125,
+        "width": 712,
+        "height": 292.390625
+      },
+      "scripts": 0
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1440,
+      "days": [
+        {
+          "x": 364,
+          "y": 207.78125,
+          "width": 113.65625,
+          "height": 54
+        },
+        {
+          "x": 483.65625,
+          "y": 207.78125,
+          "width": 113.671875,
+          "height": 54
+        },
+        {
+          "x": 603.328125,
+          "y": 207.78125,
+          "width": 113.65625,
+          "height": 54
+        },
+        {
+          "x": 722.984375,
+          "y": 207.78125,
+          "width": 113.671875,
+          "height": 54
+        },
+        {
+          "x": 842.65625,
+          "y": 207.78125,
+          "width": 113.671875,
+          "height": 54
+        },
+        {
+          "x": 962.328125,
+          "y": 207.78125,
+          "width": 113.65625,
+          "height": 54
+        }
+      ],
+      "meals": [
+        {
+          "x": 377,
+          "y": 341.171875,
+          "width": 686,
+          "height": 66
+        },
+        {
+          "x": 377,
+          "y": 415.171875,
+          "width": 686,
+          "height": 66
+        },
+        {
+          "x": 377,
+          "y": 489.171875,
+          "width": 686,
+          "height": 66
+        }
+      ],
+      "panel": {
+        "x": 364,
+        "y": 275.78125,
+        "width": 712,
+        "height": 292.390625
+      },
+      "scripts": 0
+    }
+  ],
+  "keyboard": {
+    "skipFocus": "aluno-pular",
+    "skipTarget": "aluno-conteudo",
+    "dayFocus": "aluno-dia-seg",
+    "dayChecks": [
+      {
+        "checked": "aluno-dia-seg",
+        "visible": [
+          "aluno-cardapio-seg"
+        ],
+        "focusOutline": "solid"
+      },
+      {
+        "checked": "aluno-dia-ter",
+        "visible": [
+          "aluno-cardapio-ter"
+        ],
+        "focusOutline": "solid"
+      },
+      {
+        "checked": "aluno-dia-qua",
+        "visible": [
+          "aluno-cardapio-qua"
+        ],
+        "focusOutline": "solid"
+      },
+      {
+        "checked": "aluno-dia-qui",
+        "visible": [
+          "aluno-cardapio-qui"
+        ],
+        "focusOutline": "solid"
+      },
+      {
+        "checked": "aluno-dia-sex",
+        "visible": [
+          "aluno-cardapio-sex"
+        ],
+        "focusOutline": "solid"
+      },
+      {
+        "checked": "aluno-dia-sab",
+        "visible": [
+          "aluno-cardapio-sab"
+        ],
+        "focusOutline": "solid"
+      }
+    ]
+  },
+  "accessibleHeadingsOnSaturday": [
+    "Cardápio",
+    "Sábado"
+  ],
+  "touchDay": "aluno-dia-seg",
+  "text200percentWithLongText": [
+    {
+      "viewport": [
+        320,
+        852
+      ],
+      "scrollWidth": 320,
+      "contentBottom": 660.125,
+      "navTop": 741,
+      "dayRows": 2
+    },
+    {
+      "viewport": [
+        393,
+        400
+      ],
+      "scrollWidth": 393,
+      "contentBottom": 207.9375,
+      "navTop": 289,
+      "dayRows": 2
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scrollWidth": 753,
+      "contentBottom": 832.359375,
+      "navTop": 941,
+      "dayRows": 1
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1425,
+      "contentBottom": 708.359375,
+      "navTop": 817,
+      "dayRows": 1
+    }
+  ],
+  "limits": {
+    "scripts": 0,
+    "mealsDisabled": true,
+    "notice": "Dados ilustrativos"
+  },
+  "consoleErrors": [],
+  "environment": "Chrome headless; emulação mobile nas larguras 320, 393 e 430, sem Safari ou dispositivo físico.",
+  "dashboardVisualRegression": [
+    {
+      "width": 393,
+      "identical": true,
+      "differenceBounds": null,
+      "baseline": "Mesmo HTML atual com CSS anterior à etapa 3, aplicado só no navegador"
+    },
+    {
+      "width": 1440,
+      "identical": true,
+      "differenceBounds": null,
+      "baseline": "Mesmo HTML atual com CSS anterior à etapa 3, aplicado só no navegador"
+    }
+  ]
+}

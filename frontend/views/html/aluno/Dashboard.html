@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dashboard do aluno — SARA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+</head>
+<body class="app-page aluno-page">
+  <!-- Dashboard do aluno: navegação SPA e dados ilustrativos preservados. -->
+  <a class="aluno-pular" href="#aluno-conteudo">Pular para o conteúdo</a>
+
+  <!-- Logo existente em escala mobile; o sino não simula notificações reais. -->
+  <header class="aluno-topo">
+    <div class="aluno-topo-conteudo">
+      <a class="aluno-logo" href="#aluno-conteudo" aria-label="SARA — início da área do aluno">
+        <span class="sara-logo aluno-marca" aria-hidden="true">
+          <span class="sara-logo__letter sara-logo__letter--green aluno-letra">S</span>
+          <span class="sara-logo__letter sara-logo__letter--red aluno-letra">A</span>
+          <span class="sara-logo__letter sara-logo__letter--green aluno-letra">R</span>
+          <span class="sara-logo__letter sara-logo__letter--red aluno-letra">A</span>
+        </span>
+      </a>
+      <button class="aluno-notificacoes" type="button" disabled
+        aria-label="Notificações indisponíveis" title="Notificações indisponíveis">
+        <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo visual do Dashboard. Datas e valores vêm das referências;
+       não são dados de uma conta nem resultado de reservas reais. -->
+  <main class="aluno-conteudo aluno-dashboard" id="aluno-conteudo" data-page="dashboardAluno"
+    tabindex="-1" aria-labelledby="aluno-titulo" aria-describedby="aluno-dashboard-aviso">
+    <header class="aluno-dashboard-cabecalho">
+      <div class="aluno-dashboard-titulo">
+        <h1 class="aluno-titulo" id="aluno-titulo">Dashboard</h1>
+        <p class="aluno-dashboard-aviso" id="aluno-dashboard-aviso">Dados ilustrativos</p>
+      </div>
+      <p class="aluno-subtitulo aluno-dashboard-data">
+        <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>
+        </svg>
+        <time class="aluno-dashboard-dia" datetime="2026-10-06">terça-feira, 6 de outubro de 2026</time>
+      </p>
+    </header>
+
+    <!-- Indicadores na mesma ordem das referências: refeição, reserva,
+         tickets e cardápio. Os números não são calculados nesta etapa. -->
+    <section class="aluno-indicadores" aria-label="Resumo das refeições e reservas">
+      <article class="aluno-card aluno-indicador" aria-labelledby="aluno-indicador-refeicao">
+        <span class="aluno-indicador-icone" aria-hidden="true">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>
+        </span>
+        <p class="aluno-indicador-valor">Almoço</p>
+        <h2 class="aluno-indicador-label" id="aluno-indicador-refeicao">Próxima refeição</h2>
+        <p class="aluno-indicador-detalhe">Hoje, 11:30 – 12:10</p>
+      </article>
+
+      <article class="aluno-card aluno-indicador" aria-labelledby="aluno-indicador-reserva">
+        <span class="aluno-indicador-icone aluno-indicador-azul" aria-hidden="true">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 12 4 4L19 6"/>
+          </svg>
+        </span>
+        <p class="aluno-indicador-valor">Reservado</p>
+        <h2 class="aluno-indicador-label" id="aluno-indicador-reserva">Minha reserva</h2>
+        <p class="aluno-indicador-detalhe">Almoço de hoje</p>
+      </article>
+
+      <article class="aluno-card aluno-indicador" aria-labelledby="aluno-indicador-tickets">
+        <span class="aluno-indicador-icone aluno-indicador-laranja" aria-hidden="true">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM14 6v2m0 3v2m0 3v2"/>
+          </svg>
+        </span>
+        <p class="aluno-indicador-valor">3</p>
+        <h2 class="aluno-indicador-label" id="aluno-indicador-tickets">Tickets da semana</h2>
+        <p class="aluno-indicador-detalhe">Tickets reservados</p>
+      </article>
+
+      <article class="aluno-card aluno-indicador" aria-labelledby="aluno-indicador-cardapio">
+        <span class="aluno-indicador-icone aluno-indicador-vermelho" aria-hidden="true">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c3 3 4 6 4 10h-4"/>
+          </svg>
+        </span>
+        <p class="aluno-indicador-valor">4%</p>
+        <h2 class="aluno-indicador-label" id="aluno-indicador-cardapio">Indice de desperdicio</h2>
+        <p class="aluno-indicador-detalhe">atualização semanal</p>
+      </article>
+    </section>
+
+    <div class="aluno-dashboard-paineis">
+      <!-- Apenas as refeições visíveis nas referências; nenhum outro dia
+           recebe dados ou status presumidos. Rolagem nativa por toque/teclado. -->
+      <section class="aluno-card aluno-semana" aria-labelledby="aluno-semana-titulo">
+        <div class="aluno-painel-cabecalho">
+          <h2 class="aluno-painel-titulo" id="aluno-semana-titulo">Refeições da Semana</h2>
+          <p class="aluno-semana-periodo">05 a 10 de outubro</p>
+        </div>
+        <p class="aluno-painel-subtitulo">Acompanhe suas refeições e reservas</p>
+        <p class="aluno-sr" id="aluno-semana-ajuda">Role horizontalmente para conferir as refeições. Pelo teclado, use as setas esquerda e direita.</p>
+        <div class="aluno-semana-faixa" tabindex="0" role="region"
+          aria-labelledby="aluno-semana-titulo" aria-describedby="aluno-semana-ajuda">
+          <ul class="aluno-semana-lista">
+            <li class="aluno-dia">
+              <div class="aluno-dia-cabecalho">
+                <abbr class="aluno-dia-nome" title="Segunda-feira">Seg</abbr>
+                <time class="aluno-dia-data" datetime="2026-10-05">05/10</time>
+              </div>
+              <h3 class="aluno-dia-refeicao">Café da manhã</h3>
+              <p class="aluno-dia-horario">07:00 – 08:30</p>
+              <span class="aluno-status">Encerrado</span>
+            </li>
+            <li class="aluno-dia aluno-dia-reservado">
+              <div class="aluno-dia-cabecalho">
+                <abbr class="aluno-dia-nome" title="Terça-feira">Ter</abbr>
+                <time class="aluno-dia-data" datetime="2026-10-06">06/10</time>
+              </div>
+              <h3 class="aluno-dia-refeicao">Almoço</h3>
+              <p class="aluno-dia-horario">11:30 – 13:00</p>
+              <span class="aluno-status aluno-status-reservado">Reservado</span>
+            </li>
+            <li class="aluno-dia">
+              <div class="aluno-dia-cabecalho">
+                <abbr class="aluno-dia-nome" title="Quarta-feira">Qua</abbr>
+                <time class="aluno-dia-data" datetime="2026-10-07">07/10</time>
+              </div>
+              <h3 class="aluno-dia-refeicao">Almoço</h3>
+              <p class="aluno-dia-horario">11:30 – 13:00</p>
+              <span class="aluno-status aluno-status-disponivel">Disponível</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Reserva de exemplo: informações estáticas, sem emissão de ticket. -->
+      <section class="aluno-card aluno-proxima" aria-labelledby="aluno-proxima-titulo">
+        <div class="aluno-painel-cabecalho">
+          <div class="aluno-proxima-cabecalho">
+            <h2 class="aluno-painel-titulo" id="aluno-proxima-titulo">Minha próxima reserva</h2>
+            <p class="aluno-painel-subtitulo">Seu próximo acesso ao restaurante</p>
+          </div>
+          <span class="aluno-proxima-selo" aria-hidden="true">
+            <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 12 4 4L19 6"/>
+            </svg>
+          </span>
+        </div>
+        <div class="aluno-reserva">
+          <h3 class="aluno-reserva-titulo">
+            <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c3 3 4 6 4 10h-4"/>
+            </svg>
+            Almoço
+          </h3>
+          <dl class="aluno-reserva-dados">
+            <div class="aluno-reserva-linha">
+              <dt class="aluno-reserva-label">Data</dt>
+              <dd class="aluno-reserva-valor"><time class="aluno-reserva-data" datetime="2026-10-06">06/10/2026</time></dd>
+            </div>
+            <div class="aluno-reserva-linha">
+              <dt class="aluno-reserva-label">Horário</dt>
+              <dd class="aluno-reserva-valor">11:30 – 13:00</dd>
+            </div>
+            <div class="aluno-reserva-linha">
+              <dt class="aluno-reserva-label">Status</dt>
+              <dd class="aluno-reserva-valor"><span class="aluno-status aluno-status-reservado">Reservado</span></dd>
+            </div>
+          </dl>
+        </div>
+        <a class="aluno-botao" href="tickets.html#ticketsAluno" data-spa-route="ticketsAluno">Ver ticket</a>
+        <p class="aluno-sr" id="aluno-ticket-aviso">Ticket ilustrativo. O link abre a lista de exemplos, sem consultar reservas reais.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Navegação SPA com href real; saída encerra apenas a sessão local. -->
+  <nav class="aluno-nav" aria-label="Navegação do aluno">
+    <ul class="aluno-nav-lista">
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="Dashboard.html#dashboardAluno" data-spa-route="dashboardAluno" aria-current="page">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 3h8v8H3zm10 0h8v5h-8zM3 13h8v8H3zm10-3h8v11h-8z"/>
+          </svg>
+          <span class="aluno-nav-texto">Início</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="Cardapio.html#cardapioAluno" data-spa-route="cardapioAluno">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c3 3 4 6 4 10h-4"/>
+          </svg>
+          <span class="aluno-nav-texto">Cardápio</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="tickets.html#ticketsAluno" data-spa-route="ticketsAluno">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM14 6v2m0 3v2m0 3v2"/>
+          </svg>
+          <span class="aluno-nav-texto">Tickets</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="perfil.html#perfilAluno" data-spa-route="perfilAluno">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+          </svg>
+          <span class="aluno-nav-texto">Perfil</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <button class="aluno-nav-item" type="button" data-acesso-sair>
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4h6v16h-6M3 12h12m-4-4 4 4-4 4"/>
+          </svg>
+          <span class="aluno-nav-texto">Sair</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+<script type="module" src="../../../assets/js/main.js"></script>
+</body>
+</html>

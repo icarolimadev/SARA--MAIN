@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Perfil do aluno — SARA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+</head>
+<body class="app-page aluno-page">
+  <!-- Perfil do aluno: SPA compartilhada, sem consulta de dados pessoais. -->
+  <a class="aluno-pular" href="#aluno-conteudo">Pular para o conteúdo</a>
+
+  <!-- Logo existente em escala mobile; o sino não simula notificações reais. -->
+  <header class="aluno-topo">
+    <div class="aluno-topo-conteudo">
+      <a class="aluno-logo" href="#aluno-conteudo" aria-label="SARA — área do aluno">
+        <span class="sara-logo aluno-marca" aria-hidden="true">
+          <span class="sara-logo__letter sara-logo__letter--green aluno-letra">S</span>
+          <span class="sara-logo__letter sara-logo__letter--red aluno-letra">A</span>
+          <span class="sara-logo__letter sara-logo__letter--green aluno-letra">R</span>
+          <span class="sara-logo__letter sara-logo__letter--red aluno-letra">A</span>
+        </span>
+      </a>
+      <button class="aluno-notificacoes" type="button" disabled
+        aria-label="Notificações indisponíveis" title="Notificações indisponíveis">
+        <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Estrutura do perfil da nutricionista adaptada ao cadastro do aluno.
+       Nenhum dado pessoal é inferido antes da integração de uma conta. -->
+  <main class="aluno-conteudo aluno-perfil" id="aluno-conteudo" data-page="perfilAluno"
+    tabindex="-1" aria-labelledby="aluno-titulo" aria-describedby="aluno-perfil-aviso">
+    <header class="aluno-cabecalho">
+      <div class="aluno-cabecalho-linha">
+        <h1 class="aluno-titulo" id="aluno-titulo">Meu perfil</h1>
+        <p class="aluno-aviso">Prévia do perfil</p>
+      </div>
+      <p class="aluno-subtitulo">Confira suas informações pessoais, acadêmicas e da conta.</p>
+    </header>
+
+    <!-- Reutiliza avatar, identificação e borda verde do componente cfg-header. -->
+    <section class="cfg-header aluno-perfil-resumo" aria-labelledby="aluno-perfil-nome">
+      <div class="cfg-header__avatar aluno-perfil-avatar" aria-hidden="true">
+        <svg class="cfg-header__avatar-icon aluno-perfil-icone" fill="none" stroke="currentColor"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
+        </svg>
+      </div>
+      <div class="cfg-header__info aluno-perfil-info">
+        <h2 class="cfg-header__name aluno-perfil-nome" id="aluno-perfil-nome">Perfil do aluno</h2>
+        <div class="cfg-header__meta aluno-perfil-meta">
+          <span class="cfg-header__badge aluno-perfil-badge">Aluno</span>
+          <span class="cfg-header__institution aluno-perfil-instituicao">IFCE</span>
+        </div>
+      </div>
+      <div class="aluno-perfil-acoes">
+        <button class="aluno-botao aluno-perfil-editar" type="button" disabled aria-describedby="aluno-perfil-edicao">
+          <svg class="aluno-icone" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125"/>
+          </svg>
+          Editar dados
+        </button>
+        <p class="aluno-aviso" id="aluno-perfil-edicao">Edição indisponível nesta prévia.</p>
+      </div>
+    </section>
+    <p class="aluno-perfil-aviso" id="aluno-perfil-aviso">Os dados ainda não estão vinculados a uma conta. Os campos abaixo estão apenas para consulta.</p>
+
+    <!-- Listas de definições preservam rótulo/valor e permitem texto longo.
+         Não são inputs editáveis nem um formulário de envio. -->
+    <div class="cfg-fields aluno-perfil-grupos">
+      <section class="cfg-fields__column aluno-perfil-grupo" aria-labelledby="aluno-perfil-pessoais">
+        <h2 class="cfg-fields__title aluno-perfil-titulo" id="aluno-perfil-pessoais">Dados pessoais</h2>
+        <dl class="aluno-perfil-dados">
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">Nome completo</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">CPF</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">Data de nascimento</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">Cidade</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">Contato do responsável (telefone)</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section class="cfg-fields__column aluno-perfil-grupo" aria-labelledby="aluno-perfil-academicos">
+        <h2 class="cfg-fields__title aluno-perfil-titulo" id="aluno-perfil-academicos">Dados acadêmicos</h2>
+        <dl class="aluno-perfil-dados">
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">Matrícula</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">Curso</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">Turma</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">Campus</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">E-mail institucional</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section class="cfg-fields__column aluno-perfil-grupo" aria-labelledby="aluno-perfil-conta">
+        <h2 class="cfg-fields__title aluno-perfil-titulo" id="aluno-perfil-conta">Dados da conta</h2>
+        <dl class="aluno-perfil-dados">
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">Nome social</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">Nome de usuário</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não disponível nesta prévia</span>
+            </dd>
+          </div>
+          <div class="cfg-fields__group aluno-perfil-campo">
+            <dt class="cfg-fields__label aluno-perfil-label">Senha</dt>
+            <dd class="cfg-fields__input aluno-perfil-valor">
+              <svg class="cfg-fields__lock-icon aluno-perfil-cadeado" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="12" rx="2"/>
+              </svg>
+              <span class="aluno-perfil-texto">Não exibida</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <!-- Navegação SPA com href real; saída encerra apenas a sessão local. -->
+  <nav class="aluno-nav" aria-label="Navegação do aluno">
+    <ul class="aluno-nav-lista">
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="Dashboard.html#dashboardAluno" data-spa-route="dashboardAluno">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 3h8v8H3zm10 0h8v5h-8zM3 13h8v8H3zm10-3h8v11h-8z"/>
+          </svg>
+          <span class="aluno-nav-texto">Início</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="Cardapio.html#cardapioAluno" data-spa-route="cardapioAluno">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c3 3 4 6 4 10h-4"/>
+          </svg>
+          <span class="aluno-nav-texto">Cardápio</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="tickets.html#ticketsAluno" data-spa-route="ticketsAluno">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM14 6v2m0 3v2m0 3v2"/>
+          </svg>
+          <span class="aluno-nav-texto">Tickets</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="perfil.html#perfilAluno" data-spa-route="perfilAluno" aria-current="page">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+          </svg>
+          <span class="aluno-nav-texto">Perfil</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <button class="aluno-nav-item" type="button" data-acesso-sair>
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4h6v16h-6M3 12h12m-4-4 4 4-4 4"/>
+          </svg>
+          <span class="aluno-nav-texto">Sair</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+<script type="module" src="../../../assets/js/main.js"></script>
+</body>
+</html>

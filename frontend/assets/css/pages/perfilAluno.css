@@ -1,0 +1,56 @@
+/* Reutiliza os componentes cfg-* do perfil da nutricionista. As adaptações
+   ficam no escopo aluno-perfil para preservar a tela original. */
+.aluno-perfil .aluno-perfil-resumo {
+  flex-wrap: wrap;
+  padding: 16px;
+  border-inline: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.aluno-perfil .aluno-perfil-info { min-width: 0; flex: 1 1 9rem; }
+.aluno-perfil .aluno-perfil-meta { flex-wrap: wrap; }
+.aluno-perfil .aluno-perfil-badge { color: var(--aluno-texto-ativo); }
+.aluno-perfil .aluno-perfil-instituicao { color: var(--color-text-muted); }
+
+/* A ação ocupa uma linha inteira no celular, sem competir com o nome. */
+.aluno-perfil-acoes { flex: 1 1 100%; min-width: 0; }
+.aluno-perfil-acoes .aluno-aviso { margin-top: 8px; }
+.aluno-perfil-aviso { margin-top: 14px; font-size: 0.75rem; line-height: 1.6; color: var(--color-text-muted); }
+
+/* As três colunas originais viram grupos verticais no celular. A grade
+   aumenta o número de colunas somente quando há espaço para os dados. */
+.aluno-perfil .aluno-perfil-grupos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+}
+
+.aluno-perfil .aluno-perfil-grupo { min-width: 0; gap: 14px; }
+.aluno-perfil .aluno-perfil-titulo { margin-bottom: 0; }
+.aluno-perfil-dados { display: grid; gap: 16px; margin: 0; }
+.aluno-perfil .aluno-perfil-label { color: var(--aluno-texto-ativo); font-size: 0.625rem; overflow-wrap: anywhere; }
+
+/* Valores em texto quebram em várias linhas; não cortam e-mails ou nomes.
+   O cadeado é decorativo: o aviso explica que a tela é somente consulta. */
+.aluno-perfil .aluno-perfil-valor {
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  align-items: flex-start;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.aluno-perfil-texto { min-width: 0; overflow-wrap: anywhere; }
+.aluno-perfil-cadeado { margin-top: 1px; }
+
+@media (min-width: 768px) {
+  .aluno-perfil .aluno-perfil-grupos {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    padding: 24px;
+  }
+
+  .aluno-perfil-acoes { flex: 0 1 15rem; }
+}

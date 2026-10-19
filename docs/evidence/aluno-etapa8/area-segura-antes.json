@@ -1,0 +1,12 @@
+{
+  "viewport": [
+    393,
+    400
+  ],
+  "top": 40.5,
+  "bottom": 359.5,
+  "esperado": {
+    "topMinimo": 47,
+    "bottomMaximo": 366
+  }
+}

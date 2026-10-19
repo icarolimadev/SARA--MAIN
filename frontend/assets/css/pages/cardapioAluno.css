@@ -1,0 +1,238 @@
+/* Cardápio do aluno. Mantém a composição vertical da referência e limita
+   a largura da lista em tablet/desktop, reutilizando a base compartilhada. */
+.aluno-cardapio {
+  max-width: 760px;
+}
+
+.aluno-cardapio .aluno-cabecalho {
+  margin-bottom: 18px;
+}
+
+.aluno-cardapio-periodo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+.aluno-cardapio-periodo-texto {
+  font-weight: 600;
+}
+
+.aluno-cardapio-periodo-nota {
+  color: var(--color-text-muted);
+}
+
+/* Radios nativos oferecem seleção por toque e pelas setas do teclado.
+   As colunas passam para mais linhas quando a fonte é ampliada, conservando
+   ao menos 44px de largura de toque inclusive no viewport de 320px. */
+.aluno-cardapio-dias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(44px, 2.75rem), 1fr));
+  gap: 4px;
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.aluno-cardapio-opcao {
+  position: relative;
+  min-width: 0;
+}
+
+.aluno-cardapio-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 6px 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-card);
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.aluno-cardapio-dia-nome {
+  text-decoration: none;
+}
+
+.aluno-cardapio-dia-data {
+  font-size: 0.625rem;
+  font-weight: 400;
+}
+
+.aluno-cardapio-seletor:checked + .aluno-cardapio-dia {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--white);
+}
+
+.aluno-cardapio-seletor:focus-visible + .aluno-cardapio-dia {
+  outline: 2px solid var(--aluno-texto-ativo);
+  outline-offset: 3px;
+}
+
+/* Exibe somente o painel do radio selecionado, sem scripts ou uma simulação
+   de consulta. display:none também retira os outros painéis da leitura. */
+.aluno-cardapio-painel {
+  display: none;
+  padding: 12px;
+  border-radius: 16px;
+}
+
+.aluno-cardapio-agenda:has(#aluno-dia-seg:checked) #aluno-cardapio-seg,
+.aluno-cardapio-agenda:has(#aluno-dia-ter:checked) #aluno-cardapio-ter,
+.aluno-cardapio-agenda:has(#aluno-dia-qua:checked) #aluno-cardapio-qua,
+.aluno-cardapio-agenda:has(#aluno-dia-qui:checked) #aluno-cardapio-qui,
+.aluno-cardapio-agenda:has(#aluno-dia-sex:checked) #aluno-cardapio-sex,
+.aluno-cardapio-agenda:has(#aluno-dia-sab:checked) #aluno-cardapio-sab {
+  display: block;
+}
+
+.aluno-cardapio-contagem {
+  flex-shrink: 0;
+  align-self: center;
+  color: var(--color-text-muted);
+  font-size: 0.5625rem;
+  line-height: 1.6;
+}
+
+.aluno-cardapio-refeicoes {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Cada refeição conserva a estrutura da referência: ícone, nome/resumo,
+   estado e seta. A altura cresce quando a descrição exige mais linhas. */
+.aluno-refeicao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 66px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--aluno-bg-barra);
+  color: var(--color-text-main);
+  text-align: left;
+}
+
+.aluno-refeicao-icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--aluno-status-disponivel-bg);
+  color: var(--aluno-status-disponivel-texto);
+}
+
+.aluno-refeicao-icone .aluno-icone {
+  width: 16px;
+  height: 16px;
+}
+
+.aluno-refeicao-info {
+  flex: 1 1 6rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.aluno-refeicao-nome {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.aluno-refeicao-resumo {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.5625rem;
+  line-height: 1.6;
+}
+
+.aluno-refeicao-lateral {
+  display: grid;
+  justify-items: end;
+  align-content: center;
+  gap: 4px;
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+
+.aluno-refeicao-seta {
+  width: 12px;
+  height: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Estado vazio da prévia, sem afirmar que o restaurante não servirá refeições. */
+.aluno-cardapio-vazio {
+  padding: 28px 12px;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.aluno-cardapio-legenda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: 0.5625rem;
+  line-height: 1.6;
+}
+
+.aluno-cardapio-legenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aluno-cardapio-legenda-item::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.aluno-cardapio-legenda-disponivel::before {
+  background: var(--aluno-status-disponivel-texto);
+}
+
+@media (min-width: 360px) {
+  .aluno-cardapio-dias {
+    gap: 6px;
+  }
+}
+
+@media (hover: hover) {
+  .aluno-cardapio-seletor:not(:checked) + .aluno-cardapio-dia:hover {
+    border-color: var(--color-primary);
+    color: var(--aluno-texto-ativo);
+  }
+}

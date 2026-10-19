@@ -1,0 +1,113 @@
+{
+  "support": {
+    "commands": true,
+    "closedBy": true
+  },
+  "opened": {
+    "open": true,
+    "modal": true,
+    "focus": "aluno-modal-fechar"
+  },
+  "results": [
+    {
+      "viewport": [
+        320,
+        852
+      ],
+      "dialog": {
+        "x": 16,
+        "y": 188.75,
+        "width": 288,
+        "height": 474.5
+      },
+      "scrollWidth": 286,
+      "clientWidth": 286,
+      "pageScrollWidth": 320,
+      "closeSize": [
+        44,
+        44
+      ],
+      "reserveDisabled": true
+    },
+    {
+      "viewport": [
+        393,
+        852
+      ],
+      "dialog": {
+        "x": 16,
+        "y": 196.75,
+        "width": 361,
+        "height": 458.5
+      },
+      "scrollWidth": 359,
+      "clientWidth": 359,
+      "pageScrollWidth": 393,
+      "closeSize": [
+        44,
+        44
+      ],
+      "reserveDisabled": true
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "dialog": {
+        "x": 16,
+        "y": 236.75,
+        "width": 398,
+        "height": 458.5
+      },
+      "scrollWidth": 396,
+      "clientWidth": 396,
+      "pageScrollWidth": 430,
+      "closeSize": [
+        44,
+        44
+      ],
+      "reserveDisabled": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "dialog": {
+        "x": 169,
+        "y": 282.75,
+        "width": 430,
+        "height": 458.5
+      },
+      "scrollWidth": 428,
+      "clientWidth": 428,
+      "pageScrollWidth": 768,
+      "closeSize": [
+        44,
+        44
+      ],
+      "reserveDisabled": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dialog": {
+        "x": 505,
+        "y": 220.75,
+        "width": 430,
+        "height": 458.5
+      },
+      "scrollWidth": 428,
+      "clientWidth": 428,
+      "pageScrollWidth": 1440,
+      "closeSize": [
+        44,
+        44
+      ],
+      "reserveDisabled": true
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cardápio do aluno — SARA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+</head>
+<body class="app-page aluno-page">
+  <!-- Cardápio do aluno: SPA compartilhada e diálogos nativos. -->
+  <a class="aluno-pular" href="#aluno-conteudo">Pular para o conteúdo</a>
+
+  <!-- Logo existente em escala mobile; o sino não simula notificações reais. -->
+  <header class="aluno-topo">
+    <div class="aluno-topo-conteudo">
+      <a class="aluno-logo" href="#aluno-conteudo" aria-label="SARA — área do aluno">
+        <span class="sara-logo aluno-marca" aria-hidden="true">
+          <span class="sara-logo__letter sara-logo__letter--green aluno-letra">S</span>
+          <span class="sara-logo__letter sara-logo__letter--red aluno-letra">A</span>
+          <span class="sara-logo__letter sara-logo__letter--green aluno-letra">R</span>
+          <span class="sara-logo__letter sara-logo__letter--red aluno-letra">A</span>
+        </span>
+      </a>
+      <button class="aluno-notificacoes" type="button" disabled
+        aria-label="Notificações indisponíveis" title="Notificações indisponíveis">
+        <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Prévia visual da etapa 3. Apenas segunda-feira possui os exemplos
+       fornecidos; a troca de dias usa radios nativos e CSS, sem JavaScript. -->
+  <main class="aluno-conteudo aluno-cardapio" id="aluno-conteudo" data-page="cardapioAluno"
+    tabindex="-1" aria-labelledby="aluno-titulo" aria-describedby="aluno-cardapio-aviso">
+    <header class="aluno-cabecalho">
+      <div class="aluno-cabecalho-linha">
+        <h1 class="aluno-titulo" id="aluno-titulo">Cardápio</h1>
+        <p class="aluno-aviso" id="aluno-cardapio-aviso">Dados ilustrativos</p>
+      </div>
+      <p class="aluno-subtitulo">Escolha um dia para conferir e reservar suas refeições</p>
+    </header>
+
+    <div class="aluno-cardapio-agenda">
+      <div class="aluno-cardapio-periodo">
+        <p class="aluno-cardapio-periodo-texto">05 a 10 de outubro</p>
+        <p class="aluno-cardapio-periodo-nota">Semana ilustrativa</p>
+      </div>
+
+      <!-- O fieldset mantém a semântica de escolha única e a navegação por
+           setas. O foco do radio oculto é apresentado no respectivo label. -->
+      <fieldset class="aluno-cardapio-dias">
+        <legend class="aluno-sr">Escolha o dia do cardápio</legend>
+        <div class="aluno-cardapio-opcao">
+          <input class="aluno-sr aluno-cardapio-seletor" type="radio" name="aluno-dia"
+            id="aluno-dia-seg" value="2026-10-05" aria-label="Segunda-feira, 05 de outubro de 2026"
+            aria-controls="aluno-cardapio-seg" checked>
+          <label class="aluno-cardapio-dia" for="aluno-dia-seg">
+            <abbr class="aluno-cardapio-dia-nome" title="Segunda-feira">Seg</abbr>
+            <time class="aluno-cardapio-dia-data" datetime="2026-10-05">05</time>
+          </label>
+        </div>
+        <div class="aluno-cardapio-opcao">
+          <input class="aluno-sr aluno-cardapio-seletor" type="radio" name="aluno-dia"
+            id="aluno-dia-ter" value="2026-10-06" aria-label="Terça-feira, 06 de outubro de 2026"
+            aria-controls="aluno-cardapio-ter">
+          <label class="aluno-cardapio-dia" for="aluno-dia-ter">
+            <abbr class="aluno-cardapio-dia-nome" title="Terça-feira">Ter</abbr>
+            <time class="aluno-cardapio-dia-data" datetime="2026-10-06">06</time>
+          </label>
+        </div>
+        <div class="aluno-cardapio-opcao">
+          <input class="aluno-sr aluno-cardapio-seletor" type="radio" name="aluno-dia"
+            id="aluno-dia-qua" value="2026-10-07" aria-label="Quarta-feira, 07 de outubro de 2026"
+            aria-controls="aluno-cardapio-qua">
+          <label class="aluno-cardapio-dia" for="aluno-dia-qua">
+            <abbr class="aluno-cardapio-dia-nome" title="Quarta-feira">Qua</abbr>
+            <time class="aluno-cardapio-dia-data" datetime="2026-10-07">07</time>
+          </label>
+        </div>
+        <div class="aluno-cardapio-opcao">
+          <input class="aluno-sr aluno-cardapio-seletor" type="radio" name="aluno-dia"
+            id="aluno-dia-qui" value="2026-10-08" aria-label="Quinta-feira, 08 de outubro de 2026"
+            aria-controls="aluno-cardapio-qui">
+          <label class="aluno-cardapio-dia" for="aluno-dia-qui">
+            <abbr class="aluno-cardapio-dia-nome" title="Quinta-feira">Qui</abbr>
+            <time class="aluno-cardapio-dia-data" datetime="2026-10-08">08</time>
+          </label>
+        </div>
+        <div class="aluno-cardapio-opcao">
+          <input class="aluno-sr aluno-cardapio-seletor" type="radio" name="aluno-dia"
+            id="aluno-dia-sex" value="2026-10-09" aria-label="Sexta-feira, 09 de outubro de 2026"
+            aria-controls="aluno-cardapio-sex">
+          <label class="aluno-cardapio-dia" for="aluno-dia-sex">
+            <abbr class="aluno-cardapio-dia-nome" title="Sexta-feira">Sex</abbr>
+            <time class="aluno-cardapio-dia-data" datetime="2026-10-09">09</time>
+          </label>
+        </div>
+        <div class="aluno-cardapio-opcao">
+          <input class="aluno-sr aluno-cardapio-seletor" type="radio" name="aluno-dia"
+            id="aluno-dia-sab" value="2026-10-10" aria-label="Sábado, 10 de outubro de 2026"
+            aria-controls="aluno-cardapio-sab">
+          <label class="aluno-cardapio-dia" for="aluno-dia-sab">
+            <abbr class="aluno-cardapio-dia-nome" title="Sábado">Sáb</abbr>
+            <time class="aluno-cardapio-dia-data" datetime="2026-10-10">10</time>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- O tipo jantar conserva o rótulo Lanche da noite do modelo vigente.
+           Os detalhes usam diálogos nativos; a reserva ainda não está integrada. -->
+      <section class="aluno-card aluno-cardapio-painel" id="aluno-cardapio-seg"
+        aria-labelledby="aluno-cardapio-seg-titulo">
+        <div class="aluno-painel-cabecalho">
+          <div class="aluno-cardapio-dia-cabecalho">
+            <h2 class="aluno-painel-titulo" id="aluno-cardapio-seg-titulo">Segunda-feira</h2>
+            <p class="aluno-painel-subtitulo"><time class="aluno-cardapio-data" datetime="2026-10-05">05/10/2026</time></p>
+          </div>
+          <p class="aluno-cardapio-contagem">3 refeições</p>
+        </div>
+        <p class="aluno-sr" id="aluno-refeicao-aviso">Abra os detalhes da refeição. Os dados são ilustrativos e a reserva ainda não está disponível.</p>
+        <ul class="aluno-cardapio-refeicoes" aria-label="Refeições de segunda-feira">
+          <li class="aluno-cardapio-refeicao">
+            <button class="aluno-refeicao" type="button" data-aluno-tipo="cafe" id="aluno-abrir-cafe"
+              commandfor="aluno-modal-cafe" command="show-modal" aria-haspopup="dialog"
+              aria-describedby="aluno-refeicao-aviso">
+              <span class="aluno-refeicao-icone">
+                <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c3 3 4 6 4 10h-4"/>
+                  </svg>
+              </span>
+              <span class="aluno-refeicao-info">
+                <span class="aluno-refeicao-nome">Café da manhã</span>
+                <span class="aluno-refeicao-resumo">07:00 – 08:30 · Cuscuz com ovos</span>
+              </span>
+              <span class="aluno-refeicao-lateral">
+                <span class="aluno-status aluno-status-disponivel">Disponível</span>
+                <svg class="aluno-refeicao-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 5 7 7-7 7"/>
+                </svg>
+              </span>
+            </button>
+          </li>
+          <li class="aluno-cardapio-refeicao">
+            <button class="aluno-refeicao" type="button" data-aluno-tipo="almoco" id="aluno-abrir-almoco"
+              commandfor="aluno-modal-almoco" command="show-modal" aria-haspopup="dialog"
+              aria-describedby="aluno-refeicao-aviso">
+              <span class="aluno-refeicao-icone">
+                <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c3 3 4 6 4 10h-4"/>
+                  </svg>
+              </span>
+              <span class="aluno-refeicao-info">
+                <span class="aluno-refeicao-nome">Almoço</span>
+                <span class="aluno-refeicao-resumo">11:30 – 13:00 · Frango grelhado</span>
+              </span>
+              <span class="aluno-refeicao-lateral">
+                <span class="aluno-status aluno-status-disponivel">Disponível</span>
+                <svg class="aluno-refeicao-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 5 7 7-7 7"/>
+                </svg>
+              </span>
+            </button>
+          </li>
+          <li class="aluno-cardapio-refeicao">
+            <button class="aluno-refeicao" type="button" data-aluno-tipo="jantar" id="aluno-abrir-jantar"
+              commandfor="aluno-modal-jantar" command="show-modal" aria-haspopup="dialog"
+              aria-describedby="aluno-refeicao-aviso">
+              <span class="aluno-refeicao-icone">
+                <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c3 3 4 6 4 10h-4"/>
+                  </svg>
+              </span>
+              <span class="aluno-refeicao-info">
+                <span class="aluno-refeicao-nome">Lanche da noite</span>
+                <span class="aluno-refeicao-resumo">17:30 – 19:00 · Carne moída com legumes</span>
+              </span>
+              <span class="aluno-refeicao-lateral">
+                <span class="aluno-status aluno-status-disponivel">Disponível</span>
+                <svg class="aluno-refeicao-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 5 7 7-7 7"/>
+                </svg>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Não há dados desses dias nas imagens. O estado vazio descreve
+           somente a prévia, sem afirmar ausência de refeições no restaurante. -->
+      <section class="aluno-card aluno-cardapio-painel" id="aluno-cardapio-ter"
+        aria-labelledby="aluno-cardapio-ter-titulo">
+        <div class="aluno-painel-cabecalho">
+          <div class="aluno-cardapio-dia-cabecalho">
+            <h2 class="aluno-painel-titulo" id="aluno-cardapio-ter-titulo">Terça-feira</h2>
+            <p class="aluno-painel-subtitulo"><time class="aluno-cardapio-data" datetime="2026-10-06">06/10/2026</time></p>
+          </div>
+          <p class="aluno-cardapio-contagem">Sem dados</p>
+        </div>
+        <p class="aluno-cardapio-vazio">Não há dados ilustrativos para este dia.</p>
+      </section>
+      <section class="aluno-card aluno-cardapio-painel" id="aluno-cardapio-qua"
+        aria-labelledby="aluno-cardapio-qua-titulo">
+        <div class="aluno-painel-cabecalho">
+          <div class="aluno-cardapio-dia-cabecalho">
+            <h2 class="aluno-painel-titulo" id="aluno-cardapio-qua-titulo">Quarta-feira</h2>
+            <p class="aluno-painel-subtitulo"><time class="aluno-cardapio-data" datetime="2026-10-07">07/10/2026</time></p>
+          </div>
+          <p class="aluno-cardapio-contagem">Sem dados</p>
+        </div>
+        <p class="aluno-cardapio-vazio">Não há dados ilustrativos para este dia.</p>
+      </section>
+      <section class="aluno-card aluno-cardapio-painel" id="aluno-cardapio-qui"
+        aria-labelledby="aluno-cardapio-qui-titulo">
+        <div class="aluno-painel-cabecalho">
+          <div class="aluno-cardapio-dia-cabecalho">
+            <h2 class="aluno-painel-titulo" id="aluno-cardapio-qui-titulo">Quinta-feira</h2>
+            <p class="aluno-painel-subtitulo"><time class="aluno-cardapio-data" datetime="2026-10-08">08/10/2026</time></p>
+          </div>
+          <p class="aluno-cardapio-contagem">Sem dados</p>
+        </div>
+        <p class="aluno-cardapio-vazio">Não há dados ilustrativos para este dia.</p>
+      </section>
+      <section class="aluno-card aluno-cardapio-painel" id="aluno-cardapio-sex"
+        aria-labelledby="aluno-cardapio-sex-titulo">
+        <div class="aluno-painel-cabecalho">
+          <div class="aluno-cardapio-dia-cabecalho">
+            <h2 class="aluno-painel-titulo" id="aluno-cardapio-sex-titulo">Sexta-feira</h2>
+            <p class="aluno-painel-subtitulo"><time class="aluno-cardapio-data" datetime="2026-10-09">09/10/2026</time></p>
+          </div>
+          <p class="aluno-cardapio-contagem">Sem dados</p>
+        </div>
+        <p class="aluno-cardapio-vazio">Não há dados ilustrativos para este dia.</p>
+      </section>
+      <section class="aluno-card aluno-cardapio-painel" id="aluno-cardapio-sab"
+        aria-labelledby="aluno-cardapio-sab-titulo">
+        <div class="aluno-painel-cabecalho">
+          <div class="aluno-cardapio-dia-cabecalho">
+            <h2 class="aluno-painel-titulo" id="aluno-cardapio-sab-titulo">Sábado</h2>
+            <p class="aluno-painel-subtitulo"><time class="aluno-cardapio-data" datetime="2026-10-10">10/10/2026</time></p>
+          </div>
+          <p class="aluno-cardapio-contagem">Sem dados</p>
+        </div>
+        <p class="aluno-cardapio-vazio">Não há dados ilustrativos para este dia.</p>
+      </section>
+
+      <!-- A legenda usa cor e texto; não pressupõe uma reserva nesta prévia. -->
+      <ul class="aluno-cardapio-legenda" aria-label="Legenda dos estados das refeições">
+        <li class="aluno-cardapio-legenda-item aluno-cardapio-legenda-disponivel">Disponível</li>
+        <li class="aluno-cardapio-legenda-item">Reservado</li>
+      </ul>
+    </div>
+
+    <!-- Etapa 4: diálogos na camada modal nativa. commandfor abre/fecha sem JS;
+         closedby permite Escape e clique fora. Cada título nomeia seu diálogo. -->
+    <dialog class="aluno-modal" id="aluno-modal-cafe" closedby="any"
+      aria-labelledby="aluno-modal-cafe-titulo" aria-describedby="aluno-modal-cafe-aviso">
+      <header class="aluno-modal-cabecalho">
+        <div class="aluno-modal-titulos">
+          <h2 class="aluno-modal-titulo" id="aluno-modal-cafe-titulo">Café da manhã</h2>
+          <p class="aluno-modal-data">Segunda-feira · <time class="aluno-modal-dia" datetime="2026-10-05">05/10/2026</time></p>
+        </div>
+        <button class="aluno-modal-fechar" type="button" commandfor="aluno-modal-cafe" command="close"
+          aria-label="Fechar detalhes de café da manhã" autofocus>
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </header>
+      <div class="aluno-modal-corpo">
+        <div class="aluno-modal-resumo">
+          <p class="aluno-modal-horario">
+            <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+            07:00 – 08:30
+          </p>
+          <span class="aluno-status aluno-status-disponivel">Disponível</span>
+        </div>
+        <dl class="aluno-modal-alimentos">
+          <div class="aluno-modal-alimento">
+            <dt class="aluno-modal-label">Prato principal</dt>
+            <dd class="aluno-modal-valor">Cuscuz com ovos</dd>
+          </div>
+          <div class="aluno-modal-alimento">
+            <dt class="aluno-modal-label">Acompanhamentos</dt>
+            <dd class="aluno-modal-valor">Queijo coalho e café com leite</dd>
+          </div>
+          <div class="aluno-modal-alimento">
+            <dt class="aluno-modal-label">Fruta</dt>
+            <dd class="aluno-modal-valor">Mamão</dd>
+          </div>
+        </dl>
+        <!-- Valores ilustrativos copiados da imagem; não são cálculos do modelo. -->
+        <ul class="aluno-modal-nutrientes" aria-label="Informações nutricionais ilustrativas">
+          <li class="aluno-modal-nutriente"><strong class="aluno-modal-numero">430</strong> kcal</li>
+          <li class="aluno-modal-nutriente"><strong class="aluno-modal-numero">24g</strong> proteína</li>
+        </ul>
+      </div>
+      <footer class="aluno-modal-rodape">
+        <p class="aluno-modal-aviso" id="aluno-modal-cafe-aviso">Dados ilustrativos. A reserva ainda não está disponível.</p>
+        <button class="aluno-botao aluno-modal-reservar" type="button" disabled
+          aria-describedby="aluno-modal-cafe-aviso">Reservar refeição</button>
+      </footer>
+    </dialog>
+    <dialog class="aluno-modal" id="aluno-modal-almoco" closedby="any"
+      aria-labelledby="aluno-modal-almoco-titulo" aria-describedby="aluno-modal-almoco-aviso">
+      <header class="aluno-modal-cabecalho">
+        <div class="aluno-modal-titulos">
+          <h2 class="aluno-modal-titulo" id="aluno-modal-almoco-titulo">Almoço</h2>
+          <p class="aluno-modal-data">Segunda-feira · <time class="aluno-modal-dia" datetime="2026-10-05">05/10/2026</time></p>
+        </div>
+        <button class="aluno-modal-fechar" type="button" commandfor="aluno-modal-almoco" command="close"
+          aria-label="Fechar detalhes de almoço" autofocus>
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </header>
+      <div class="aluno-modal-corpo">
+        <div class="aluno-modal-resumo">
+          <p class="aluno-modal-horario">
+            <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+            11:30 – 13:00
+          </p>
+          <span class="aluno-status aluno-status-disponivel">Disponível</span>
+        </div>
+        <dl class="aluno-modal-alimentos">
+          <div class="aluno-modal-alimento">
+            <dt class="aluno-modal-label">Prato principal</dt>
+            <dd class="aluno-modal-valor">Frango grelhado</dd>
+          </div>
+          <div class="aluno-modal-alimento">
+            <dt class="aluno-modal-label">Acompanhamentos</dt>
+            <dd class="aluno-modal-valor aluno-modal-nao-informado">Não informado nesta prévia</dd>
+          </div>
+          <div class="aluno-modal-alimento">
+            <dt class="aluno-modal-label">Fruta</dt>
+            <dd class="aluno-modal-valor aluno-modal-nao-informado">Não informado nesta prévia</dd>
+          </div>
+        </dl>
+        <!-- Não são inferidos nutrientes ausentes nas referências. -->
+        <p class="aluno-modal-nutrientes-aviso">Informações nutricionais não disponíveis nesta prévia.</p>
+      </div>
+      <footer class="aluno-modal-rodape">
+        <p class="aluno-modal-aviso" id="aluno-modal-almoco-aviso">Dados ilustrativos. A reserva ainda não está disponível.</p>
+        <button class="aluno-botao aluno-modal-reservar" type="button" disabled
+          aria-describedby="aluno-modal-almoco-aviso">Reservar refeição</button>
+      </footer>
+    </dialog>
+    <dialog class="aluno-modal" id="aluno-modal-jantar" closedby="any"
+      aria-labelledby="aluno-modal-jantar-titulo" aria-describedby="aluno-modal-jantar-aviso">
+      <header class="aluno-modal-cabecalho">
+        <div class="aluno-modal-titulos">
+          <h2 class="aluno-modal-titulo" id="aluno-modal-jantar-titulo">Lanche da noite</h2>
+          <p class="aluno-modal-data">Segunda-feira · <time class="aluno-modal-dia" datetime="2026-10-05">05/10/2026</time></p>
+        </div>
+        <button class="aluno-modal-fechar" type="button" commandfor="aluno-modal-jantar" command="close"
+          aria-label="Fechar detalhes de lanche da noite" autofocus>
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </header>
+      <div class="aluno-modal-corpo">
+        <div class="aluno-modal-resumo">
+          <p class="aluno-modal-horario">
+            <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+            17:30 – 19:00
+          </p>
+          <span class="aluno-status aluno-status-disponivel">Disponível</span>
+        </div>
+        <dl class="aluno-modal-alimentos">
+          <div class="aluno-modal-alimento">
+            <dt class="aluno-modal-label">Prato principal</dt>
+            <dd class="aluno-modal-valor">Carne moída com legumes</dd>
+          </div>
+          <div class="aluno-modal-alimento">
+            <dt class="aluno-modal-label">Acompanhamentos</dt>
+            <dd class="aluno-modal-valor aluno-modal-nao-informado">Não informado nesta prévia</dd>
+          </div>
+          <div class="aluno-modal-alimento">
+            <dt class="aluno-modal-label">Fruta</dt>
+            <dd class="aluno-modal-valor aluno-modal-nao-informado">Não informado nesta prévia</dd>
+          </div>
+        </dl>
+        <!-- Não são inferidos nutrientes ausentes nas referências. -->
+        <p class="aluno-modal-nutrientes-aviso">Informações nutricionais não disponíveis nesta prévia.</p>
+      </div>
+      <footer class="aluno-modal-rodape">
+        <p class="aluno-modal-aviso" id="aluno-modal-jantar-aviso">Dados ilustrativos. A reserva ainda não está disponível.</p>
+        <button class="aluno-botao aluno-modal-reservar" type="button" disabled
+          aria-describedby="aluno-modal-jantar-aviso">Reservar refeição</button>
+      </footer>
+    </dialog>
+  </main>
+
+  <!-- Navegação SPA com href real; saída encerra apenas a sessão local. -->
+  <nav class="aluno-nav" aria-label="Navegação do aluno">
+    <ul class="aluno-nav-lista">
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="Dashboard.html#dashboardAluno" data-spa-route="dashboardAluno">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 3h8v8H3zm10 0h8v5h-8zM3 13h8v8H3zm10-3h8v11h-8z"/>
+          </svg>
+          <span class="aluno-nav-texto">Início</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="Cardapio.html#cardapioAluno" data-spa-route="cardapioAluno" aria-current="page">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c3 3 4 6 4 10h-4"/>
+          </svg>
+          <span class="aluno-nav-texto">Cardápio</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="tickets.html#ticketsAluno" data-spa-route="ticketsAluno">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM14 6v2m0 3v2m0 3v2"/>
+          </svg>
+          <span class="aluno-nav-texto">Tickets</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <a class="aluno-nav-item" href="perfil.html#perfilAluno" data-spa-route="perfilAluno">
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+          </svg>
+          <span class="aluno-nav-texto">Perfil</span>
+        </a>
+      </li>
+      <li class="aluno-nav-opcao">
+        <button class="aluno-nav-item" type="button" data-acesso-sair>
+          <svg class="aluno-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4h6v16h-6M3 12h12m-4-4 4 4-4 4"/>
+          </svg>
+          <span class="aluno-nav-texto">Sair</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+<script type="module" src="../../../assets/js/main.js"></script>
+</body>
+</html>

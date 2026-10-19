@@ -1,0 +1,1597 @@
+{
+  "data": "2026-10-17",
+  "browser": "Chrome/152.0.7977.64",
+  "testes": [
+    "seis dias por teclado; modal por Enter/toque, Escape, fechar e fundo; foco e árvore acessível",
+    "lista semanal rola por teclado",
+    "30 combinações de filtros e recolhimento por teclado/toque",
+    "saída em segunda aba real retorna primeira aba ao login",
+    "voltar após sair não restaura sessão"
+  ],
+  "layout": [
+    {
+      "pagina": "dashboardAluno",
+      "width": 320,
+      "height": 852,
+      "pageWidth": 320,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "cardapioAluno",
+      "width": 320,
+      "height": 852,
+      "pageWidth": 320,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "ticketsAluno",
+      "width": 320,
+      "height": 852,
+      "pageWidth": 320,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "perfilAluno",
+      "width": 320,
+      "height": 852,
+      "pageWidth": 320,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        },
+        {
+          "width": 58,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "dashboardAluno",
+      "width": 393,
+      "height": 852,
+      "pageWidth": 393,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "cardapioAluno",
+      "width": 393,
+      "height": 852,
+      "pageWidth": 393,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "ticketsAluno",
+      "width": 393,
+      "height": 852,
+      "pageWidth": 393,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "perfilAluno",
+      "width": 393,
+      "height": 852,
+      "pageWidth": 393,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        },
+        {
+          "width": 72,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "dashboardAluno",
+      "width": 430,
+      "height": 932,
+      "pageWidth": 430,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "cardapioAluno",
+      "width": 430,
+      "height": 932,
+      "pageWidth": 430,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "ticketsAluno",
+      "width": 430,
+      "height": 932,
+      "pageWidth": 430,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "perfilAluno",
+      "width": 430,
+      "height": 932,
+      "pageWidth": 430,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        },
+        {
+          "width": 80,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "dashboardAluno",
+      "width": 768,
+      "height": 1024,
+      "pageWidth": 768,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "cardapioAluno",
+      "width": 768,
+      "height": 1024,
+      "pageWidth": 768,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "ticketsAluno",
+      "width": 768,
+      "height": 1024,
+      "pageWidth": 753,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "perfilAluno",
+      "width": 768,
+      "height": 1024,
+      "pageWidth": 753,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "dashboardAluno",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "cardapioAluno",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "ticketsAluno",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1425,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    },
+    {
+      "pagina": "perfilAluno",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1425,
+      "idsUnicos": true,
+      "refsValidas": true,
+      "nav": [
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        },
+        {
+          "width": 122,
+          "height": 54
+        }
+      ],
+      "zoomPermitido": true
+    }
+  ],
+  "modais": [
+    {
+      "viewport": [
+        320,
+        852
+      ],
+      "id": "aluno-modal-cafe",
+      "modal": true,
+      "x": 16,
+      "y": 188.75,
+      "width": 288,
+      "height": 474.5,
+      "scrollWidth": 286,
+      "clientWidth": 286,
+      "close": {
+        "x": 243,
+        "y": 205.75,
+        "width": 44,
+        "height": 44,
+        "top": 205.75,
+        "right": 287,
+        "bottom": 249.75,
+        "left": 243
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        320,
+        852
+      ],
+      "id": "aluno-modal-almoco",
+      "modal": true,
+      "x": 16,
+      "y": 186.5,
+      "width": 288,
+      "height": 479,
+      "scrollWidth": 286,
+      "clientWidth": 286,
+      "close": {
+        "x": 243,
+        "y": 203.5,
+        "width": 44,
+        "height": 44,
+        "top": 203.5,
+        "right": 287,
+        "bottom": 247.5,
+        "left": 243
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        320,
+        852
+      ],
+      "id": "aluno-modal-jantar",
+      "modal": true,
+      "x": 16,
+      "y": 186.5,
+      "width": 288,
+      "height": 479,
+      "scrollWidth": 286,
+      "clientWidth": 286,
+      "close": {
+        "x": 243,
+        "y": 203.5,
+        "width": 44,
+        "height": 44,
+        "top": 203.5,
+        "right": 287,
+        "bottom": 247.5,
+        "left": 243
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        393,
+        852
+      ],
+      "id": "aluno-modal-cafe",
+      "modal": true,
+      "x": 16,
+      "y": 196.75,
+      "width": 361,
+      "height": 458.5,
+      "scrollWidth": 359,
+      "clientWidth": 359,
+      "close": {
+        "x": 316,
+        "y": 213.75,
+        "width": 44,
+        "height": 44,
+        "top": 213.75,
+        "right": 360,
+        "bottom": 257.75,
+        "left": 316
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        393,
+        852
+      ],
+      "id": "aluno-modal-almoco",
+      "modal": true,
+      "x": 16,
+      "y": 202,
+      "width": 361,
+      "height": 448,
+      "scrollWidth": 359,
+      "clientWidth": 359,
+      "close": {
+        "x": 316,
+        "y": 219,
+        "width": 44,
+        "height": 44,
+        "top": 219,
+        "right": 360,
+        "bottom": 263,
+        "left": 316
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        393,
+        852
+      ],
+      "id": "aluno-modal-jantar",
+      "modal": true,
+      "x": 16,
+      "y": 202,
+      "width": 361,
+      "height": 448,
+      "scrollWidth": 359,
+      "clientWidth": 359,
+      "close": {
+        "x": 316,
+        "y": 219,
+        "width": 44,
+        "height": 44,
+        "top": 219,
+        "right": 360,
+        "bottom": 263,
+        "left": 316
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "id": "aluno-modal-cafe",
+      "modal": true,
+      "x": 16,
+      "y": 236.75,
+      "width": 398,
+      "height": 458.5,
+      "scrollWidth": 396,
+      "clientWidth": 396,
+      "close": {
+        "x": 353,
+        "y": 253.75,
+        "width": 44,
+        "height": 44,
+        "top": 253.75,
+        "right": 397,
+        "bottom": 297.75,
+        "left": 353
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "id": "aluno-modal-almoco",
+      "modal": true,
+      "x": 16,
+      "y": 242,
+      "width": 398,
+      "height": 448,
+      "scrollWidth": 396,
+      "clientWidth": 396,
+      "close": {
+        "x": 353,
+        "y": 259,
+        "width": 44,
+        "height": 44,
+        "top": 259,
+        "right": 397,
+        "bottom": 303,
+        "left": 353
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "id": "aluno-modal-jantar",
+      "modal": true,
+      "x": 16,
+      "y": 242,
+      "width": 398,
+      "height": 448,
+      "scrollWidth": 396,
+      "clientWidth": 396,
+      "close": {
+        "x": 353,
+        "y": 259,
+        "width": 44,
+        "height": 44,
+        "top": 259,
+        "right": 397,
+        "bottom": 303,
+        "left": 353
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "id": "aluno-modal-cafe",
+      "modal": true,
+      "x": 169,
+      "y": 282.75,
+      "width": 430,
+      "height": 458.5,
+      "scrollWidth": 428,
+      "clientWidth": 428,
+      "close": {
+        "x": 538,
+        "y": 299.75,
+        "width": 44,
+        "height": 44,
+        "top": 299.75,
+        "right": 582,
+        "bottom": 343.75,
+        "left": 538
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "id": "aluno-modal-almoco",
+      "modal": true,
+      "x": 169,
+      "y": 288,
+      "width": 430,
+      "height": 448,
+      "scrollWidth": 428,
+      "clientWidth": 428,
+      "close": {
+        "x": 538,
+        "y": 305,
+        "width": 44,
+        "height": 44,
+        "top": 305,
+        "right": 582,
+        "bottom": 349,
+        "left": 538
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "id": "aluno-modal-jantar",
+      "modal": true,
+      "x": 169,
+      "y": 288,
+      "width": 430,
+      "height": 448,
+      "scrollWidth": 428,
+      "clientWidth": 428,
+      "close": {
+        "x": 538,
+        "y": 305,
+        "width": 44,
+        "height": 44,
+        "top": 305,
+        "right": 582,
+        "bottom": 349,
+        "left": 538
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "id": "aluno-modal-cafe",
+      "modal": true,
+      "x": 505,
+      "y": 220.75,
+      "width": 430,
+      "height": 458.5,
+      "scrollWidth": 428,
+      "clientWidth": 428,
+      "close": {
+        "x": 874,
+        "y": 237.75,
+        "width": 44,
+        "height": 44,
+        "top": 237.75,
+        "right": 918,
+        "bottom": 281.75,
+        "left": 874
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "id": "aluno-modal-almoco",
+      "modal": true,
+      "x": 505,
+      "y": 226,
+      "width": 430,
+      "height": 448,
+      "scrollWidth": 428,
+      "clientWidth": 428,
+      "close": {
+        "x": 874,
+        "y": 243,
+        "width": 44,
+        "height": 44,
+        "top": 243,
+        "right": 918,
+        "bottom": 287,
+        "left": 874
+      },
+      "reserva": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "id": "aluno-modal-jantar",
+      "modal": true,
+      "x": 505,
+      "y": 226,
+      "width": 430,
+      "height": 448,
+      "scrollWidth": 428,
+      "clientWidth": 428,
+      "close": {
+        "x": 874,
+        "y": 243,
+        "width": 44,
+        "height": 44,
+        "top": 243,
+        "right": 918,
+        "bottom": 287,
+        "left": 874
+      },
+      "reserva": true
+    }
+  ],
+  "estresse": [
+    {
+      "pagina": "dashboardAluno",
+      "width": 320,
+      "height": 852,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "cardapioAluno",
+      "width": 320,
+      "height": 852,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "ticketsAluno",
+      "width": 320,
+      "height": 852,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "perfilAluno",
+      "width": 320,
+      "height": 852,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "dashboardAluno",
+      "width": 393,
+      "height": 400,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "cardapioAluno",
+      "width": 393,
+      "height": 400,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "ticketsAluno",
+      "width": 393,
+      "height": 400,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "perfilAluno",
+      "width": 393,
+      "height": 400,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "dashboardAluno",
+      "width": 768,
+      "height": 1024,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "cardapioAluno",
+      "width": 768,
+      "height": 1024,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "ticketsAluno",
+      "width": 768,
+      "height": 1024,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "perfilAluno",
+      "width": 768,
+      "height": 1024,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "dashboardAluno",
+      "width": 1440,
+      "height": 900,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "cardapioAluno",
+      "width": 1440,
+      "height": 900,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "ticketsAluno",
+      "width": 1440,
+      "height": 900,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    },
+    {
+      "pagina": "perfilAluno",
+      "width": 1440,
+      "height": 900,
+      "fonte": "200%",
+      "semOverflow": true,
+      "semSobreposicaoNoFinal": true
+    }
+  ],
+  "filtros": [
+    {
+      "month": "todos",
+      "year": "todos",
+      "status": "todos",
+      "actual": [
+        "reservado",
+        "utilizado",
+        "cancelado",
+        "expirado"
+      ],
+      "expected": [
+        "reservado",
+        "utilizado",
+        "cancelado",
+        "expirado"
+      ],
+      "counts": [
+        "4 tickets encontrados"
+      ],
+      "empty": false
+    },
+    {
+      "month": "todos",
+      "year": "todos",
+      "status": "reservado",
+      "actual": [
+        "reservado"
+      ],
+      "expected": [
+        "reservado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "todos",
+      "year": "todos",
+      "status": "utilizado",
+      "actual": [
+        "utilizado"
+      ],
+      "expected": [
+        "utilizado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "todos",
+      "year": "todos",
+      "status": "cancelado",
+      "actual": [
+        "cancelado"
+      ],
+      "expected": [
+        "cancelado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "todos",
+      "year": "todos",
+      "status": "expirado",
+      "actual": [
+        "expirado"
+      ],
+      "expected": [
+        "expirado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "todos",
+      "year": "2026",
+      "status": "todos",
+      "actual": [
+        "reservado",
+        "utilizado",
+        "cancelado",
+        "expirado"
+      ],
+      "expected": [
+        "reservado",
+        "utilizado",
+        "cancelado",
+        "expirado"
+      ],
+      "counts": [
+        "4 tickets encontrados"
+      ],
+      "empty": false
+    },
+    {
+      "month": "todos",
+      "year": "2026",
+      "status": "reservado",
+      "actual": [
+        "reservado"
+      ],
+      "expected": [
+        "reservado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "todos",
+      "year": "2026",
+      "status": "utilizado",
+      "actual": [
+        "utilizado"
+      ],
+      "expected": [
+        "utilizado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "todos",
+      "year": "2026",
+      "status": "cancelado",
+      "actual": [
+        "cancelado"
+      ],
+      "expected": [
+        "cancelado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "todos",
+      "year": "2026",
+      "status": "expirado",
+      "actual": [
+        "expirado"
+      ],
+      "expected": [
+        "expirado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "09",
+      "year": "todos",
+      "status": "todos",
+      "actual": [
+        "cancelado",
+        "expirado"
+      ],
+      "expected": [
+        "cancelado",
+        "expirado"
+      ],
+      "counts": [
+        "2 tickets encontrados"
+      ],
+      "empty": false
+    },
+    {
+      "month": "09",
+      "year": "todos",
+      "status": "reservado",
+      "actual": [],
+      "expected": [],
+      "counts": [
+        "0 tickets encontrados"
+      ],
+      "empty": true
+    },
+    {
+      "month": "09",
+      "year": "todos",
+      "status": "utilizado",
+      "actual": [],
+      "expected": [],
+      "counts": [
+        "0 tickets encontrados"
+      ],
+      "empty": true
+    },
+    {
+      "month": "09",
+      "year": "todos",
+      "status": "cancelado",
+      "actual": [
+        "cancelado"
+      ],
+      "expected": [
+        "cancelado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "09",
+      "year": "todos",
+      "status": "expirado",
+      "actual": [
+        "expirado"
+      ],
+      "expected": [
+        "expirado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "09",
+      "year": "2026",
+      "status": "todos",
+      "actual": [
+        "cancelado",
+        "expirado"
+      ],
+      "expected": [
+        "cancelado",
+        "expirado"
+      ],
+      "counts": [
+        "2 tickets encontrados"
+      ],
+      "empty": false
+    },
+    {
+      "month": "09",
+      "year": "2026",
+      "status": "reservado",
+      "actual": [],
+      "expected": [],
+      "counts": [
+        "0 tickets encontrados"
+      ],
+      "empty": true
+    },
+    {
+      "month": "09",
+      "year": "2026",
+      "status": "utilizado",
+      "actual": [],
+      "expected": [],
+      "counts": [
+        "0 tickets encontrados"
+      ],
+      "empty": true
+    },
+    {
+      "month": "09",
+      "year": "2026",
+      "status": "cancelado",
+      "actual": [
+        "cancelado"
+      ],
+      "expected": [
+        "cancelado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "09",
+      "year": "2026",
+      "status": "expirado",
+      "actual": [
+        "expirado"
+      ],
+      "expected": [
+        "expirado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "10",
+      "year": "todos",
+      "status": "todos",
+      "actual": [
+        "reservado",
+        "utilizado"
+      ],
+      "expected": [
+        "reservado",
+        "utilizado"
+      ],
+      "counts": [
+        "2 tickets encontrados"
+      ],
+      "empty": false
+    },
+    {
+      "month": "10",
+      "year": "todos",
+      "status": "reservado",
+      "actual": [
+        "reservado"
+      ],
+      "expected": [
+        "reservado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "10",
+      "year": "todos",
+      "status": "utilizado",
+      "actual": [
+        "utilizado"
+      ],
+      "expected": [
+        "utilizado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "10",
+      "year": "todos",
+      "status": "cancelado",
+      "actual": [],
+      "expected": [],
+      "counts": [
+        "0 tickets encontrados"
+      ],
+      "empty": true
+    },
+    {
+      "month": "10",
+      "year": "todos",
+      "status": "expirado",
+      "actual": [],
+      "expected": [],
+      "counts": [
+        "0 tickets encontrados"
+      ],
+      "empty": true
+    },
+    {
+      "month": "10",
+      "year": "2026",
+      "status": "todos",
+      "actual": [
+        "reservado",
+        "utilizado"
+      ],
+      "expected": [
+        "reservado",
+        "utilizado"
+      ],
+      "counts": [
+        "2 tickets encontrados"
+      ],
+      "empty": false
+    },
+    {
+      "month": "10",
+      "year": "2026",
+      "status": "reservado",
+      "actual": [
+        "reservado"
+      ],
+      "expected": [
+        "reservado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "10",
+      "year": "2026",
+      "status": "utilizado",
+      "actual": [
+        "utilizado"
+      ],
+      "expected": [
+        "utilizado"
+      ],
+      "counts": [
+        "1 ticket encontrado"
+      ],
+      "empty": false
+    },
+    {
+      "month": "10",
+      "year": "2026",
+      "status": "cancelado",
+      "actual": [],
+      "expected": [],
+      "counts": [
+        "0 tickets encontrados"
+      ],
+      "empty": true
+    },
+    {
+      "month": "10",
+      "year": "2026",
+      "status": "expirado",
+      "actual": [],
+      "expected": [],
+      "counts": [
+        "0 tickets encontrados"
+      ],
+      "empty": true
+    }
+  ],
+  "safeArea": {
+    "top": 47,
+    "bottom": 366,
+    "navPadding": "34px",
+    "altura": 400
+  },
+  "safeAreaLateral": {
+    "x": 47,
+    "y": 16,
+    "width": 330,
+    "height": 363,
+    "top": 16,
+    "right": 377,
+    "bottom": 379,
+    "left": 47
+  },
+  "excecoes": []
+}

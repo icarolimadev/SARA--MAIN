@@ -1,0 +1,213 @@
+/* Diálogo nativo do aluno: command/commandfor controlam abertura e fechamento
+   no HTML. O navegador fornece a camada modal, o foco e o fundo inerte. */
+.aluno-modal {
+  position: fixed;
+  /* Centraliza na área útil, inclusive quando os recuos seguros são distintos.
+     Só reduzir a altura/largura deixaria a margem dividida igualmente. */
+  inset: max(16px, env(safe-area-inset-top, 0px))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(16px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+  width: min(430px, calc(100% - max(16px, env(safe-area-inset-left, 0px)) - max(16px, env(safe-area-inset-right, 0px))));
+  max-width: none;
+  max-height: calc(100vh - max(16px, env(safe-area-inset-top, 0px)) - max(16px, env(safe-area-inset-bottom, 0px)));
+  max-height: calc(100dvh - max(16px, env(safe-area-inset-top, 0px)) - max(16px, env(safe-area-inset-bottom, 0px)));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-bg-card);
+  color: var(--color-text-main);
+  box-shadow: var(--shadow-card-app);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+/* O seletor [open] respeita o display:none nativo quando o diálogo fecha. */
+.aluno-modal[open] {
+  display: block;
+}
+
+.aluno-modal::backdrop {
+  background: rgb(6 20 15 / 78%);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* Impede que a página role por trás do modal, mantendo a posição ao fechar. */
+html:has(.aluno-modal[open]),
+body.aluno-page:has(.aluno-modal[open]) {
+  overflow: hidden;
+}
+
+/* Cabeçalho, corpo e ação ficam no mesmo fluxo de rolagem. Assim, mesmo com
+   pouca altura ou texto ampliado, nenhum bloco fixo encobre as informações. */
+.aluno-modal-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.aluno-modal-titulos {
+  min-width: 0;
+}
+
+.aluno-modal-titulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.aluno-modal-data {
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.5;
+}
+
+.aluno-modal-fechar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.aluno-modal-fechar .aluno-icone {
+  width: 18px;
+  height: 18px;
+}
+
+.aluno-modal-corpo {
+  padding: 16px;
+}
+
+.aluno-modal-resumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.aluno-modal-horario {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.5;
+}
+
+.aluno-modal-horario .aluno-icone {
+  width: 15px;
+  height: 15px;
+}
+
+/* Pares de rótulo e valor preservam a ordem das informações da referência. */
+.aluno-modal-alimentos {
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--aluno-bg-barra);
+}
+
+.aluno-modal-alimento {
+  padding: 12px;
+}
+
+.aluno-modal-alimento + .aluno-modal-alimento {
+  border-top: 1px solid var(--color-border);
+}
+
+.aluno-modal-label {
+  color: var(--color-text-muted);
+  font-size: 0.5rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.aluno-modal-valor {
+  margin: 4px 0 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.aluno-modal-nao-informado {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.aluno-modal-nutrientes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.aluno-modal-nutriente {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--color-bg-page);
+  color: var(--color-text-muted);
+  font-size: 0.5625rem;
+  line-height: 1.5;
+}
+
+.aluno-modal-numero {
+  color: var(--color-text-main);
+  font-weight: 600;
+}
+
+.aluno-modal-nutrientes-aviso {
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.5;
+}
+
+.aluno-modal-rodape {
+  padding: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.aluno-modal-aviso {
+  margin-bottom: 10px;
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.6;
+}
+
+.aluno-modal-reservar {
+  background: var(--color-primary);
+  color: var(--white);
+}
+
+.aluno-modal-reservar:disabled {
+  color: var(--white);
+  opacity: 0.65;
+}
+
+@media (hover: hover) {
+  .aluno-modal-fechar:hover {
+    background: var(--aluno-bg-barra);
+    color: var(--color-text-main);
+  }
+
+  .aluno-refeicao:not(:disabled):hover {
+    border-color: var(--color-primary);
+  }
+}

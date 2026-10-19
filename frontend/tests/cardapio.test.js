@@ -1,4 +1,5 @@
 import { criarRepositorio, STORAGE_KEY, calcularTotais } from '../models/modelCardapio.js';
+import { criarAcessoLocal, CHAVE_ACESSO_LOCAL } from '../assets/js/services/acessoLocal.js';
 import { enter } from '../assets/js/pages/cardapio.js';
 const resultados = document.querySelector('#resultados');
 const linhas = [];
@@ -141,6 +142,9 @@ try {
   });
   await teste('SPA real: acesso direto, saída e retorno sem modais duplicados', async () => {
     sair();
+    // A SPA agora requer a sessão da demo; restaura o estado anterior ao terminar.
+    const sessaoAnterior = localStorage.getItem(CHAVE_ACESSO_LOCAL);
+    criarAcessoLocal(localStorage).entrar('jessica123', '1234');
     const iframe = document.createElement('iframe'); iframe.src = '../views/html/nutri/cardapio.html';
     document.body.append(iframe);
     const aguardar = async predicate => {
@@ -159,7 +163,11 @@ try {
       await aguardar(() => doc.querySelector('#formRefeicao'));
       assert(doc.querySelectorAll('[data-cardapio-modals]').length === 1, 'Retorno SPA');
       assert(doc.querySelectorAll('[data-meal-id]').length === 1, 'Dados persistidos');
-    } finally { iframe.remove(); }
+    } finally {
+      iframe.remove();
+      if (sessaoAnterior === null) localStorage.removeItem(CHAVE_ACESSO_LOCAL);
+      else localStorage.setItem(CHAVE_ACESSO_LOCAL, sessaoAnterior);
+    }
   });
   resultados.dataset.status = 'passed'; linhas.push(`TOTAL: ${linhas.length} testes passaram.`);
 } catch (erro) {

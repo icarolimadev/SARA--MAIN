@@ -1,0 +1,343 @@
+/* Base mobile first do aluno. As cores reutilizam os nomes do tema interno;
+   o escopo impede mudanças na autenticação e no painel da nutricionista. */
+body.app-page.aluno-page {
+  --color-bg-page: #1b2330;
+  --color-bg-card: #24303d;
+  --color-border: #364555;
+  --color-text-main: #f3f5f7;
+  --color-text-muted: #a1b0c0;
+  --color-primary: #198754;
+  --color-primary-light: #173f30;
+  --aluno-bg-barra: #212b37;
+  --aluno-texto-ativo: #94e5bb;
+  --aluno-status-disponivel-bg: #1e3d3b;
+  --aluno-status-disponivel-texto: #76d9cd;
+  --aluno-status-neutro-bg: #34414e;
+  --aluno-largura: 1120px;
+  --aluno-margem: 16px;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-page);
+  color: var(--color-text-main);
+  font-family: var(--font-main);
+  color-scheme: dark;
+}
+
+/* Elementos compartilhados: texto longo quebra sem ampliar a página. */
+.aluno-page :where(h1, h2, h3, p) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.aluno-page :where(button, input, select, textarea) {
+  font: inherit;
+}
+
+.aluno-page :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--aluno-texto-ativo);
+  outline-offset: 3px;
+}
+
+.aluno-icone {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* O atalho aparece ao receber foco e permite pular as barras de navegação. */
+.aluno-pular {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  z-index: 30;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-light);
+  color: var(--aluno-texto-ativo);
+  transform: translateY(calc(-100% - 24px - env(safe-area-inset-top, 0px)));
+}
+
+.aluno-pular:focus {
+  transform: none;
+}
+
+.aluno-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Cabeçalho em fluxo sticky: não exige compensação de altura no conteúdo. */
+.aluno-topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--aluno-bg-barra);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.aluno-topo-conteudo {
+  width: 100%;
+  max-width: var(--aluno-largura);
+  min-height: 78px;
+  margin-inline: auto;
+  padding-inline: max(var(--aluno-margem), env(safe-area-inset-left, 0px))
+    max(var(--aluno-margem), env(safe-area-inset-right, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Preserva o componente real de logo; só ajusta a escala na área do aluno. */
+.aluno-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.aluno-logo .sara-logo {
+  height: 22px;
+}
+
+.aluno-logo .sara-logo__letter {
+  width: 18px;
+  height: 22px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.aluno-logo .sara-logo__letter:not(:last-child) {
+  border-right-width: 1px;
+}
+
+.aluno-notificacoes {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.aluno-page button:disabled {
+  cursor: default;
+}
+
+/* Área fluida para as próximas telas. O padding deixa o último controle
+   acima da barra inferior, inclusive quando as fontes forem ampliadas. */
+.aluno-conteudo {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: var(--aluno-largura);
+  margin-inline: auto;
+  padding: 20px max(var(--aluno-margem), env(safe-area-inset-right, 0px))
+    calc(6rem + env(safe-area-inset-bottom, 0px))
+    max(var(--aluno-margem), env(safe-area-inset-left, 0px));
+  scroll-margin-top: calc(94px + env(safe-area-inset-top, 0px));
+}
+
+.aluno-titulo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.aluno-subtitulo {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* Cabeçalhos compartilhados. Os nomes do Dashboard continuam aceitos para
+   preservar a tela já aprovada, sem repetir as declarações entre páginas. */
+.aluno-cabecalho,
+.aluno-dashboard-cabecalho {
+  margin-bottom: 20px;
+}
+
+.aluno-cabecalho-linha,
+.aluno-dashboard-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.aluno-aviso,
+.aluno-dashboard-aviso {
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.5;
+}
+
+.aluno-painel-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.aluno-painel-titulo {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.aluno-painel-subtitulo {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.6;
+}
+
+/* Superfícies reutilizáveis, sem definir o conteúdo das futuras telas. */
+.aluno-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg-app);
+  background: var(--color-bg-card);
+}
+
+/* Estados de refeição: o texto comunica o estado além da diferença de cor. */
+.aluno-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--aluno-status-neutro-bg);
+  color: var(--color-text-muted);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.aluno-status-reservado {
+  background: var(--color-primary-light);
+  color: var(--aluno-texto-ativo);
+}
+
+.aluno-status-disponivel {
+  background: var(--aluno-status-disponivel-bg);
+  color: var(--aluno-status-disponivel-texto);
+}
+
+/* Ação de contorno reutilizável; sua área de toque não depende do texto. */
+.aluno-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--aluno-texto-ativo);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.aluno-botao:disabled {
+  color: var(--color-text-muted);
+}
+
+@media (hover: hover) {
+  .aluno-botao:not(:disabled):hover {
+    background: var(--color-primary-light);
+  }
+}
+
+/* Cinco áreas iguais acomodam também a aba Perfil prevista no pedido.
+   A barra cresce com o texto; os itens mantêm pelo menos 44px de toque. */
+.aluno-nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--color-border);
+  background: var(--aluno-bg-barra);
+}
+
+.aluno-nav-lista {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 7px max(8px, env(safe-area-inset-right, 0px))
+    7px max(8px, env(safe-area-inset-left, 0px));
+}
+
+.aluno-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 44px;
+  min-height: 54px;
+  padding: 8px 2px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.aluno-nav-item[aria-current="page"],
+.aluno-nav-item.is-active {
+  background: var(--color-primary-light);
+  color: var(--aluno-texto-ativo);
+}
+
+@media (hover: hover) {
+  .aluno-nav-item:not(:disabled):hover,
+  .aluno-notificacoes:not(:disabled):hover {
+    background: var(--color-primary-light);
+    color: var(--aluno-texto-ativo);
+  }
+}
+
+/* Mais respiro em tablet/desktop, com limite para não esticar o conteúdo. */
+@media (min-width: 768px) {
+  body.app-page.aluno-page {
+    --aluno-margem: 24px;
+  }
+
+  .aluno-conteudo {
+    padding-top: 28px;
+  }
+}

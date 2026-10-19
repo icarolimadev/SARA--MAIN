@@ -1,0 +1,355 @@
+{
+  "layouts": [
+    {
+      "viewport": [
+        320,
+        852
+      ],
+      "scrollWidth": 320,
+      "indicators": [
+        {
+          "x": 16,
+          "y": 174.1875,
+          "width": 139,
+          "height": 154
+        },
+        {
+          "x": 165,
+          "y": 174.1875,
+          "width": 139,
+          "height": 154
+        },
+        {
+          "x": 16,
+          "y": 338.1875,
+          "width": 139,
+          "height": 154
+        },
+        {
+          "x": 165,
+          "y": 338.1875,
+          "width": 139,
+          "height": 154
+        }
+      ],
+      "week": {
+        "x": 16,
+        "y": 506.1875,
+        "width": 288,
+        "height": 246.390625
+      },
+      "scrollArea": {
+        "width": 258,
+        "contentWidth": 444
+      },
+      "reservation": {
+        "x": 16,
+        "y": 764.578125,
+        "width": 288,
+        "height": 291.890625
+      },
+      "nav": {
+        "x": 0,
+        "y": 783,
+        "width": 320,
+        "height": 69
+      },
+      "scripts": 0,
+      "mobileEmulation": true
+    },
+    {
+      "viewport": [
+        393,
+        852
+      ],
+      "scrollWidth": 393,
+      "indicators": [
+        {
+          "x": 16,
+          "y": 174.1875,
+          "width": 175.5,
+          "height": 154
+        },
+        {
+          "x": 201.5,
+          "y": 174.1875,
+          "width": 175.5,
+          "height": 154
+        },
+        {
+          "x": 16,
+          "y": 338.1875,
+          "width": 175.5,
+          "height": 154
+        },
+        {
+          "x": 201.5,
+          "y": 338.1875,
+          "width": 175.5,
+          "height": 154
+        }
+      ],
+      "week": {
+        "x": 16,
+        "y": 506.1875,
+        "width": 361,
+        "height": 246.390625
+      },
+      "scrollArea": {
+        "width": 331,
+        "contentWidth": 444
+      },
+      "reservation": {
+        "x": 16,
+        "y": 764.578125,
+        "width": 361,
+        "height": 291.890625
+      },
+      "nav": {
+        "x": 0,
+        "y": 783,
+        "width": 393,
+        "height": 69
+      },
+      "scripts": 0,
+      "mobileEmulation": true
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "scrollWidth": 430,
+      "indicators": [
+        {
+          "x": 16,
+          "y": 174.1875,
+          "width": 194,
+          "height": 154
+        },
+        {
+          "x": 220,
+          "y": 174.1875,
+          "width": 194,
+          "height": 154
+        },
+        {
+          "x": 16,
+          "y": 338.1875,
+          "width": 194,
+          "height": 154
+        },
+        {
+          "x": 220,
+          "y": 338.1875,
+          "width": 194,
+          "height": 154
+        }
+      ],
+      "week": {
+        "x": 16,
+        "y": 506.1875,
+        "width": 398,
+        "height": 246.390625
+      },
+      "scrollArea": {
+        "width": 368,
+        "contentWidth": 444
+      },
+      "reservation": {
+        "x": 16,
+        "y": 764.578125,
+        "width": 398,
+        "height": 291.890625
+      },
+      "nav": {
+        "x": 0,
+        "y": 863,
+        "width": 430,
+        "height": 69
+      },
+      "scripts": 0,
+      "mobileEmulation": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scrollWidth": 768,
+      "indicators": [
+        {
+          "x": 24,
+          "y": 182.1875,
+          "width": 169.5,
+          "height": 154
+        },
+        {
+          "x": 207.5,
+          "y": 182.1875,
+          "width": 169.5,
+          "height": 154
+        },
+        {
+          "x": 391,
+          "y": 182.1875,
+          "width": 169.5,
+          "height": 154
+        },
+        {
+          "x": 574.5,
+          "y": 182.1875,
+          "width": 169.5,
+          "height": 154
+        }
+      ],
+      "week": {
+        "x": 24,
+        "y": 350.1875,
+        "width": 340,
+        "height": 261.390625
+      },
+      "scrollArea": {
+        "width": 310,
+        "contentWidth": 444
+      },
+      "reservation": {
+        "x": 384,
+        "y": 350.1875,
+        "width": 360,
+        "height": 291.890625
+      },
+      "nav": {
+        "x": 0,
+        "y": 955,
+        "width": 768,
+        "height": 69
+      },
+      "scripts": 0,
+      "mobileEmulation": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1440,
+      "indicators": [
+        {
+          "x": 184,
+          "y": 182.1875,
+          "width": 257.5,
+          "height": 154
+        },
+        {
+          "x": 455.5,
+          "y": 182.1875,
+          "width": 257.5,
+          "height": 154
+        },
+        {
+          "x": 727,
+          "y": 182.1875,
+          "width": 257.5,
+          "height": 154
+        },
+        {
+          "x": 998.5,
+          "y": 182.1875,
+          "width": 257.5,
+          "height": 154
+        }
+      ],
+      "week": {
+        "x": 184,
+        "y": 350.1875,
+        "width": 692,
+        "height": 246.390625
+      },
+      "scrollArea": {
+        "width": 662,
+        "contentWidth": 662
+      },
+      "reservation": {
+        "x": 896,
+        "y": 350.1875,
+        "width": 360,
+        "height": 291.890625
+      },
+      "nav": {
+        "x": 0,
+        "y": 831,
+        "width": 1440,
+        "height": 69
+      },
+      "scripts": 0,
+      "mobileEmulation": false
+    }
+  ],
+  "bottom": {
+    "buttonBottom": 741.46875,
+    "navTop": 783,
+    "headerTop": 0
+  },
+  "keyboard": {
+    "skipFocus": {
+      "className": "aluno-pular",
+      "top": 8,
+      "outline": "solid"
+    },
+    "skipTarget": "aluno-conteudo",
+    "regionFocus": "aluno-semana-faixa",
+    "scrollLeft": 42
+  },
+  "touchEmulation": {
+    "scrollLeft": 128,
+    "maxScroll": 128,
+    "pageScrollX": 0
+  },
+  "text200percentWithLongText": [
+    {
+      "viewport": [
+        320,
+        852
+      ],
+      "scrollWidth": 320,
+      "buttonBottom": 645.234375,
+      "navTop": 741
+    },
+    {
+      "viewport": [
+        393,
+        400
+      ],
+      "scrollWidth": 393,
+      "buttonBottom": 192.6875,
+      "navTop": 289
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scrollWidth": 753,
+      "buttonBottom": 582.5,
+      "navTop": 941
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scrollWidth": 1425,
+      "buttonBottom": 693.328125,
+      "navTop": 817
+    }
+  ],
+  "disabled": {
+    "ticket": true,
+    "nav": true,
+    "notice": "Dados ilustrativos",
+    "scriptCount": 0
+  },
+  "consoleErrors": [],
+  "environment": "Chrome headless; viewports de celular com emulação mobile e toque. Sem dispositivo físico ou Safari."
+}

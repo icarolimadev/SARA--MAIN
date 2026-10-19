@@ -1,0 +1,45 @@
+{
+  "browser": "Chrome/152.0.7977.64",
+  "testes": [
+    "acesso direto sem sessão retorna ao login",
+    "erro de credenciais e botão mostrar senha",
+    "quatro abas mantêm shell, foco e aria-current",
+    "Ver ticket e histórico voltar/avançar",
+    "sessão e rota persistem ao recarregar",
+    "modal nativo funciona após injeção SPA",
+    "filtros declarativos funcionam após navegação",
+    "falha de rota mantém conteúdo e permite nova tentativa",
+    "cliques rápidos conservam o último destino",
+    "URL direta e hash desconhecido",
+    "sessão do aluno não monta shell da nutricionista",
+    "sair remove somente a sessão local",
+    "login e sete rotas da nutricionista",
+    "rota ainda inexistente informa indisponibilidade",
+    "sessão corrompida volta ao login",
+    "armazenamento bloqueado informa falha sem entrar",
+    "remoção de sessão por evento storage retorna ao login"
+  ],
+  "viewports": [
+    [
+      320,
+      852
+    ],
+    [
+      393,
+      852
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "excecoes": []
+}

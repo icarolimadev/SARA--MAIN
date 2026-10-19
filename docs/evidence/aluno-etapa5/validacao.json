@@ -1,0 +1,504 @@
+{
+  "browser": "Chrome/152.0.7977.64",
+  "ambiente": "Chrome headless, viewport emulado; sem Safari ou dispositivo físico",
+  "layout": [
+    {
+      "viewport": [
+        320,
+        852
+      ],
+      "pageWidth": 320,
+      "painel": {
+        "x": 16,
+        "width": 288
+      },
+      "selects": [
+        {
+          "width": 127,
+          "height": 44
+        },
+        {
+          "width": 127,
+          "height": 44
+        },
+        {
+          "width": 127,
+          "height": 44
+        }
+      ],
+      "tickets": 4
+    },
+    {
+      "viewport": [
+        393,
+        852
+      ],
+      "pageWidth": 393,
+      "painel": {
+        "x": 16,
+        "width": 361
+      },
+      "selects": [
+        {
+          "width": 164,
+          "height": 44
+        },
+        {
+          "width": 164,
+          "height": 44
+        },
+        {
+          "width": 164,
+          "height": 44
+        }
+      ],
+      "tickets": 4
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "pageWidth": 430,
+      "painel": {
+        "x": 16,
+        "width": 398
+      },
+      "selects": [
+        {
+          "width": 119,
+          "height": 44
+        },
+        {
+          "width": 119,
+          "height": 44
+        },
+        {
+          "width": 119,
+          "height": 44
+        }
+      ],
+      "tickets": 4
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "pageWidth": 753,
+      "painel": {
+        "x": 24,
+        "width": 705
+      },
+      "selects": [
+        {
+          "width": 221,
+          "height": 44
+        },
+        {
+          "width": 221,
+          "height": 44
+        },
+        {
+          "width": 221,
+          "height": 44
+        }
+      ],
+      "tickets": 4
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "pageWidth": 1425,
+      "painel": {
+        "x": 356.5,
+        "width": 712
+      },
+      "selects": [
+        {
+          "width": 223,
+          "height": 44
+        },
+        {
+          "width": 223,
+          "height": 44
+        },
+        {
+          "width": 223,
+          "height": 44
+        }
+      ],
+      "tickets": 4
+    }
+  ],
+  "filtros": [
+    {
+      "month": "todos",
+      "year": "todos",
+      "status": "todos",
+      "visible": [
+        "reservado",
+        "utilizado",
+        "cancelado",
+        "expirado"
+      ],
+      "count": "4 tickets encontrados"
+    },
+    {
+      "month": "todos",
+      "year": "todos",
+      "status": "reservado",
+      "visible": [
+        "reservado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "todos",
+      "year": "todos",
+      "status": "utilizado",
+      "visible": [
+        "utilizado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "todos",
+      "year": "todos",
+      "status": "cancelado",
+      "visible": [
+        "cancelado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "todos",
+      "year": "todos",
+      "status": "expirado",
+      "visible": [
+        "expirado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "todos",
+      "year": "2026",
+      "status": "todos",
+      "visible": [
+        "reservado",
+        "utilizado",
+        "cancelado",
+        "expirado"
+      ],
+      "count": "4 tickets encontrados"
+    },
+    {
+      "month": "todos",
+      "year": "2026",
+      "status": "reservado",
+      "visible": [
+        "reservado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "todos",
+      "year": "2026",
+      "status": "utilizado",
+      "visible": [
+        "utilizado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "todos",
+      "year": "2026",
+      "status": "cancelado",
+      "visible": [
+        "cancelado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "todos",
+      "year": "2026",
+      "status": "expirado",
+      "visible": [
+        "expirado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "09",
+      "year": "todos",
+      "status": "todos",
+      "visible": [
+        "cancelado",
+        "expirado"
+      ],
+      "count": "2 tickets encontrados"
+    },
+    {
+      "month": "09",
+      "year": "todos",
+      "status": "reservado",
+      "visible": [],
+      "count": "0 tickets encontrados"
+    },
+    {
+      "month": "09",
+      "year": "todos",
+      "status": "utilizado",
+      "visible": [],
+      "count": "0 tickets encontrados"
+    },
+    {
+      "month": "09",
+      "year": "todos",
+      "status": "cancelado",
+      "visible": [
+        "cancelado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "09",
+      "year": "todos",
+      "status": "expirado",
+      "visible": [
+        "expirado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "09",
+      "year": "2026",
+      "status": "todos",
+      "visible": [
+        "cancelado",
+        "expirado"
+      ],
+      "count": "2 tickets encontrados"
+    },
+    {
+      "month": "09",
+      "year": "2026",
+      "status": "reservado",
+      "visible": [],
+      "count": "0 tickets encontrados"
+    },
+    {
+      "month": "09",
+      "year": "2026",
+      "status": "utilizado",
+      "visible": [],
+      "count": "0 tickets encontrados"
+    },
+    {
+      "month": "09",
+      "year": "2026",
+      "status": "cancelado",
+      "visible": [
+        "cancelado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "09",
+      "year": "2026",
+      "status": "expirado",
+      "visible": [
+        "expirado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "10",
+      "year": "todos",
+      "status": "todos",
+      "visible": [
+        "reservado",
+        "utilizado"
+      ],
+      "count": "2 tickets encontrados"
+    },
+    {
+      "month": "10",
+      "year": "todos",
+      "status": "reservado",
+      "visible": [
+        "reservado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "10",
+      "year": "todos",
+      "status": "utilizado",
+      "visible": [
+        "utilizado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "10",
+      "year": "todos",
+      "status": "cancelado",
+      "visible": [],
+      "count": "0 tickets encontrados"
+    },
+    {
+      "month": "10",
+      "year": "todos",
+      "status": "expirado",
+      "visible": [],
+      "count": "0 tickets encontrados"
+    },
+    {
+      "month": "10",
+      "year": "2026",
+      "status": "todos",
+      "visible": [
+        "reservado",
+        "utilizado"
+      ],
+      "count": "2 tickets encontrados"
+    },
+    {
+      "month": "10",
+      "year": "2026",
+      "status": "reservado",
+      "visible": [
+        "reservado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "10",
+      "year": "2026",
+      "status": "utilizado",
+      "visible": [
+        "utilizado"
+      ],
+      "count": "1 ticket encontrado"
+    },
+    {
+      "month": "10",
+      "year": "2026",
+      "status": "cancelado",
+      "visible": [],
+      "count": "0 tickets encontrados"
+    },
+    {
+      "month": "10",
+      "year": "2026",
+      "status": "expirado",
+      "visible": [],
+      "count": "0 tickets encontrados"
+    }
+  ],
+  "estresse": [
+    {
+      "viewport": [
+        320,
+        852
+      ],
+      "pageWidth": 320,
+      "ultimoCardAcimaNav": true,
+      "selects": [
+        {
+          "scrollWidth": 260,
+          "clientWidth": 260
+        },
+        {
+          "scrollWidth": 260,
+          "clientWidth": 260
+        },
+        {
+          "scrollWidth": 260,
+          "clientWidth": 260
+        }
+      ]
+    },
+    {
+      "viewport": [
+        393,
+        400
+      ],
+      "pageWidth": 393,
+      "ultimoCardAcimaNav": true,
+      "selects": [
+        {
+          "scrollWidth": 333,
+          "clientWidth": 333
+        },
+        {
+          "scrollWidth": 333,
+          "clientWidth": 333
+        },
+        {
+          "scrollWidth": 333,
+          "clientWidth": 333
+        }
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "pageWidth": 753,
+      "ultimoCardAcimaNav": true,
+      "selects": [
+        {
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        {
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        {
+          "scrollWidth": 219,
+          "clientWidth": 219
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "pageWidth": 1425,
+      "ultimoCardAcimaNav": true,
+      "selects": [
+        {
+          "scrollWidth": 221,
+          "clientWidth": 221
+        },
+        {
+          "scrollWidth": 221,
+          "clientWidth": 221
+        },
+        {
+          "scrollWidth": 221,
+          "clientWidth": 221
+        }
+      ]
+    }
+  ],
+  "acessibilidadeVazioSemCartoes": true,
+  "filtrosRecolhemPorTeclado": true,
+  "selectPorTeclado": true,
+  "filtrosRecolhemPorToque": true,
+  "estrutura": {
+    "idsUnicos": true,
+    "refsValidas": true,
+    "scripts": 0,
+    "cancelarDesativado": true,
+    "navAtiva": "Tickets"
+  },
+  "excecoes": []
+}

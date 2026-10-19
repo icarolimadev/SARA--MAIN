@@ -38,3 +38,12 @@
 @import url('pages/tickets.css');
 @import url('pages/notificaçoes.css');
 @import url('pages/config.css');
+
+/* Base compartilhada das telas do aluno, isolada pelo escopo aluno-page. */
+@import url('components/aluno.css');
+@import url('pages/dashboardAluno.css');
+@import url('pages/cardapioAluno.css');
+@import url('components/alunoModal.css');
+@import url('pages/ticketsAluno.css');
+@import url('pages/perfilAluno.css');
+@import url('components/navegacao.css');

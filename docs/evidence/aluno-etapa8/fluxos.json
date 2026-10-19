@@ -1,0 +1,115 @@
+{
+  "data": "2026-10-17",
+  "ambiente": "Chrome headless emulado, sem Safari/dispositivo físico",
+  "browser": "Chrome/152.0.7977.64",
+  "testes": [
+    "acesso direto sem sessão retorna ao login",
+    "erro de credenciais e botão mostrar senha",
+    "quatro abas mantêm shell, foco e aria-current",
+    "Ver ticket e histórico voltar/avançar",
+    "sessão e rota persistem ao recarregar",
+    "modal nativo funciona após injeção SPA",
+    "filtros declarativos funcionam após navegação",
+    "falha de rota mantém conteúdo e permite nova tentativa",
+    "cliques rápidos conservam o último destino",
+    "URL direta e hash desconhecido",
+    "sessão do aluno não monta shell da nutricionista",
+    "sair remove somente a sessão local",
+    "login e sete rotas da nutricionista",
+    "rota ainda inexistente informa indisponibilidade",
+    "sessão corrompida volta ao login",
+    "armazenamento bloqueado informa falha sem entrar",
+    "remoção de sessão por evento storage retorna ao login"
+  ],
+  "viewports": [
+    [
+      320,
+      852
+    ],
+    [
+      393,
+      852
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "loginLayout": [
+    {
+      "viewport": [
+        320,
+        852
+      ],
+      "pageWidth": 320,
+      "cardWidth": 270,
+      "scrollWidth": 270,
+      "buttonHeight": 48,
+      "botaoDentroCard": true
+    },
+    {
+      "viewport": [
+        393,
+        852
+      ],
+      "pageWidth": 393,
+      "cardWidth": 343,
+      "scrollWidth": 343,
+      "buttonHeight": 48,
+      "botaoDentroCard": true
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "pageWidth": 430,
+      "cardWidth": 380,
+      "scrollWidth": 380,
+      "buttonHeight": 48,
+      "botaoDentroCard": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "pageWidth": 768,
+      "cardWidth": 424,
+      "scrollWidth": 424,
+      "buttonHeight": 48,
+      "botaoDentroCard": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "pageWidth": 1440,
+      "cardWidth": 424,
+      "scrollWidth": 424,
+      "buttonHeight": 48,
+      "botaoDentroCard": true
+    },
+    {
+      "viewport": [
+        393,
+        400
+      ],
+      "pageWidth": 393,
+      "cardWidth": 343,
+      "scrollWidth": 343,
+      "buttonHeight": 48,
+      "botaoDentroCard": true
+    }
+  ],
+  "excecoes": []
+}

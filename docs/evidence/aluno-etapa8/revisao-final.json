@@ -1,0 +1,24 @@
+{
+  "data": "2026-10-17",
+  "branch": "main",
+  "head": "4058b1824c3255973aa0a64616727c5f26e4b110",
+  "arquivosExistentesAlteradosNaAuditoria": [
+    "docs/implementacao-aluno.md",
+    "frontend/tests/cardapio.test.js",
+    "frontend/assets/css/components/alunoModal.css"
+  ],
+  "unitarios": {
+    "comando": "node --test --test-isolation=none frontend/tests/acessoLocal.test.mjs frontend/tests/validators.test.mjs frontend/tests/nutri.test.mjs",
+    "total": 69,
+    "passaram": 69,
+    "falharam": 0
+  },
+  "regressaoBrowser": {
+    "aluno": 10,
+    "nutricionista": 9,
+    "cardapio": 11
+  },
+  "commitPushDeploy": false,
+  "whitespace": "OK",
+  "sintaxeTestesBrowser": "OK"
+}

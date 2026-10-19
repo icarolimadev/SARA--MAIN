@@ -22,12 +22,19 @@ import { initThemeToggle } from './components/ThemeToggle.js';
 import { initAuthPage } from './pages/auth.js';
 import { initlayout } from './components/layoutLoader.js';
 import { initSpaNavigation } from './components/spaNavigation.js';
+import { initAcessoLocal } from './services/acessoLocal.js';
 
 
 
 
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Login/saída de demonstração; aluno mantém seu próprio shell mobile.
+  if (!initAcessoLocal()) return;
+  if (document.body.classList.contains('aluno-page')) {
+    initSpaNavigation();
+    return;
+  }
   // Comportamentos globais (rodam em qualquer página)
   initNav();
   initHeaderScrollShadow();
@@ -39,13 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
   initViewNavigation();
   initPasswordToggle();
   initToggleGroups();
-  initThemeToggle();
-  initlayout();
+  // Falha no armazenamento do tema não deve impedir o login local.
+  try { initThemeToggle(); } catch (erro) { console.warn('Tema local indisponível:', erro); }
+  if (document.getElementById('sidebar-placeholder')) initlayout();
   initSpaNavigation();
-  
 
- 
-  
+
+
+
 
   // Comportamentos específicos desta página.
   // data-page vem do <html data-page="landing"> —

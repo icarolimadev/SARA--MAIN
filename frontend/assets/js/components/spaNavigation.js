@@ -1,136 +1,138 @@
-    /* ============================================
-   NAVEGACAO INTERNA
-   Mantem o shell (sidebar e topbar) montado e troca
-   somente o conteudo principal da tela.
-   ============================================ */
-
-
-   // precisa add a rota do arquivo e modulo da pagina que sera carregada. O modulo deve exportar uma funcao enter() que sera chamada quando a pagina for carregada.
-
+/* Navegação compartilhada: mantém o shell de cada perfil e troca somente main.
+   As rotas do aluno não carregam sidebar nem comportamentos da nutricionista. */
 const rotas = {
-  // Nova pagina: adicione o HTML e o modulo com enter() nesta configuracao.
-  dashboard: {
-    arquivo: '../nutri/Dashboard.html',
-    modulo: '../pages/dashboard.js'
-  },
-  cardapio: {
-    arquivo: '../nutri/cardapio.html',
-    modulo: '../pages/cardapio.js',
-  },
-  usuarios: {
-    arquivo: '../nutri/usuarios.html',
-    modulo: '../pages/usuarios.js', 
-  },
-  tickets: {
-    arquivo: '../nutri/tickets.html',
-    modulo: '../pages/tickets.js',
-  },
-  desperdicio: {
-    arquivo: '../nutri/desperdicio.html',
-    modulo: '../pages/desperdicio.js',
-  },
-  notificaçoes: {
-    arquivo: '../nutri/notificaçoes.html',
-    modulo: '../pages/notificaçoes.js',
-  },
-  config: {
-  arquivo: '../nutri/config.html',
-  modulo: '../pages/config.js',
-  },
- 
-  // Adicione novas rotas aqui conforme necessário.
+  dashboard: { arquivo: 'nutri/Dashboard.html', modulo: 'dashboard.js', perfil: 'nutricionista' },
+  cardapio: { arquivo: 'nutri/cardapio.html', modulo: 'cardapio.js', perfil: 'nutricionista' },
+  usuarios: { arquivo: 'nutri/usuarios.html', modulo: 'usuarios.js', perfil: 'nutricionista' },
+  tickets: { arquivo: 'nutri/tickets.html', modulo: 'tickets.js', perfil: 'nutricionista' },
+  desperdicio: { arquivo: 'nutri/desperdicio.html', modulo: 'desperdicio.js', perfil: 'nutricionista' },
+  notificaçoes: { arquivo: 'nutri/notificaçoes.html', modulo: 'notificaçoes.js', perfil: 'nutricionista' },
+  config: { arquivo: 'nutri/config.html', modulo: 'config.js', perfil: 'nutricionista' },
+  dashboardAluno: { arquivo: 'aluno/Dashboard.html', modulo: 'DashboardAluno.js', perfil: 'aluno' },
+  cardapioAluno: { arquivo: 'aluno/Cardapio.html', modulo: 'cardapioAluno.js', perfil: 'aluno' },
+  ticketsAluno: { arquivo: 'aluno/tickets.html', modulo: 'ticketsAluno.js', perfil: 'aluno' },
+  perfilAluno: { arquivo: 'aluno/perfil.html', modulo: 'perfilAluno.js', perfil: 'aluno' }
 };
 
-let requisicaoAtual = 0;
-let sairDaPaginaAtual = null;
+let iniciado = false;
 
-async function carregarModulo(rota) {
-  const modulo = rotas[rota].modulo;
-  if (!modulo) return { entrar: null };
+export function initSpaNavigation() {
+  const destino = document.querySelector('main[data-page]');
+  if (iniciado || !destino) return;
+  iniciado = true;
+  const perfil = document.body.classList.contains('aluno-page') ? 'aluno' : 'nutricionista';
+  const padrao = perfil === 'aluno' ? 'dashboardAluno' : 'dashboard';
+  const permite = (rota) => Object.hasOwn(rotas, rota) && rotas[rota].perfil === perfil;
+  let requisicaoAtual = 0;
+  let sairDaPaginaAtual = null;
+  let rotaAtual = null;
+  let ultimaURL = '';
 
-  const pagina = await import(modulo);
-  return {
-    entrar: pagina.enter || pagina.init || null
+  // Mensagem externa ao main preserva a tela atual se uma rota não carregar.
+  const status = document.createElement('p');
+  status.className = 'spa-aviso';
+  status.setAttribute('role', 'alert');
+  status.hidden = true;
+  destino.before(status);
+  const avisar = (mensagem = '') => {
+    status.textContent = mensagem;
+    status.hidden = !mensagem;
   };
-}
+  const marcarAtiva = (rota) => {
+    document.querySelectorAll('[data-spa-route]').forEach((link) => {
+      const ativo = link.dataset.spaRoute === rota;
+      link.classList.toggle('is-active', ativo);
+      if (ativo) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const atualizarURL = (rota, modo) => {
+    const url = new URL(window.location.href);
+    url.hash = rota;
+    if (modo === 'push' && url.href !== window.location.href) history.pushState({ rota }, '', url);
+    else if (modo === 'replace') history.replaceState({ rota }, '', url);
+    ultimaURL = window.location.href;
+  };
 
-function marcarRotaAtiva(rota) {
-  document.querySelectorAll('[data-spa-route]').forEach((link) => {
-    link.classList.toggle('is-active', link.dataset.spaRoute === rota);
-  });
-}
-
-async function carregarRota(rota, atualizarHistorico = true) {
-  const destino = document.getElementById('page-content');
-  const configuracao = rotas[rota];
-  if (!destino || !configuracao) return;
-  const idRequisicao = ++requisicaoAtual;
-
-  try {
-    const [resposta, modulo] = await Promise.all([
-      fetch(configuracao.arquivo),
-      carregarModulo(rota)
-    ]);
-    if (!resposta.ok) throw new Error(`Nao foi possivel carregar ${configuracao.arquivo}`);
-
-    const html = await resposta.text();
-    const documento = new DOMParser().parseFromString(html, 'text/html');
-    const pagina = documento.querySelector('main[data-page]');
-    if (!pagina) throw new Error(`A pagina ${configuracao.arquivo} nao possui um conteudo principal`);
-    if (idRequisicao !== requisicaoAtual) return;
-
+  // O contador descarta respostas antigas em cliques rápidos. O conteúdo só
+  // é trocado depois que HTML e módulo foram obtidos e a rota validada.
+  async function carregarRota(rota, modo = 'push', focar = true) {
+    if (!permite(rota)) {
+      avisar('Esta página não está disponível neste painel. Escolha outro destino.');
+      return;
+    }
+    const id = ++requisicaoAtual;
+    destino.setAttribute('aria-busy', 'true');
+    avisar();
     try {
+      const config = rotas[rota];
+      const [resposta, modulo] = await Promise.all([
+        fetch(new URL(`../../../views/html/${config.arquivo}`, import.meta.url)),
+        import(`../pages/${config.modulo}`)
+      ]);
+      if (!resposta.ok) throw new Error(`HTTP ${resposta.status}: ${config.arquivo}`);
+      const documento = new DOMParser().parseFromString(await resposta.text(), 'text/html');
+      const pagina = documento.querySelector('main[data-page]');
+      if (!pagina || pagina.dataset.page?.toLowerCase() !== rota.toLowerCase()) throw new Error('Conteúdo de rota inválido');
+      if (id !== requisicaoAtual) return;
+
       sairDaPaginaAtual?.();
+      sairDaPaginaAtual = null;
+      destino.className = pagina.className;
+      destino.dataset.page = rota;
+      // Mantém o ID do shell para os atalhos; transfere os nomes acessíveis.
+      for (const nome of ['aria-labelledby', 'aria-describedby']) {
+        if (pagina.hasAttribute(nome)) destino.setAttribute(nome, pagina.getAttribute(nome));
+        else destino.removeAttribute(nome);
+      }
+      destino.innerHTML = pagina.innerHTML;
+      destino.tabIndex = -1;
+      sairDaPaginaAtual = modulo.enter?.(destino) || null;
+      document.title = documento.title;
+      rotaAtual = rota;
+      marcarAtiva(rota);
+      atualizarURL(rota, modo);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (focar) destino.focus({ preventScroll: true });
+      document.dispatchEvent(new CustomEvent('rotaCarregada', { detail: { rota } }));
     } catch (erro) {
-      console.error('[spaNavigation] Erro ao encerrar a pagina anterior:', erro);
+      if (id !== requisicaoAtual) return;
+      console.error('[spaNavigation] Não foi possível trocar a página:', erro);
+      avisar('Não foi possível abrir a página. Verifique a conexão e selecione o destino novamente.');
+      if (rotaAtual) atualizarURL(rotaAtual, 'replace');
+    } finally {
+      if (id === requisicaoAtual) destino.removeAttribute('aria-busy');
     }
-    sairDaPaginaAtual = null;
-    destino.className = pagina.className;
-    destino.dataset.page = pagina.dataset.page;
-    destino.innerHTML = pagina.innerHTML;
-    sairDaPaginaAtual = modulo.entrar?.(destino) || null;
-    marcarRotaAtiva(rota);
-
-    if (atualizarHistorico) {
-      const url = new URL(window.location.href);
-      url.hash = rota;
-      window.history.pushState({ rota }, '', url);
-    }
-
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    document.dispatchEvent(new CustomEvent('rotaCarregada', { detail: { rota } }));
-  } catch (erro) {
-    console.error('[spaNavigation] Nao foi possivel trocar a pagina:', erro);
   }
-}
 
-export function initSpaNavigation(){
-  const iniciar = () => { 
-    const rotaInicial = window.location.hash.slice(1) || document.querySelector('main[data-page]')?.dataset.page || 'dashboard';
-    carregarRota(rotas[rotaInicial] ? rotaInicial : 'dashboard', false);
-
+  // Hashes de âncoras internas não são rotas. decodeURIComponent preserva os
+  // nomes já existentes, incluindo notificaçoes, ao usar voltar/avançar.
+  function lerHash() {
+    try { return decodeURIComponent(window.location.hash.slice(1)); }
+    catch { return ''; }
+  }
+  function iniciar() {
+    const hash = lerHash();
+    const paginaInicial = Object.keys(rotas).find(rota => rota.toLowerCase() === destino.dataset.page?.toLowerCase());
+    const inicial = permite(hash) ? hash : permite(paginaInicial) ? paginaInicial : padrao;
+    carregarRota(inicial, 'replace', false);
     document.addEventListener('click', (evento) => {
       const link = evento.target.closest('[data-spa-route]');
-      if (!link) return;
-
+      if (!link || evento.defaultPrevented || evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
       evento.preventDefault();
       carregarRota(link.dataset.spaRoute);
     });
-
-    window.addEventListener('popstate', () => {
-      const rota = window.location.hash.slice(1) || 'dashboard';
-      carregarRota(rotas[rota] ? rota : 'dashboard', false);
-    });
-
-    window.addEventListener('hashchange', () => {
-      const rota = window.location.hash.slice(1) || 'dashboard';
-      carregarRota(rotas[rota] ? rota : 'dashboard', false);
-    });
-  };
-
-  if (document.querySelector('.sidebar')) {
-    iniciar();
-  } else {
-    document.addEventListener('layoutCarregado', iniciar, { once: true });
+    const navegarHistorico = () => {
+      if (ultimaURL === window.location.href) return;
+      ultimaURL = window.location.href;
+      const hash = lerHash();
+      if (hash === destino.id) return;
+      carregarRota(permite(hash) ? hash : padrao, 'replace');
+    };
+    window.addEventListener('popstate', navegarHistorico);
+    window.addEventListener('hashchange', navegarHistorico);
   }
+
+  if (perfil === 'aluno' || document.querySelector('.sidebar')) iniciar();
+  else document.addEventListener('layoutCarregado', iniciar, { once: true });
 }

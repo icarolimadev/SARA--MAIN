@@ -150,36 +150,6 @@
   50% { transform: translate(-50%, 8px); }
 }
 
-/* ---------- Quote banner ---------- */
-.quote-banner {
-  background: var(--cream);
-  padding: 64px 0 8px;
-}
-
-.quote-card {
-  margin: 0;
-  background: linear-gradient(120deg, rgba(11, 33, 24, 0.92), rgba(31, 92, 61, 0.85)),
-    url('https://guiaprograd.ufc.br/wp-content/uploads/2016/11/1.jpg');
-  background-size: cover;
-  background-position: center;
-  border-radius: var(--radius-lg);
-  padding: 56px 48px;
-  min-height: 220px;
-  display: flex;
-  align-items: center;
-}
-
-.quote-card blockquote {
-  margin: 0;
-  max-width: 10000px;
-  color: var(--white);
-  font-family: var(--font-display);
-  font-style: Fraunces;
-  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-  line-height: 1.4;
-  font-weight: 600;
-}
-
 
 
 /* CARDS DA SESSAO SOBRE */

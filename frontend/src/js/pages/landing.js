@@ -1,5 +1,3 @@
-import { criarModalManager } from '../components/modal.js';
-
 /* ============================================
    PÁGINA: LANDING
    Comportamentos que só existem na landing page:
@@ -67,17 +65,12 @@ function initStatCounters() {
 function initVideoLanding() {
   const btnPage = document.getElementById('videoSobre');
   const video = document.getElementById('videoPage');
-  const host = document.getElementById('videoModalHost');
-  const modal = document.getElementById('videoModal');
-  if (!btnPage || !video || !host || !modal) return;
-
-  const manager = criarModalManager(host, () => {
-    video.pause();
-    return true;
-  });
+  if (!btnPage || !video) return;
 
   btnPage.addEventListener('click', () => {
-    manager.abrir(modal, btnPage);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    video.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'center' });
+    video.focus({ preventScroll: true });
   });
 }
 

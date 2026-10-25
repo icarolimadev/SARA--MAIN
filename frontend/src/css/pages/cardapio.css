@@ -12,6 +12,46 @@
     --color-accent-orange*, --gold*.
 */
 
+/* Tokens locais: a alternância de tema também alcança os modais no body. */
+.cardapio-page__inner,
+.meal-modal {
+  --color-text-muted: #586577;
+  --meal-focus: #1f7a4c;
+  --meal-shadow: 0 2px 5px rgb(22 36 28 / 5%), 0 8px 18px -12px rgb(22 36 28 / 18%);
+  --meal-shadow-hover: 0 4px 8px rgb(22 36 28 / 7%), 0 10px 22px -12px rgb(22 36 28 / 24%);
+  --meal-green: #246442;
+  --meal-green-bg: #edf6f0;
+  --meal-green-border: #bfd9c9;
+  --meal-gold: #835b18;
+  --meal-gold-bg: #fbf5e9;
+  --meal-gold-border: #e5d5b3;
+  --meal-orange: #995125;
+  --meal-orange-bg: #fcf1e9;
+  --meal-orange-border: #e8cebb;
+  --meal-teal: #286b67;
+  --meal-teal-bg: #edf6f5;
+  --meal-teal-border: #bdd9d5;
+}
+
+[data-theme="dark"] :is(.cardapio-page__inner, .meal-modal) {
+  --color-text-muted: #aebbc9;
+  --meal-focus: #83cba5;
+  --meal-shadow: 0 2px 6px rgb(0 0 0 / 14%);
+  --meal-shadow-hover: 0 4px 12px rgb(0 0 0 / 22%);
+  --meal-green: #a0d4b4;
+  --meal-green-bg: #243d34;
+  --meal-green-border: #405e50;
+  --meal-gold: #e3c183;
+  --meal-gold-bg: #3b3528;
+  --meal-gold-border: #61533a;
+  --meal-orange: #e9b18c;
+  --meal-orange-bg: #3e302a;
+  --meal-orange-border: #665044;
+  --meal-teal: #94cdc7;
+  --meal-teal-bg: #243b3f;
+  --meal-teal-border: #405d62;
+}
+
 .cardapio-page__inner {
   display: flex;
   flex-direction: column;
@@ -45,6 +85,16 @@
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.cardapio-page__inner .btn-secondary {
+  color: var(--meal-green);
+  border-color: var(--meal-teal);
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.cardapio-page__inner .btn-secondary:hover:not(:disabled) {
+  background: var(--meal-green-bg);
 }
 
 /* ============================ FILTROS =================================== */
@@ -133,6 +183,7 @@
   border: 1px solid var(--color-border, #e5e7eb);
   border-radius: var(--radius-sm, 10px);
   padding: 8px 4px;
+  box-shadow: inset 0 3px var(--meal-green-border);
 }
 
 .cardapio-day__name {
@@ -155,30 +206,43 @@
 }
 
 /* ============================ CARD DE REFEIÇÃO ========================== */
-.meal-card {
+.cardapio-page__inner .meal-card {
+  --meal-accent: var(--meal-green);
+  --meal-tint: var(--meal-green-bg);
+  --meal-edge: var(--meal-green-border);
   display: flex;
   flex-direction: column;
   gap: 4px;
   text-align: left;
   padding: 10px 12px;
   border-radius: var(--radius-sm, 10px);
-  border: none;
+  border: 1px solid var(--meal-edge);
+  border-inline-start: 3px solid var(--meal-accent);
+  background: var(--meal-tint);
+  color: var(--meal-accent);
+  box-shadow: var(--meal-shadow);
   cursor: pointer;
   font-family: inherit;
-  transition: filter 0.15s ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.meal-card__dot {
+.cardapio-page__inner .meal-card__dot {
   width: 8px;
   height: 8px;
   border-radius: 999px;
   background: currentColor;
-  opacity: 0.7;
+  box-shadow: 0 0 0 3px var(--meal-tint);
   flex-shrink: 0;
 }
 
-.meal-card:hover {
-  filter: brightness(0.97);
+.cardapio-page__inner button.meal-card:hover:not(:disabled) {
+  border-color: var(--meal-accent);
+  box-shadow: var(--meal-shadow-hover);
+}
+
+.cardapio-page__inner :is(button, select):focus-visible {
+  outline: 3px solid var(--meal-focus);
+  outline-offset: 3px;
 }
 
 .meal-card__row {
@@ -187,50 +251,49 @@
   gap: 6px;
 }
 
-.meal-card__title {
+.cardapio-page__inner .meal-card__title {
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--color-text-main, #1f2937);
+  color: var(--meal-accent);
+  line-height: 1.5;
 }
 
-.meal-card__macros {
+.cardapio-page__inner .meal-card__macros {
   font-size: 0.72rem;
-  color: var(--color-text-main);
+  color: var(--color-text-muted);
+  line-height: 1.5;
   padding-left: 14px; /* alinha com o texto do título, depois da bolinha */
 }
 
-/*
-  Cores de fundo por tipo de refeição*/
-.meal-card--almoco  {
-  background: var(--color-primary-light);
-  color: var(--color-primary-dark);
-
-  
+/* Almoço usa o verde institucional; demais tipos recebem cores de apoio. */
+.cardapio-page__inner .meal-card--cafe {
+  --meal-accent: var(--meal-gold);
+  --meal-tint: var(--meal-gold-bg);
+  --meal-edge: var(--meal-gold-border);
 }
 
-.meal-card--cafe {
-  background: var(--meal-dinner);
-  color: var(--color-primary-dark);
+.cardapio-page__inner .meal-card--lanche {
+  --meal-accent: var(--meal-orange);
+  --meal-tint: var(--meal-orange-bg);
+  --meal-edge: var(--meal-orange-border);
 }
 
-.meal-card--lanche {
-  background: var(--meal-supper);
-  color: var(--color-primary-dark);
-}
-
-.meal-card--jantar {
-  background: var(--meal-lunch);
-  color: var(--color-primary-dark);
+.cardapio-page__inner .meal-card--jantar {
+  --meal-accent: var(--meal-teal);
+  --meal-tint: var(--meal-teal-bg);
+  --meal-edge: var(--meal-teal-border);
 }
 
 /* Estado vazio (ex: Sábado sem refeição cadastrada) */
-.meal-card--empty {
+.cardapio-page__inner .meal-card--empty {
   border: 1px dashed var(--color-border, #d1d5db);
   color: var(--color-text-muted, #9ca3af);
   font-size: 0.8rem;
   text-align: center;
   padding: 16px 8px;
   cursor: default;
+  background: var(--color-bg-card, #fff);
+  box-shadow: none;
 }
 
 /* ============================ RESPONSIVO (ajustar)================================= */
@@ -264,8 +327,20 @@
 
 /* Cadastro, edição e detalhes compartilham este escopo; outros modais não mudam. */
 .meal-modal {
+  /* Identificação nutricional, sem significado de estado ou avaliação de saúde. */
+  --nutrition-protein-foreground: #295e92;
+  --nutrition-protein-background: #edf4fb;
+  --nutrition-protein-border: #c7daec;
+  --nutrition-carbohydrate-foreground: #815a18;
+  --nutrition-carbohydrate-background: #fbf5e9;
+  --nutrition-carbohydrate-border: #e5d5b3;
+  --nutrition-fat-foreground: #72529a;
+  --nutrition-fat-background: #f5f0fa;
+  --nutrition-fat-border: #dacde9;
+  --nutrition-energy-foreground: #984b23;
+  --nutrition-energy-background: #fcf0e8;
+  --nutrition-energy-border: #e7ccba;
   --meal-action: var(--ifce-green, #2e7d32);
-  --meal-focus: var(--meal-action);
   --meal-error: var(--ifce-red, #c62828);
   --meal-control-border: var(--color-text-muted, #6b7280);
   color: var(--color-text-main, #1f2937);
@@ -273,7 +348,18 @@
 }
 
 [data-theme="dark"] .meal-modal {
-  --meal-focus: var(--green-500, #22c55e);
+  --nutrition-protein-foreground: #a1c8ed;
+  --nutrition-protein-background: #25394e;
+  --nutrition-protein-border: #45617e;
+  --nutrition-carbohydrate-foreground: #e3c183;
+  --nutrition-carbohydrate-background: #3b3528;
+  --nutrition-carbohydrate-border: #61533a;
+  --nutrition-fat-foreground: #cbb4e8;
+  --nutrition-fat-background: #373048;
+  --nutrition-fat-border: #5e5075;
+  --nutrition-energy-foreground: #e9b18c;
+  --nutrition-energy-background: #3e302a;
+  --nutrition-energy-border: #665044;
   --meal-error: var(--ifce-red-light, #ffebee);
   --meal-error: color-mix(in srgb, var(--ifce-red, #c62828) 40%, var(--white, #fff));
   color-scheme: dark;
@@ -300,7 +386,10 @@
 .meal-modal .modal__header {
   border-top: 4px solid var(--meal-action);
   align-items: flex-start;
+  background: linear-gradient(110deg, var(--meal-green-bg), var(--color-bg-card));
 }
+
+.meal-modal .modal__close .icon { color: var(--meal-green); }
 
 .meal-modal .modal__header-text,
 .meal-modal .modal__title { min-width: 0; }
@@ -369,8 +458,9 @@
   display: inline-block;
   align-self: flex-start;
   padding: 4px 10px;
-  background: var(--color-primary-light, #e5f5ec);
-  color: var(--color-text-main, #1f2937);
+  background: var(--meal-green-bg);
+  border: 1px solid var(--meal-green-border);
+  color: var(--meal-green);
   font-size: .75rem;
   letter-spacing: .035em;
 }
@@ -472,10 +562,10 @@
   min-width: 0;
   margin: 0;
   padding: 20px;
-  border: 1px solid var(--color-border, #e5e7eb);
+  border: 1px solid var(--meal-green-border);
   border-radius: var(--radius-lg-app, 14px);
   background: var(--color-bg-page, #f7f8fa);
-  box-shadow: var(--shadow-card-app);
+  box-shadow: var(--meal-shadow), inset 0 3px var(--meal-green-border);
 }
 
 .meal-modal .nutrition-panel__title { margin: 0; font-size: 1rem; }
@@ -517,6 +607,69 @@
 .meal-modal .distribution-bar { height: 6px; margin-bottom: 16px; border-radius: 8px; background: var(--color-border, #e5e7eb); overflow: hidden; }
 .meal-modal .distribution-bar__fill { display: block; height: 100%; width: calc(var(--bar-percent) * 1%); background: var(--meal-focus); }
 .meal-modal .distribution-bar:last-child { margin-bottom: 0; }
+
+/* Os mesmos tokens atendem os campos, totais e barras dos dois fragmentos. */
+.meal-modal [data-nutrient="prot"] {
+  --nutrient-foreground: var(--nutrition-protein-foreground);
+  --nutrient-background: var(--nutrition-protein-background);
+  --nutrient-border: var(--nutrition-protein-border);
+}
+
+.meal-modal [data-nutrient="carb"] {
+  --nutrient-foreground: var(--nutrition-carbohydrate-foreground);
+  --nutrient-background: var(--nutrition-carbohydrate-background);
+  --nutrient-border: var(--nutrition-carbohydrate-border);
+}
+
+.meal-modal [data-nutrient="lip"] {
+  --nutrient-foreground: var(--nutrition-fat-foreground);
+  --nutrient-background: var(--nutrition-fat-background);
+  --nutrient-border: var(--nutrition-fat-border);
+}
+
+.meal-modal [data-nutrient="kcal"] {
+  --nutrient-foreground: var(--nutrition-energy-foreground);
+  --nutrient-background: var(--nutrition-energy-background);
+  --nutrient-border: var(--nutrition-energy-border);
+}
+
+.meal-modal [data-nutrient] label::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--nutrient-foreground);
+  vertical-align: .08em;
+}
+
+.meal-modal :is(.nutrition-panel__row, .nutrition-summary__item)[data-nutrient] {
+  padding-inline: 10px;
+  background: var(--nutrient-background);
+  border-bottom-color: var(--nutrient-border);
+  box-shadow: inset 3px 0 var(--nutrient-foreground);
+}
+
+.meal-modal [data-nutrient] .nutrition-ring {
+  background: var(--color-bg-card);
+  color: var(--nutrient-foreground);
+  box-shadow: inset 0 0 0 1px var(--nutrient-border);
+}
+
+.meal-modal .distribution-bar[data-nutrient] { background: var(--nutrient-background); }
+.meal-modal [data-nutrient] .distribution-bar__fill { background: var(--nutrient-foreground); }
+
+.meal-modal :is(button, input, select) {
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardapio-page__inner .meal-card,
+  .cardapio-page__inner .btn-secondary,
+  .cardapio-page__inner :is(button, select),
+  .meal-modal :is(button, input, select) { transition: none; }
+}
 
 .meal-modal .meal-detail-list { display: grid; gap: 16px; }
 .meal-modal .meal-detail-item { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--color-border, #e5e7eb); border-radius: var(--radius-md-app, 10px); overflow-wrap: anywhere; }

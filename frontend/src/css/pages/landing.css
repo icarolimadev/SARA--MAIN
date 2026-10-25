@@ -5,6 +5,19 @@
    quebra no resto do sistema.
    ============================================ */
 
+/* ---------- Navegação exclusiva da landing ---------- */
+[data-page="landing"] .header__inner {
+  gap: 24px;
+  justify-content: space-between;
+}
+
+[data-page="landing"] .nav {
+  margin-left: auto;
+  gap: clamp(12px, 1.7vw, 24px);
+}
+
+[data-page="landing"] .landing-nav__access { flex-shrink: 0; }
+
 /* ---------- Hero ---------- */
 .hero {
   width: 100%;
@@ -49,6 +62,16 @@
 }
 
 .hero__inner { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
+
+[data-page="landing"] .hero__card {
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
 
 .hero .eyebrow--pill { margin-bottom: 24px; }
 .hero .eyebrow__dot { flex-shrink: 0; }
@@ -162,24 +185,36 @@
 /* CARDS DA SESSAO SOBRE */
 
 
-/* video apresentando soluçao, homenagem e experiencia*/
-
-.modal__dialog--video {
-  max-width: 900px;
+/* O vídeo ocupa um card da grade, preservando a imagem inteira. */
+[data-page="landing"] .sobre__video {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 240px;
+  overflow: hidden;
+  border: 1px solid var(--cream-2);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  background: #000;
 }
 
-#videoModal .modal__overlay {
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-
-#videoPage {
+[data-page="landing"] #videoPage {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  max-height: calc(100dvh - 140px);
-  flex-shrink: 0;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
   background: #000;
+}
+
+[data-page="landing"] #videoPage:fullscreen {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
 }
 
 
@@ -189,7 +224,17 @@
 
 /* cabeçalho e estrtura de apresentaçao da sessao sobre */
 .sobre {
+  background: var(--green-deep-2);
   padding: 80px 24px;
+}
+
+/* Paleta restrita à apresentação do projeto; o cabeçalho também é usado em Funcionalidades. */
+.sobre .sobre__cabecalho h2 {
+  color: var(--cream);
+}
+
+.sobre .sobre__cabecalho p {
+  color: var(--gold);
 }
 
 .sobre__cabecalho {
@@ -225,6 +270,19 @@
   margin: 0 auto;
 }
 
+[data-page="landing"] .sobre__cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+[data-page="landing"] .sobre__coluna {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  gap: 24px;
+  min-width: 0;
+}
+
 /* design dos cards */
 
 .sobre-card {
@@ -232,8 +290,8 @@
 
   padding: 32px;
 
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--cream);
+  border: 1px solid var(--cream-2);
   border-radius: 20px;
   
   overflow: hidden;
@@ -247,16 +305,16 @@
 .sobre-card:hover {
   transform: translateY(-5px);
 
-  border-color: #2e7d32;
+  border-color: var(--gold);
 
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .sobre-card h1 {
-  margin: 24px 0 12px;
+  margin: 16px 0 12px;
 
   font-size: 1.8rem;
+  color: var(--green-primary);
 }
 
 
@@ -265,7 +323,7 @@
   margin: 0;
 
   line-height: 1.7;
-  color: #5f6368;
+  color: var(--ink-soft);
 }
 
 
@@ -273,15 +331,14 @@
 /* design dos numeros */
 
 .sobre-card__numero {
-  position: absolute;
-
-  top: 28px;
-  right: 32px;
+  display: block;
+  text-align: right;
 
   font-size: 3rem;
   font-weight: 700;
+  line-height: 1;
 
-  color: rgba(46, 125, 50, 0.08);
+  color: var(--green-primary);
 }
 
 
@@ -289,6 +346,20 @@
 
 /* ---------- Features ---------- */
 .features { padding: 120px 0; background: var(--cream); }
+
+[data-page="landing"] .features .section-head {
+  margin-inline: auto;
+}
+
+[data-page="landing"] .features .section-title,
+[data-page="landing"] .features .feature-card h3 {
+  text-align: center;
+}
+
+[data-page="landing"] .features .section-head > .eyebrow {
+  width: 100%;
+  justify-content: center;
+}
 
 .features__grid {
   display: grid;
@@ -463,10 +534,10 @@
 
 .dev-icons { position: absolute; overflow: hidden; }
 
-/* auto-fit reorganiza a grade quando cartões são adicionados ou removidos. */
+/* Seis contribuidores: três colunas no computador, duas no tablet e uma no celular. */
 .dev-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 280px));
+  grid-template-columns: repeat(3, minmax(0, 250px));
   justify-content: center;
   gap: 24px;
 }
@@ -484,7 +555,7 @@
 
 .dev-card__photo {
   position: relative;
-  aspect-ratio: 14 / 13;
+  aspect-ratio: 10 / 13;
   isolation: isolate;
   background:
     repeating-linear-gradient(125deg, transparent 0 24px, var(--dev-decoration-line) 24px 25px, transparent 25px 48px),
@@ -523,7 +594,7 @@
   color: var(--green-primary);
 }
 
-/* O desfoque afeta o que está atrás da camada, mantendo o texto nítido. */
+/* Fundo opaco mantém o contraste da apresentação independente da foto. */
 .dev-card__intro {
   position: absolute;
   inset: 0;
@@ -531,24 +602,25 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 22px;
+  padding: 20px;
   overflow-y: auto;
-  background: var(--dev-intro-bg);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: var(--cream);
   color: var(--ink);
   opacity: 0;
+  pointer-events: none;
   transition: opacity var(--transition);
 }
 
 .dev-card__intro p {
   margin: auto 0;
   font-size: 0.95rem;
-  line-height: 1.7;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .dev-card:focus-within .dev-card__intro {
   opacity: 1;
+  pointer-events: auto;
 }
 
 .dev-card__photo:focus-visible {
@@ -624,7 +696,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .dev-card:hover { transform: translateY(-5px); }
-  .dev-card__photo:hover .dev-card__intro { opacity: 1; }
+  .dev-card:hover .dev-card__intro { opacity: 1; pointer-events: auto; }
 }
 
 /* Sem mouse, a apresentação fica abaixo da foto e antes do nome/redes. */
@@ -632,10 +704,12 @@
   .dev-card__photo { aspect-ratio: auto; }
   .dev-card__image,
   .dev-card__placeholder { aspect-ratio: 14 / 13; height: auto; }
-  .dev-card__intro { position: static; opacity: 1; }
+  .dev-card__intro { position: static; opacity: 1; pointer-events: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dev-card,
+  .dev-card__intro { transition: none; }
   .dev-card:hover { transform: none; }
   .dev-grid[data-reveal] { opacity: 1; transform: none; }
 }
@@ -643,7 +717,39 @@
 
 
 /* ---------- Responsivo desta página ---------- */
+@media (max-width: 1000px) {
+  [data-page="landing"] .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-left: 0;
+    padding: 0 24px;
+    background: var(--green-primary-dark);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height var(--transition);
+  }
+
+  [data-page="landing"] .nav.is-open {
+    max-height: calc(100dvh - 80px);
+    padding-block: 12px 20px;
+    overflow-y: auto;
+    visibility: visible;
+  }
+
+  [data-page="landing"] .nav__link { width: 100%; padding: 12px 0; }
+  [data-page="landing"] .nav-toggle { display: flex; flex-shrink: 0; }
+  [data-page="landing"] .landing-nav__access { align-self: flex-start; margin-top: 8px; }
+}
+
 @media (max-width: 960px) {
+  .dev-grid { grid-template-columns: repeat(2, minmax(0, 250px)); }
   .features__grid { grid-template-columns: repeat(2, 1fr); }
   .memoriam__grid { grid-template-columns: 1fr; }
   .memoriam__portrait { position: static; max-width: 280px; margin: 0 auto; }
@@ -651,6 +757,15 @@
 }
 
 @media (max-width: 760px) {
+  [data-page="landing"] .sobre__cards { grid-template-columns: minmax(0, 1fr); }
+  [data-page="landing"] .sobre__coluna {
+    grid-template-rows: auto;
+    grid-row: auto;
+  }
+  [data-page="landing"] .sobre__video {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
   .hero { padding: 80px 0 110px; }
   .features { padding: 80px 0; }
   .features__grid { grid-template-columns: 1fr; }
@@ -659,4 +774,8 @@
   .statsDev { padding: 80px 0; }
   .stats__grid { grid-template-columns: 1fr 1fr; gap: 28px; }
   .quote-card { padding: 36px 26px; }
+}
+
+@media (max-width: 600px) {
+  .dev-grid { grid-template-columns: minmax(0, 250px); }
 }

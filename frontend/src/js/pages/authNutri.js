@@ -3,12 +3,15 @@
 import { showView } from '../components/viewNavigation.js';
 import { ETAPAS_NUTRI, REGRAS_NUTRI, validarNutri, validarFotoNutri } from '../utils/validators.js';
 import { cadastrarNutricionista } from '../services/cadastroNutri.js';
+import { obterCatalogoCadastro } from '../services/cadastroApi.js';
 
 export function initNutriCadastro({ enviar } = {}) {
   const root = document.querySelector('.card-auth');
   if (!root || root.dataset.nutriValidation === 'ready') return;
   root.dataset.nutriValidation = 'ready';
   const campos = Object.fromEntries([...root.querySelectorAll('[data-nutri-field]')].map(el => [el.dataset.nutriField, el]));
+  // Mantém o rótulo local "Apelido" e mapeia para o campo de contrato nomeSocial.
+  if (campos.apelido && !campos.nomeSocial) campos.nomeSocial = campos.apelido;
   const status = document.getElementById('nutri-validation-status');
   const upload = document.getElementById('nutri-upload-btn');
   const concluir = document.getElementById('nutri-submit');
@@ -17,6 +20,8 @@ export function initNutriCadastro({ enviar } = {}) {
   let versaoFoto = 0;
   let revisao = 0;
   let enviando = false;
+  let catalogoNutri = null;
+  let requisicaoCatalogo = null;
 
   
   // Restrições nativas orientam a digitação; a validação pura continua decisiva.
@@ -27,6 +32,62 @@ export function initNutriCadastro({ enviar } = {}) {
   campos.matriculaSiape.inputMode = 'numeric';
   campos.senha.autocomplete = 'new-password';
   campos.confirmacao.autocomplete = 'new-password';
+
+  function popularSelect(campo, opcoes, textoInicial) {
+    const select = campos[campo];
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.textContent = textoInicial;
+    select.replaceChildren(placeholder);
+    for (const opcao of opcoes) {
+      const item = document.createElement('option');
+      item.value = opcao.codigo;
+      item.textContent = opcao.nome;
+      select.append(item);
+    }
+  }
+  function popularGrupoSexo(opcoes) {
+    const grupo = campos.sexo;
+    grupo.replaceChildren();
+    for (const opcao of opcoes) {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = `toggle-btn${opcao.codigo === 'nao-informar' ? ' full-row' : ''}`;
+      botao.dataset.value = opcao.codigo;
+      botao.textContent = opcao.nome;
+      botao.addEventListener('click', () => {
+        grupo.querySelectorAll('.toggle-btn').forEach(item => item.classList.remove('active'));
+        botao.classList.add('active');
+      });
+      grupo.append(botao);
+    }
+  }
+  async function carregarCatalogo() {
+    if (requisicaoCatalogo) return requisicaoCatalogo;
+    requisicaoCatalogo = (async () => {
+      try {
+        const catalogo = await obterCatalogoCadastro('nutricionista');
+        if (!catalogo || !Array.isArray(catalogo.sexos) || !Array.isArray(catalogo.campi) || !Array.isArray(catalogo.cargos)) throw new Error('CATALOG_INVALID');
+        catalogoNutri = catalogo;
+        REGRAS_NUTRI.sexos = catalogo.sexos.map(opcao => opcao.codigo);
+        REGRAS_NUTRI.campus = catalogo.campi.map(opcao => opcao.codigo);
+        REGRAS_NUTRI.cargos = catalogo.cargos.map(opcao => opcao.codigo);
+        popularGrupoSexo(catalogo.sexos);
+        popularSelect('campusdeatuaçao', catalogo.campi, 'Selecione o campus');
+        popularSelect('cargoFunçao', catalogo.cargos, 'Selecione');
+        return true;
+      } catch {
+        catalogoNutri = null;
+        requisicaoCatalogo = null;
+        status.textContent = 'Não foi possível carregar as opções do cadastro. Tente novamente.';
+        return false;
+      }
+    })();
+    return requisicaoCatalogo;
+  }
+  void carregarCatalogo();
 
   // Campos são coletados só dentro do perfil; senhas são lidas integralmente.
   const lerDados = () => Object.fromEntries(Object.entries(campos).map(([nome, el]) => [nome,
@@ -79,6 +140,7 @@ export function initNutriCadastro({ enviar } = {}) {
     if (enviando) return;
     tentadas.add(etapa);
     status.textContent = '';
+    if (!catalogoNutri && !(await carregarCatalogo())) return;
     if (etapa < 3) {
       if (validar(etapa)) showView(`nutri-${etapa + 1}`);
       return;

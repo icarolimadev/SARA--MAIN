@@ -11,7 +11,8 @@ const rotas = {
   dashboardAluno: { arquivo: 'aluno/Dashboard.html', modulo: 'DashboardAluno.js', perfil: 'aluno' },
   cardapioAluno: { arquivo: 'aluno/Cardapio.html', modulo: 'cardapioAluno.js', perfil: 'aluno' },
   ticketsAluno: { arquivo: 'aluno/tickets.html', modulo: 'ticketsAluno.js', perfil: 'aluno' },
-  perfilAluno: { arquivo: 'aluno/perfil.html', modulo: 'perfilAluno.js', perfil: 'aluno' }
+  perfilAluno: { arquivo: 'aluno/perfil.html', modulo: 'perfilAluno.js', perfil: 'aluno' },
+  usuariosAdmin: { arquivo: 'admin/usuarios.html', modulo: 'usuariosAdmin.js', perfil: 'administrador' }
 };
 
 let iniciado = false;
@@ -20,8 +21,8 @@ export function initSpaNavigation() {
   const destino = document.querySelector('main[data-page]');
   if (iniciado || !destino) return;
   iniciado = true;
-  const perfil = document.body.classList.contains('aluno-page') ? 'aluno' : 'nutricionista';
-  const padrao = perfil === 'aluno' ? 'dashboardAluno' : 'dashboard';
+  const perfil = document.body.classList.contains('aluno-page') ? 'aluno' : document.body.classList.contains('admin-page') ? 'administrador' : 'nutricionista';
+  const padrao = perfil === 'aluno' ? 'dashboardAluno' : perfil === 'administrador' ? 'usuariosAdmin' : 'dashboard';
   const permite = (rota) => Object.hasOwn(rotas, rota) && rotas[rota].perfil === perfil;
   let requisicaoAtual = 0;
   let sairDaPaginaAtual = null;
@@ -76,6 +77,11 @@ export function initSpaNavigation() {
       if (!pagina || pagina.dataset.page?.toLowerCase() !== rota.toLowerCase()) throw new Error('Conteúdo de rota inválido');
       if (id !== requisicaoAtual) return;
 
+      // Páginas com rascunhos podem impedir a saída antes de perder seus campos.
+      if (sairDaPaginaAtual?.podeSair && !sairDaPaginaAtual.podeSair()) {
+        if (rotaAtual) atualizarURL(rotaAtual, 'replace');
+        return;
+      }
       sairDaPaginaAtual?.();
       sairDaPaginaAtual = null;
       destino.className = pagina.className;
@@ -133,6 +139,6 @@ export function initSpaNavigation() {
     window.addEventListener('hashchange', navegarHistorico);
   }
 
-  if (perfil === 'aluno' || document.querySelector('.sidebar')) iniciar();
+  if (perfil === 'aluno' || perfil === 'administrador' || document.querySelector('.sidebar')) iniciar();
   else document.addEventListener('layoutCarregado', iniciar, { once: true });
 }

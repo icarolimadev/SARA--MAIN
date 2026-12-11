@@ -1,0 +1,69 @@
+<div class="modal desperdicio-modal desperdicio-modal--form" id="modal-desperdicio-form" hidden>
+  <div class="modal__overlay" data-modal-close aria-hidden="true"></div>
+
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="desperdicio-form-titulo" aria-describedby="desperdicio-form-subtitulo">
+    <header class="modal__header">
+      <div>
+        <h2 class="modal__title" id="desperdicio-form-titulo">Novo Registro de Desperdício</h2>
+        <p class="modal__subtitle" id="desperdicio-form-subtitulo">Preencha os dados da refeição analisada.</p>
+      </div>
+      <button type="button" class="modal__close" data-modal-close aria-label="Fechar">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="modal__body">
+      <form id="form-desperdicio" class="desperdicio-modal__form">
+        <div class="desperdicio-modal__fields">
+          <div class="desperdicio-modal__field">
+            <label for="desperdicio-data">Data <span class="desperdicio-modal__required" aria-hidden="true">*</span></label>
+            <input type="date" id="desperdicio-data" name="data" required>
+          </div>
+
+          <div class="desperdicio-modal__field">
+            <label for="desperdicio-tipo">Tipo de Refeição <span class="desperdicio-modal__required" aria-hidden="true">*</span></label>
+            <select id="desperdicio-tipo" name="tipoRefeicao" required>
+              <option value="" selected disabled>Selecione...</option>
+              <option value="cafe">Café da manhã</option>
+              <option value="almoco">Almoço</option>
+              <option value="lanche">Lanche da tarde</option>
+              <option value="jantar">Lanche da noite</option>
+            </select>
+          </div>
+
+          <div class="desperdicio-modal__field">
+            <label for="desperdicio-alunos">Alunos Servidos <span class="desperdicio-modal__required" aria-hidden="true">*</span></label>
+            <input type="number" id="desperdicio-alunos" name="alunosServidos" min="1" step="1" placeholder="320" aria-describedby="desperdicio-alunos-ajuda" required>
+            <small class="desperdicio-modal__hint" id="desperdicio-alunos-ajuda">Ex: 320</small>
+          </div>
+
+          <div class="desperdicio-modal__field">
+            <label for="desperdicio-rejeito">Rejeito Total (kg) <span class="desperdicio-modal__required" aria-hidden="true">*</span></label>
+            <input type="text" inputmode="decimal" id="desperdicio-rejeito" name="rejeitoTotal" placeholder="12,5" aria-describedby="desperdicio-rejeito-ajuda" required>
+            <small class="desperdicio-modal__hint" id="desperdicio-rejeito-ajuda">Ex: 12,5</small>
+          </div>
+
+          <div class="desperdicio-modal__field">
+            <label for="desperdicio-distribuido">Total Distribuído (kg) <span class="desperdicio-modal__required" aria-hidden="true">*</span></label>
+            <input type="text" inputmode="decimal" id="desperdicio-distribuido" name="totalDistribuido" placeholder="224,0" aria-describedby="desperdicio-distribuido-ajuda" required>
+            <small class="desperdicio-modal__hint" id="desperdicio-distribuido-ajuda">Ex: 224,0</small>
+          </div>
+
+          <div class="desperdicio-modal__field">
+            <label for="desperdicio-valor">Valor da Refeição (R$) <span class="desperdicio-modal__required" aria-hidden="true">*</span></label>
+            <input type="text" inputmode="decimal" id="desperdicio-valor" name="valorRefeicao" placeholder="1.450,00" aria-describedby="desperdicio-valor-ajuda" required>
+            <small class="desperdicio-modal__hint" id="desperdicio-valor-ajuda">Ex: 1.450,00</small>
+          </div>
+        </div>
+        <p class="modal__subtitle" data-desperdicio="salvar-status" role="status" hidden></p>
+      </form>
+    </div>
+
+    <footer class="modal__footer">
+      <button type="button" class="btn-app btn-app--outline" data-modal-close>Cancelar</button>
+      <button type="submit" form="form-desperdicio" class="btn-app btn-app--primary">Calcular</button>
+    </footer>
+  </div>
+</div>

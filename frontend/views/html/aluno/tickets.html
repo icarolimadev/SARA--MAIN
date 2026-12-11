@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../../../src/css/main.css">
 </head>
 <body class="app-page aluno-page">
-  <!-- Tickets ilustrativos do aluno: SPA compartilhada, sem consulta real de reservas. -->
+  <!-- Tickets do aluno carregados do servidor. -->
   <a class="aluno-pular" href="#aluno-conteudo">Pular para o conteúdo</a>
 
   <!-- Logo existente em escala mobile; o sino não simula notificações reais. -->
@@ -34,14 +34,12 @@
     </div>
   </header>
 
-  <!-- Os filtros se aplicam somente aos quatro exemplos das imagens.
-       A consulta real e as operações de reserva ainda não estão integradas. -->
   <main class="aluno-conteudo aluno-tickets" id="aluno-conteudo" data-page="ticketsAluno"
     tabindex="-1" aria-labelledby="aluno-titulo" aria-describedby="aluno-tickets-aviso">
     <header class="aluno-cabecalho">
       <div class="aluno-cabecalho-linha">
         <h1 class="aluno-titulo" id="aluno-titulo">Meus Tickets</h1>
-        <p class="aluno-aviso" id="aluno-tickets-aviso">Dados ilustrativos</p>
+        <p class="aluno-aviso" id="aluno-tickets-aviso">Carregando dados do servidor…</p>
       </div>
       <p class="aluno-subtitulo">Acompanhe suas reservas de refeições no Restaurante Estudantil do IFCE.</p>
     </header>
@@ -61,15 +59,18 @@
           <label class="aluno-sr" for="aluno-filtro-mes">Mês</label>
           <select class="aluno-tickets-select" id="aluno-filtro-mes" aria-controls="aluno-tickets-resultados">
             <option value="todos">Mês — todos</option>
-            <option value="09">Setembro</option>
-            <option value="10">Outubro</option>
+            <option value="01">Janeiro</option><option value="02">Fevereiro</option>
+            <option value="03">Março</option><option value="04">Abril</option>
+            <option value="05">Maio</option><option value="06">Junho</option>
+            <option value="07">Julho</option><option value="08">Agosto</option>
+            <option value="09">Setembro</option><option value="10">Outubro</option>
+            <option value="11">Novembro</option><option value="12">Dezembro</option>
           </select>
         </div>
         <div class="aluno-tickets-campo">
           <label class="aluno-sr" for="aluno-filtro-ano">Ano</label>
           <select class="aluno-tickets-select" id="aluno-filtro-ano" aria-controls="aluno-tickets-resultados">
             <option value="todos">Ano — todos</option>
-            <option value="2026">2026</option>
           </select>
         </div>
         <div class="aluno-tickets-campo">
@@ -79,7 +80,6 @@
             <option value="reservado">Reservado</option>
             <option value="utilizado">Utilizado</option>
             <option value="cancelado">Cancelado</option>
-            <option value="expirado">Expirado</option>
           </select>
         </div>
       </div>
@@ -89,101 +89,9 @@
       aria-labelledby="aluno-tickets-titulo">
       <header class="aluno-tickets-cabecalho">
         <h2 class="aluno-tickets-titulo" id="aluno-tickets-titulo">Meus Tickets</h2>
-        <!-- Contagens do conjunto estático: apenas uma fica visível/acessível.
-             Ao integrar dados reais, substituir filtros e contagem juntos. -->
-        <p class="aluno-tickets-contagem" role="status" aria-atomic="true">
-          <span class="aluno-total-quatro">4 tickets encontrados</span>
-          <span class="aluno-total-dois">2 tickets encontrados</span>
-          <span class="aluno-total-um">1 ticket encontrado</span>
-          <span class="aluno-total-zero">0 tickets encontrados</span>
-        </p>
+        <p class="aluno-tickets-contagem" role="status" aria-atomic="true">Carregando tickets…</p>
       </header>
-      <div class="aluno-tickets-lista">
-        <article class="aluno-ticket" data-aluno-mes="10" data-aluno-ano="2026"
-          data-aluno-status="reservado" aria-labelledby="aluno-ticket-reservado">
-          <header class="aluno-ticket-cabecalho">
-            <div class="aluno-ticket-refeicao">
-              <p class="aluno-ticket-label">Refeição</p>
-              <h3 class="aluno-ticket-nome" id="aluno-ticket-reservado">Almoço</h3>
-            </div>
-            <span class="aluno-status aluno-status-reservado">Reservado</span>
-          </header>
-          <dl class="aluno-ticket-dados">
-            <div class="aluno-ticket-dado">
-              <dt class="aluno-ticket-termo">Data</dt>
-              <dd class="aluno-ticket-valor"><time class="aluno-ticket-data" datetime="2026-10-06">06/10/2026</time></dd>
-            </div>
-            <div class="aluno-ticket-dado">
-              <dt class="aluno-ticket-termo">Ticket</dt>
-              <dd class="aluno-ticket-valor">RDC-24-106-0001</dd>
-            </div>
-          </dl>
-          <!-- Sem política ou serviço de cancelamento: não altera o exemplo. -->
-          <button class="aluno-botao aluno-ticket-cancelar" type="button" disabled
-            aria-describedby="aluno-ticket-cancelar-aviso">Cancelar reserva</button>
-          <p class="aluno-ticket-aviso" id="aluno-ticket-cancelar-aviso">Cancelamento indisponível nesta prévia.</p>
-        </article>
-        <article class="aluno-ticket" data-aluno-mes="10" data-aluno-ano="2026"
-          data-aluno-status="utilizado" aria-labelledby="aluno-ticket-utilizado">
-          <header class="aluno-ticket-cabecalho">
-            <div class="aluno-ticket-refeicao">
-              <p class="aluno-ticket-label">Refeição</p>
-              <h3 class="aluno-ticket-nome" id="aluno-ticket-utilizado">Almoço</h3>
-            </div>
-            <span class="aluno-status aluno-status-utilizado">Utilizado</span>
-          </header>
-          <dl class="aluno-ticket-dados">
-            <div class="aluno-ticket-dado">
-              <dt class="aluno-ticket-termo">Data</dt>
-              <dd class="aluno-ticket-valor"><time class="aluno-ticket-data" datetime="2026-10-02">02/10/2026</time></dd>
-            </div>
-            <div class="aluno-ticket-dado">
-              <dt class="aluno-ticket-termo">Ticket</dt>
-              <dd class="aluno-ticket-valor">RDC-24-102-0087</dd>
-            </div>
-          </dl>
-        </article>
-        <article class="aluno-ticket" data-aluno-mes="09" data-aluno-ano="2026"
-          data-aluno-status="cancelado" aria-labelledby="aluno-ticket-cancelado">
-          <header class="aluno-ticket-cabecalho">
-            <div class="aluno-ticket-refeicao">
-              <p class="aluno-ticket-label">Refeição</p>
-              <h3 class="aluno-ticket-nome" id="aluno-ticket-cancelado">Lanche da noite</h3>
-            </div>
-            <span class="aluno-status aluno-status-cancelado">Cancelado</span>
-          </header>
-          <dl class="aluno-ticket-dados">
-            <div class="aluno-ticket-dado">
-              <dt class="aluno-ticket-termo">Data</dt>
-              <dd class="aluno-ticket-valor"><time class="aluno-ticket-data" datetime="2026-09-30">30/09/2026</time></dd>
-            </div>
-            <div class="aluno-ticket-dado">
-              <dt class="aluno-ticket-termo">Ticket</dt>
-              <dd class="aluno-ticket-valor">RDC-24-093-0042</dd>
-            </div>
-          </dl>
-        </article>
-        <article class="aluno-ticket" data-aluno-mes="09" data-aluno-ano="2026"
-          data-aluno-status="expirado" aria-labelledby="aluno-ticket-expirado">
-          <header class="aluno-ticket-cabecalho">
-            <div class="aluno-ticket-refeicao">
-              <p class="aluno-ticket-label">Refeição</p>
-              <h3 class="aluno-ticket-nome" id="aluno-ticket-expirado">Almoço</h3>
-            </div>
-            <span class="aluno-status aluno-status-expirado">Expirado</span>
-          </header>
-          <dl class="aluno-ticket-dados">
-            <div class="aluno-ticket-dado">
-              <dt class="aluno-ticket-termo">Data</dt>
-              <dd class="aluno-ticket-valor"><time class="aluno-ticket-data" datetime="2026-09-28">28/09/2026</time></dd>
-            </div>
-            <div class="aluno-ticket-dado">
-              <dt class="aluno-ticket-termo">Ticket</dt>
-              <dd class="aluno-ticket-valor">RDC-24-092-0019</dd>
-            </div>
-          </dl>
-        </article>
-        <p class="aluno-tickets-vazio">Nenhum ticket ilustrativo corresponde aos filtros. Selecione “todos” para ampliar a busca.</p>
+      <div class="aluno-tickets-lista" aria-live="polite">
       </div>
     </section>
   </main>

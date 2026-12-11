@@ -1,0 +1,21 @@
+<div class="modal revisao-modal" hidden>
+  <div class="modal__overlay" data-modal-close aria-hidden="true"></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true">
+    <header class="modal__header">
+      <div><p class="revisao-modal__eyebrow">Área da nutricionista</p><h2 class="modal__title" data-revisao="titulo"></h2><p class="modal__subtitle" data-revisao="subtitulo"></p></div>
+      <button type="button" class="modal__close" data-modal-close aria-label="Fechar revisão">×</button>
+    </header>
+    <div class="modal__body">
+      <p class="revisao-modal__demo" data-revisao="demo">Demonstração com dados fictícios. As decisões são salvas neste navegador.</p>
+      <div data-revisao="conteudo"></div>
+      <p class="revisao-modal__mensagem" data-revisao="mensagem" role="status" aria-live="polite"></p>
+      <label data-revisao="motivo-wrap" hidden>Motivo da recusa<textarea data-revisao="motivo" maxlength="1000" rows="4"></textarea></label>
+      <button type="button" class="btn-app" data-revisao="tentar" hidden>Tentar novamente</button>
+    </div>
+    <footer class="modal__footer">
+      <button type="button" class="btn-app" data-modal-close>Fechar</button>
+      <button type="button" class="btn-app revisao-modal__recusar" data-decisao="recusado">Recusar</button>
+      <button type="button" class="btn-app btn-app--primary" data-decisao="aprovado">Aprovar</button>
+    </footer>
+  </div>
+</div>

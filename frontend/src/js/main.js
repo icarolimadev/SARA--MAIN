@@ -28,9 +28,9 @@ import { initAcessoLocal } from './services/acessoLocal.js';
 
 
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Login/saída de demonstração; aluno mantém seu próprio shell mobile.
-  if (!initAcessoLocal()) return;
+document.addEventListener('DOMContentLoaded', async () => {
+  // Sessão remota validada pelo backend; demonstração local permanece isolada.
+  if (!(await initAcessoLocal())) return;
   if (document.body.classList.contains('aluno-page')) {
     initSpaNavigation();
     return;

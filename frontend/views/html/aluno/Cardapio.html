@@ -34,19 +34,19 @@
     </div>
   </header>
 
-  <!-- Prévia visual da etapa 3. Apenas segunda-feira possui os exemplos
-       fornecidos; a troca de dias usa radios nativos e CSS, sem JavaScript. -->
+  <!-- Cardápio remoto; a troca de dias conserva radios nativos e CSS. -->
   <main class="aluno-conteudo aluno-cardapio" id="aluno-conteudo" data-page="cardapioAluno"
     tabindex="-1" aria-labelledby="aluno-titulo" aria-describedby="aluno-cardapio-aviso">
     <header class="aluno-cabecalho">
       <div class="aluno-cabecalho-linha">
         <h1 class="aluno-titulo" id="aluno-titulo">Cardápio</h1>
-        <p class="aluno-aviso" id="aluno-cardapio-aviso">Dados ilustrativos</p>
+            <p class="aluno-aviso" id="aluno-cardapio-aviso" role="status" aria-live="polite">Carregando cardápio do servidor…</p>
       </div>
-      <p class="aluno-subtitulo">Escolha um dia para conferir e reservar suas refeições</p>
+      <p class="aluno-subtitulo">Escolha um dia para conferir as refeições publicadas</p>
     </header>
 
-    <div class="aluno-cardapio-agenda">
+    <button class="aluno-botao" id="aluno-cardapio-retry" type="button" hidden>Tentar carregar novamente</button>
+    <div class="aluno-cardapio-agenda" hidden>
       <div class="aluno-cardapio-periodo">
         <p class="aluno-cardapio-periodo-texto">05 a 10 de outubro</p>
         <p class="aluno-cardapio-periodo-nota">Semana ilustrativa</p>

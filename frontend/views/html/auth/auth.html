@@ -28,8 +28,33 @@
       <p>Acesse o sistema com suas credenciais</p>
     </div>
 
-    <!-- Acesso local de demonstração, independente dos cadastros abaixo. -->
-    <p class="info-text" id="acesso-local-info">Acesso de demonstração local. Use o usuário de teste fornecido; este acesso não cria uma conta real.</p>
+    <p class="info-text" id="acesso-remoto-info">Entre com seu e-mail institucional. A autenticação é validada pelo servidor.</p>
+    <form id="login-remoto" method="post" aria-describedby="acesso-remoto-info">
+      <p id="acesso-remoto-status" class="auth-field-error" role="alert" aria-live="polite"></p>
+      <div class="email">
+        <label for="login-email-remoto">E-mail institucional</label>
+        <div class="input-wrap">
+          <input id="login-email-remoto" name="email_institucional" type="email" autocomplete="username" maxlength="254" required>
+        </div>
+      </div>
+      <div class="password">
+        <label for="login-senha-remoto">Senha</label>
+        <div class="input-wrap">
+          <input id="login-senha-remoto" name="senha" type="password" autocomplete="current-password" maxlength="128" required>
+          <button type="button" class="toggle-visibility" data-target="login-senha-remoto" aria-label="Mostrar ou ocultar senha">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="forgot-row">
+        <button type="button" class="link" data-goto="forgot">Esqueceu sua senha?</button>
+      </div>
+      <button id="login-remoto-btn" type="submit" class="btn-primary">Entrar</button>
+    </form>
+
+    <details class="acesso-demonstracao">
+      <summary>Acessar demonstração local</summary>
+      <p class="info-text" id="acesso-local-info">Este modo usa credenciais públicas e dados locais. Não representa uma conta real nem autentica no servidor.</p>
     <form id="login-local" method="post" aria-describedby="acesso-local-info">
       <p id="acesso-local-status" class="auth-field-error" role="alert"></p>
       <div class="email">
@@ -59,6 +84,7 @@
       <button id="login-btn" type="submit" class="btn-primary" disabled>Entrar</button>
 
     </form>
+    </details>
 
     <div class="switch-row">
       Ainda não possui uma conta?
@@ -274,7 +300,7 @@
         <label id="aluno-email-label" for="aluno-email">E-mail institucional <span class="req">*</span></label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><path d="M3 6l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
-          <input type="email" placeholder="primeiro.ultimo01@aluno.ifce.edu.br" id="aluno-email" name="email" data-aluno-field="email" required>
+          <input type="email" placeholder="primeiro.ultimo+01@aluno.ifce.edu.br" id="aluno-email" name="email" data-aluno-field="email" required>
         </div>
       </div>
 
@@ -476,10 +502,10 @@
       </div>
 
       <div class="field">
-        <label id="aluno-social-label" for="aluno-nome-social">Nome social <span class="req">*</span></label>
+        <label id="aluno-apelido-label" for="aluno-apelido">Apelido <span class="req">*</span></label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-          <input type="text" placeholder="Ex: Nome pelo qual deseja ser chamado" id="aluno-nome-social" name="nomeSocial" data-aluno-field="nomeSocial" required>
+          <input type="text" placeholder="Ex: Nome pelo qual deseja ser chamado" id="aluno-apelido" name="nomeSocial" data-aluno-field="nomeSocial" required>
         </div>
       </div>
 
@@ -537,7 +563,7 @@
 
     <div class="success-title">Cadastro enviado!</div>
     <p class="success-text">
-      Seus dados foram recebidos com sucesso. Sua conta será <b>ativada após autorização</b> da nutricionista responsável pelo Restaurante Acadêmico.
+      A solicitação foi recebida. Isso não significa que a conta foi aprovada; o acesso depende da análise prevista pelo SARA.
     </p>
 
     <div class="checklist">
@@ -702,7 +728,7 @@
           <svg class="icon" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
           <select id="nutri-campusdeatuaçao" required name="campusdeatuaçao" data-nutri-field="campusdeatuaçao">
             <option value="" selected disabled>Selecione o campus</option>
-            <option value="Campus Boa viagem">Campus Boa viagem</option>
+          <option value="boa-viagem">Campus Boa Viagem</option>
           </select>
           <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
         </div>
@@ -714,8 +740,8 @@
           <svg class="icon" viewBox="0 0 24 24"><path d="M8 3v6a4 4 0 0 0 8 0V3"/><path d="M12 13v4"/><circle cx="17" cy="19" r="3"/></svg>
           <select id="nutri-cargoFunçao" required name="cargoFunçao" data-nutri-field="cargoFunçao">
             <option value="" selected disabled>Selecione</option>
-            <option>Nutricionista Responsável Técnica</option>
-            <option>Nutricionista Auxiliar</option>
+            <option value="Responsável Técnica">Responsável Técnica</option>
+            <option value="Auxiliar de Nutrição">Auxiliar de Nutrição</option>
             <option>Estagiário(a) de Nutrição</option>
           </select>
           <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
@@ -790,10 +816,10 @@
       </div>
 
       <div class="field">
-        <label for="nutri-nomeSocial">Nome social <span class="req">*</span></label>
+        <label for="nutri-apelido">Apelido <span class="req">*</span></label>
         <div class="input-wrap">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-          <input type="text" placeholder="Ex: Nome pelo qual deseja ser chamado" id="nutri-nomeSocial" required name="nomeSocial" data-nutri-field="nomeSocial">
+          <input type="text" placeholder="Ex: Nome pelo qual deseja ser chamado" id="nutri-apelido" required name="apelido" data-nutri-field="apelido">
         </div>
       </div>
 

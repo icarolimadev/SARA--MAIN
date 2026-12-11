@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="src/css/main.css">
 </head>
 <body>
 
-<!-- HEADER --> 
+<!-- HEADER -->
  <!-- COMEÇO DA LANDING PAGE-->
 <header class="header" id="header">
   <div class="container header__inner">
@@ -21,20 +21,21 @@
       <span class="sara-logo__letter sara-logo__letter--green">R</span>
        <span class="sara-logo__letter sara-logo__letter--red">A</span>
     </div>
- 
+
     <nav class="nav" id="nav">
       <a href="#sobre" class="nav__link">Sobre</a>
       <a href="#funcionalidades" class="nav__link">Funcionalidades</a>
       <a href="#homenagem" class="nav__link">Homenagem</a>
       <a href="#Numeros" class="nav__link"> Números</a>
       <a href="#Dev" class="nav__link">Equipe</a>
+      <a href="views/html/auth/auth.html" class="btn btn--green btn--sm landing-nav__access">Acessar Sistema</a>
     </nav>
 
-   
-    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
-   
+
   </div>
 </header>
 
@@ -46,6 +47,7 @@
     <div class="hero__glow hero__glow--2"></div>
 
     <div class="container hero__inner">
+      <div class="hero__card">
       <span class="eyebrow eyebrow--pill" data-reveal>
         <span class="eyebrow__dot"></span> IFCE — Instituto Federal do Ceará
       </span>
@@ -57,18 +59,14 @@
         <span class="sara-logo__letter sara-logo__letter--red">A</span>
       </div>
 
-      
-        
+
+
       <p class="hero__kicker" data-reveal>Sistema de Administração do Restaurante Acadêmico</p>
 
       <p class="hero__lead" data-reveal>
         Uma plataforma completa para gestão do restaurante Acadêmico,
         desenvolvida com dedicação e carregando um nome especial.
       </p>
-
-      <div class="hero__actions" data-reveal>
-        <a href="views/html/auth/auth.html" class="btn btn--green">Acessar Sistema</a>
-        <a href="#homenagem" class="btn btn--outline">Conhecer o projeto</a>
       </div>
     </div>
 
@@ -88,32 +86,33 @@
  <section class="sobre" id="sobre" data-reveal>
 
   <div class="sobre__cabecalho">
-    <span class="sobre__tag">CONHEÇA O PROJETO</span>
-    <h2>Sobre o SARA</h2>
-    <p>
+
+    <h2 class="memoriam__name" >CONHEÇA O PROJETO</h2>
+    <p class="eyebrow">
       Conheça o sistema desenvolvido para auxiliar na gestão
       do Restaurante Acadêmico.
     </p>
   </div>
 
   <div class="sobre__cards" data-reveal>
+    <div class="sobre__coluna">
 
     <!-- Card: O que é o SARA -->
     <article class="sobre-card">
-    
+
 
       <span class="sobre-card__numero">01</span>
 
       <h1>O que é o SARA?</h1>
 
      <h3>
-      desenvolvida para modernizar e tornar mais eficiente a gestão do Restaurante Acadêmico do IFCE Campus Boa Viagem. O projeto busca contribuir para a redução do desperdício de alimentos por meio da tecnologia, promovendo uma gestão mais organizada, sustentável e consciente.
+      O SARA (Sistema de Administração do Restaurante Acadêmico) é uma plataforma web desenvolvida por estudantes do IFCE Campus Boa Viagem para facilitar a gestão do restaurante acadêmico, permitindo reservas de refeições, consulta de cardápios e acompanhamento do desperdício alimentar.
      </h3>
     </article>
 
 
     <!-- Card: Como surgiu -->
-    <article class="sobre-card sobre-card--video">
+    <article class="sobre-card">
       <div class="sobre-card__icone">
         <i class="fa-solid fa-lightbulb"></i>
       </div>
@@ -122,34 +121,38 @@
 
       <h1>Como surgiu?</h1>
       <h3>
-          O SARA (Sistema de Administração do Restaurante Acadêmico) foi desenvolvido para modernizar a gestão das refeições do IFCE Campus Boa Viagem e contribuir para a redução do desperdício de alimentos. Por meio da tecnologia, o projeto busca melhorar a organização e o planejamento das refeições, promovendo uma gestão mais eficiente, sustentável e consciente.
+         O SARA surgiu em 2026, a partir da necessidade de combater o desperdício de alimentos no IFCE Campus Boa Viagem. O projeto nasceu da ideia de utilizar a tecnologia para melhorar a organização das refeições e recebeu seu nome em homenagem a uma estudante da instituição.
         </h3>
-      <button class="sobre-card__video-btn" id="videoSobre" type="button">
-        Conheça nossa história
-      </button>
+
 
     </article>
 
+    </div>
+
+    <div class="sobre__coluna">
+      <!-- Card independente: substitua o título e as informações abaixo. -->
+      <article class="sobre-card">
+        <span class="sobre-card__numero">03</span>
+        <h1>Qual é o objetivo do SARA?</h1>
+        <h3>Reduzir o desperdício de alimentos, melhorar o planejamento das refeições e promover a sustentabilidade, utilizando a tecnologia para tornar a gestão do restaurante acadêmico mais eficiente e organizada.</h3>
+      </article>
+    </div>
+
   </div>
 </section>
-    
-  <section class="quote-banner">
-    <div class="container">
-      <figure class="quote-card" data-reveal>
-        <blockquote>
-          Cada alimento que chega à mesa carrega recursos, trabalho e dedicação. Combater o desperdício é reconhecer esse valor e construir um futuro mais consciente e sustentável.
-        </blockquote>
-      </figure>
-    </div>
-  </section>
+
+
 
 
   <!-- FUNCIONALIDADES -->
   <section class="features" id="funcionalidades">
     <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="eyebrow">Funcionalidades</span>
-        <h2 class="section-title">Tudo que o restaurante <em>precisa em um só lugar.</em></h2>
+      <!-- Cabeçalho próprio para ajustar o título no celular sem afetar a seção Sobre. -->
+      <div class="features__header">
+        <h2 class="section-title">FUNCIONALIDADES</h2>
+        <p class="eyebrow">
+          funcionalidades do SARA, o sistema desenvolvido para auxiliar na gestão
+        </p>
       </div>
 
       <div class="features__grid">
@@ -219,6 +222,7 @@
         </article>
 
       </div>
+    </div>
   </section>
 
   <!-- HOMENAGEM / IN MEMORIAM -->
@@ -246,22 +250,24 @@
             <img src="assets/images/memoriam.jpeg"> <!-- coloque a imagem aqui-->
             </svg>
           </div>
-         
+
         </div>
 
         <div class="memoriam__text" data-reveal>
           <p>
-            Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem. Este espaço será preenchido futuramente com a homenagem oficial. Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem.
+            Uma garota iluminada que Deus nos deu a honra de conhecer. A Sarah tinha um coração imenso, e é muito bonito perceber como uma pessoa pode deixar marcas tão especiais simplesmente sendo quem é. Sua luz, seu carinho e sua maneira tão especial de tratar as pessoas deixaram marcas lindas em todos que tiveram o privilégio de conhecê-la.
+
           </p>
           <p>
-            Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem. Este espaço será preenchido futuramente com a homenagem oficial. Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem.
+           Sua amizade sempre foi contagiante, uma pessoa que brilhava naturalmente, simpática, carismática e sempre feliz. Ajudar sem olhar a quem era a maior qualidade dela. Sua história não se resume à sua ausência, assim como a lembrança que guardamos de você não precisa ser acompanhada apenas de tristeza.
           </p>
           <p>
-            Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem. Este espaço será preenchido futuramente com a homenagem oficial. Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem.
+            Acreditamos que, sempre que alguém recordar das suas brincadeiras, mencionar seu nome ou contar alguma história sua, haverá também um sorriso acompanhado. Nós continuaremos seguindo em frente por você.
+
           </p>
 
           <blockquote class="memoriam__quote">
-            "Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem. Este espaço será preenchido futuramente com a homenagem oficial. Texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem, texto de homenagem."
+            Turma 2023.1 de Licenciatura em Química.
           </blockquote>
         </div>
       </div>
@@ -333,11 +339,12 @@
       <h2 class="section-title section-title--light" id="dev-title">Contribuidores</h2>
     </div>
 
-    <!-- A grade se adapta à quantidade de cartões. Preencha os campos indicados. -->
-    <div class="dev-grid" data-reveal>
+    <!-- Faixa contínua: os tamanhos dos cards são preservados; mouse, toque e foco pausam o movimento. -->
+    <div class="dev-carousel">
+    <div class="dev-grid" data-dev-carousel aria-label="Equipe do SARA">
       <!-- DESENVOLVEDOR 1: copie ou remova este article para alterar a equipe. -->
-      <article class="dev-card">
-        <div class="dev-card__photo" tabindex="0" role="group" aria-label="Apresentação de Nome Sobrenome">
+      <article class="dev-card" aria-labelledby="dev-name-1">
+        <div class="dev-card__photo" style="--dev-photo-position: center 45%">
           <!-- FOTO: substitua o SVG abaixo por sua foto PNG/WebP transparente.
                Ajuste o enquadramento se necessário: style="--dev-photo-position: center 35%".
                Para exibir a imagem inteira: style="--dev-photo-fit: contain".
@@ -346,15 +353,15 @@
                alt="Nome Sobrenome" width="600" height="600" loading="lazy">
           -->
           <img class="dev-card__image" src="assets/images/icaroDev.jpeg" alt="antonio icaro" width="600" height="600" loading="lazy">
-          <div class="dev-card__intro">
-            <!-- APRESENTAÇÃO: escreva aqui um texto curto sobre esta pessoa. -->
-            <p>Estudante do 3º ano do Técnico em Redes de Computadores do IFCE Campus Boa Viagem, responsável pela arquitetura, modelagem e desenvolvimento do SARA, atuando na implementação e integração das funcionalidades do sistema. </p>
-          </div>
         </div>
         <div class="dev-card__info">
-          
-          <h3 class="dev-card__name">Antonio icaro</h3>
-          <p class="dev-card__descriçao"> Desenvolvedor Full Stack </p>
+
+          <h3 class="dev-card__name" id="dev-name-1">Antonio icaro</h3>
+          <p class="dev-card__descriçao"> Front-end & Identidade Visual </p>
+          <div class="dev-card__intro" id="dev-intro-1">
+            <!-- APRESENTAÇÃO: escreva aqui um texto curto sobre esta pessoa. -->
+            <p>Estudante do 3º ano de Redes de Computadores no IFCE Boa Viagem. Responsável pelo desenvolvimento front-end, criação da identidade visual, estruturação das interfaces e planejamento das funcionalidades do SARA.</p>
+          </div>
           <ul class="dev-card__socials" aria-label="Redes sociais">
             <li><a class="dev-card__social" href="https://github.com/icarolimadev" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
               <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#dev-icon-github"/></svg>
@@ -370,8 +377,8 @@
       </article>
 
       <!-- DESENVOLVEDOR 2: copie ou remova este article para alterar a equipe. -->
-      <article class="dev-card">
-        <div class="dev-card__photo" tabindex="0" role="group" aria-label="Apresentação de Nome Sobrenome">
+      <article class="dev-card" aria-labelledby="dev-name-2">
+        <div class="dev-card__photo" style="--dev-photo-position: center 25%">
           <!-- FOTO: substitua o SVG abaixo por sua foto PNG/WebP transparente.
                Ajuste o enquadramento se necessário: style="--dev-photo-position: center 35%".
                Para exibir a imagem inteira: style="--dev-photo-fit: contain".
@@ -379,16 +386,16 @@
           <img class="dev-card__image" src="assets/images/sua-foto.png"
                alt="Nome Sobrenome" width="600" height="600" loading="lazy">
           -->
-          <img class="dev-card__image" src="assets/images/liviaQA.jpeg" alt="Nome Sobrenome" width="600" height="600" loading="lazy">
-          <div class="dev-card__intro">
-            <!-- APRESENTAÇÃO: escreva aqui um texto curto sobre esta pessoa. -->
-            <p>Formada em Análise e Desenvolvimento de Sistemas pelo IFCE Campus Boa Viagem, atua no projeto contribuindo com a área de QA e testes, auxiliando na qualidade e confiabilidade do sistema.</p>
-          </div>
+          <img class="dev-card__image" src="assets/images/livia2.jpeg" alt="Livia mota" width="600" height="600" loading="lazy">
         </div>
         <div class="dev-card__info">
           <!-- NOME: atualize também o alt da foto e o aria-label acima. -->
-          <h3 class="dev-card__name">Livia mota</h3>
+          <h3 class="dev-card__name" id="dev-name-2">Livia mota</h3>
           <p class="dev-card__descriçao"> QA e Testes </p>
+          <div class="dev-card__intro" id="dev-intro-2">
+            <!-- APRESENTAÇÃO: escreva aqui um texto curto sobre esta pessoa. -->
+            <p>Concluinte do curso de Análise e Desenvolvimento de Sistemas no IFCE Boa Viagem. Responsável pelos testes, validação das funcionalidades e garantia da qualidade do SARA, contribuindo para a identificação de falhas e melhorias no sistema.</p>
+          </div>
           <!-- REDES: adicione href="https://..." e remova aria-disabled="true"
                para ativar cada link. Copie ou exclua links conforme sua escolha. -->
           <ul class="dev-card__socials" aria-label="Redes sociais">
@@ -403,8 +410,8 @@
       </article>
 
       <!-- DESENVOLVEDOR 3: copie ou remova este article para alterar a equipe. -->
-      <article class="dev-card">
-        <div class="dev-card__photo" tabindex="0" role="group" aria-label="Apresentação de Nome Sobrenome">
+      <article class="dev-card" aria-labelledby="dev-name-3">
+        <div class="dev-card__photo" style="--dev-photo-position: center 25%">
           <!-- FOTO: substitua o SVG abaixo por sua foto PNG/WebP transparente.
                Ajuste o enquadramento se necessário: style="--dev-photo-position: center 35%".
                Para exibir a imagem inteira: style="--dev-photo-fit: contain".
@@ -412,26 +419,118 @@
           <img class="dev-card__image" src="assets/images/sua-foto.png"
                alt="Nome Sobrenome" width="600" height="600" loading="lazy">
           -->
-          <img class="dev-card__image" src="assets/images/jessicaNutri.jpeg" alt="Nome Sobrenome" width="600" height="600" loading="lazy">
-          <div class="dev-card__intro">
-            <!-- APRESENTAÇÃO: escreva aqui um texto curto sobre esta pessoa. -->
-            <p>Nutricionista do IFCE Campus Boa Viagem, contribuiu diretamente com o planejamento do SARA, orientando a equipe na discussão de ideias, necessidades e soluções para o projeto.</p>
-          </div>
+          <img class="dev-card__image" src="assets/images/jessicaNutri.jpeg" alt="Jéssica Gonçalves" width="600" height="600" loading="lazy">
         </div>
         <div class="dev-card__info">
           <!-- NOME: atualize também o alt da foto e o aria-label acima. -->
-          <h3 class="dev-card__name">Jéssica Gonçalves</h3>
+          <h3 class="dev-card__name" id="dev-name-3">Jéssica Gonçalves</h3>
           <p class="dev-card__descriçao"> Nutricionista e Orientadora </p>
+          <div class="dev-card__intro" id="dev-intro-3">
+            <!-- APRESENTAÇÃO: escreva aqui um texto curto sobre esta pessoa. -->
+            <p>Nutricionista do IFCE Boa Viagem e orientadora do SARA. Teve papel fundamental na identificação dos desafios do restaurante acadêmico e no planejamento de funcionalidades e soluções para o sistema.</p>
+          </div>
           <!-- REDES: adicione href="https://..." e remova aria-disabled="true"
                para ativar cada link. Copie ou exclua links conforme sua escolha. -->
           <ul class="dev-card__socials" aria-label="Redes sociais">
             <li><a class="dev-card__social" href="mailto:jessica.goncalves@ifce.edu.br" target="_blank" rel="noopener noreferrer" aria-label="Email" title="Email">
               <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#dev-icon-Email"/></svg>
             </a></li>
-          
+
           </ul>
         </div>
       </article>
+
+      <!-- CONTRIBUIDOR 4: preencha nome, função, apresentação, foto e links. -->
+      <article class="dev-card" aria-labelledby="dev-name-4">
+        <div class="dev-card__photo" style="--dev-photo-position: center 30%">
+          <!-- FOTO: substitua o SVG por <img class="dev-card__image"
+               src="assets/images/sua-foto.webp" alt="Nome da pessoa"
+               width="600" height="600" loading="lazy">. -->
+          <img class="dev-card__image" src="assets/images/daviDev.jpeg" alt="Davi maciel" width="600" height="600" loading="lazy">
+        </div>
+        <div class="dev-card__info">
+          <!-- NOME: atualize também o alt da foto e o aria-label acima. -->
+          <h3 class="dev-card__name" id="dev-name-4">Davi maciel</h3>
+          <p class="dev-card__descriçao">Backend e Integrações</p>
+          <div class="dev-card__intro" id="dev-intro-4">
+            <!-- APRESENTAÇÃO: substitua por um texto curto sobre a contribuição da pessoa. -->
+            <p>Concluinte do curso de Análise e Desenvolvimento de Sistemas no IFCE Boa Viagem. Responsável pela arquitetura e desenvolvimento back-end, gerenciamento do banco de dados e integração das funcionalidades do SARA.</p>
+          </div>
+          <!-- REDES: adicione href com o endereço real e remova aria-disabled="true".
+               Copie ou remova os itens conforme os contatos da pessoa. -->
+
+          <ul class="dev-card__socials" aria-label="Redes sociais">
+            <li><a class="dev-card__social" href="https://github.com/davimaciel023" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+              <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#dev-icon-github"/></svg>
+            </a></li>
+
+            <li><a class="dev-card__social" href="https://www.linkedin.com/in/davimaciel023" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#dev-icon-linkedin"/></svg>
+            </a></li>
+
+             <li><a class="dev-card__social" href="https://www.instagram.com/davim.dev" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+              <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#dev-icon-instagram"/></svg>
+            </a></li>
+
+          </ul>
+        </div>
+      </article>
+
+      <!-- CONTRIBUIDOR 5: preencha nome, função, apresentação, foto e links. -->
+      <article class="dev-card" aria-labelledby="dev-name-5">
+        <div class="dev-card__photo" style="--dev-photo-position: center 35%">
+          <!-- FOTO: substitua o SVG por <img class="dev-card__image"
+               src="assets/images/sua-foto.webp" alt="Nome da pessoa"
+               width="600" height="600" loading="lazy">. -->
+          <img class="dev-card__image" src="assets/images/RenatoOrientador.jpeg" alt="Renato William" width="600" height="600" loading="lazy">
+        </div>
+        <div class="dev-card__info">
+          <!-- NOME: atualize também o alt da foto e o aria-label acima. -->
+          <h3 class="dev-card__name" id="dev-name-5">Renato William</h3>
+          <p class="dev-card__descriçao">Coordenador do Laboratório de Inovação para o Desenvolvimento do Semiárido - LISA</p>
+          <div class="dev-card__intro" id="dev-intro-5">
+            <!-- APRESENTAÇÃO: substitua por um texto curto sobre a contribuição da pessoa. -->
+            <p>Professor e coordenador do LISA no IFCE Boa Viagem. Contribuiu com a disponibilização de infraestrutura, suporte técnico e orientação durante o desenvolvimento do SARA.</p>
+          </div>
+          <!-- REDES: adicione href com o endereço real e remova aria-disabled="true".
+               Copie ou remova os itens conforme os contatos da pessoa. -->
+          <ul class="dev-card__socials" aria-label="Redes sociais">
+            <li><a class="dev-card__social" href="https://www.linkedin.com/in/renatowilliam21?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#dev-icon-linkedin"/></svg>
+            </a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CONTRIBUIDOR 6: preencha nome, função, apresentação, foto e links. -->
+      <article class="dev-card" aria-labelledby="dev-name-6">
+        <div class="dev-card__photo" style="--dev-photo-position: center">
+          <!-- FOTO: substitua o SVG por <img class="dev-card__image"
+               src="assets/images/sua-foto.webp" alt="Nome da pessoa"
+               width="600" height="600" loading="lazy">. -->
+          <img class="dev-card__image" src="assets/images/joaoPaulo.jpeg" alt="João paulo" width="600" height="600" loading="lazy">
+        </div>
+        <div class="dev-card__info">
+          <!-- NOME: atualize também o alt da foto e o aria-label acima. -->
+          <h3 class="dev-card__name" id="dev-name-6">João paulo</h3>
+          <p class="dev-card__descriçao">Diretor Geral</p>
+          <div class="dev-card__intro" id="dev-intro-6">
+            <!-- APRESENTAÇÃO: substitua por um texto curto sobre a contribuição da pessoa. -->
+            <p>Diretor-geral do IFCE Campus Boa Viagem. Responsável pelo apoio institucional ao SARA, acompanhando o desenvolvimento do projeto e contribuindo para seu fortalecimento e continuidade.</p>
+          </div>
+          <!-- REDES: adicione href com o endereço real e remova aria-disabled="true".
+               Copie ou remova os itens conforme os contatos da pessoa. -->
+          <ul class="dev-card__socials" aria-label="Redes sociais">
+            <li><a class="dev-card__social" aria-disabled="true" target="_blank" rel="noopener noreferrer" aria-label="GitHub — em breve" title="GitHub — em breve">
+              <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#dev-icon-github"/></svg>
+            </a></li>
+            <li><a class="dev-card__social" aria-disabled="true" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — em breve" title="LinkedIn — em breve">
+              <svg width="20" height="20" aria-hidden="true" focusable="false"><use href="#dev-icon-linkedin"/></svg>
+            </a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
     </div>
   </div>
 </section>
@@ -440,7 +539,7 @@
 
 <!-- FOOTER -->
 <footer class="footer" id="sistema">
-  <div class="container footer__inner"> 
+  <div class="container footer__inner">
 
     <div class="footer__brand">
       <a href="#top" class="brand brand--footer">
@@ -450,7 +549,7 @@
       <span class="sara-logo__letter sara-logo__letter--green">R</span>
        <span class="sara-logo__letter sara-logo__letter--red">A</span>
     </div>
-        
+
       </a>
       <p class="footer__desc">
         Sistema de Administração do Restaurante Acadêmico do IFCE — desenvolvido com dedicação
@@ -486,19 +585,8 @@
 
 <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</button>
 
-<div id="videoModalHost">
-  <div class="modal" id="videoModal" hidden>
-    <div class="modal__overlay" data-modal-close></div>
-    <div class="modal__dialog modal__dialog--video" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
-      <video id="videoPage" controls playsinline preload="metadata" tabindex="0">
-        <source src="assets/video/icaro.teste.mp4" type="video/mp4">
-      </video>
-    </div>
-  </div>
-</div>
 
 
-
-<script type="module" src="assets/js/main.js"></script>
+<script type="module" src="src/js/main.js"></script>
 </body>
 </html>

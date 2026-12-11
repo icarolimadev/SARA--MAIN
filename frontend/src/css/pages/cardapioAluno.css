@@ -84,8 +84,8 @@
   outline-offset: 3px;
 }
 
-/* Exibe somente o painel do radio selecionado, sem scripts ou uma simulação
-   de consulta. display:none também retira os outros painéis da leitura. */
+/* Exibe somente o painel do radio selecionado. display:none também retira
+   os outros painéis da leitura. */
 .aluno-cardapio-painel {
   display: none;
   padding: 12px;
@@ -184,7 +184,7 @@
   color: var(--color-text-muted);
 }
 
-/* Estado vazio da prévia, sem afirmar que o restaurante não servirá refeições. */
+/* Estado vazio do período consultado, sem afirmar que o restaurante não servirá refeições. */
 .aluno-cardapio-vazio {
   padding: 28px 12px;
   color: var(--color-text-muted);

@@ -23,7 +23,7 @@ export const REGRAS_ALUNO = {
   textoMax: 1000,
   fotoMaxBytes: 5 * 1024 * 1024,
   fotoTipos: ['image/jpeg', 'image/png', 'image/webp'],
-  cursos: ['Redes de computadores', 'Agropecuaria'],
+  cursos: ['redes-de-computadores', 'agropecuaria'],
   sexos: ['masculino', 'feminino', 'outro', 'nao-informar'],
   restricoes: ['seletivadade alimentar', 'Vegano(a)', 'Intolerância à lactose', 'Doença celíaca (glúten)', 'Diabetes', 'Outra'],
   racas: ['Branca', 'Preta', 'Parda', 'Amarela', 'Indígena', 'Prefiro não informar'],
@@ -114,10 +114,10 @@ export function validarAluno(dados = {}, etapa = null, hoje = new Date()) {
       const nomes = texto(dados.nome).split(/\s+/);
       const [local, dominio, extra] = valor.toLowerCase().split('@');
       // Separa os nomes e o sufixo numérico e compara os nomes por igualdade exata.
-      const partes = /^([a-z]+)\.([a-z]+)([0-9]+)$/.exec(local);
+      const partes = /^([a-z]+)\.([a-z]+)\+([0-9]+)$/.exec(local);
       const nomeCorreto = nomes.length >= 2 && partes && partes[1] === parteEmail(nomes[0]) && partes[2] === parteEmail(nomes.at(-1));
       if (valor.length > 254 || extra !== undefined || dominio !== r.dominio || !partes || (r.EmailIgualNomeAluno && !nomeCorreto)) {
-        erros.email = `Use primeiro.ultimo seguido de números e @${r.dominio}, conforme seu nome completo.`;
+        erros.email = `Use primeiro.ultimo+números@${r.dominio}, conforme seu nome completo.`;
       }
     }
     if (['alimentos', 'alergias', 'observacoes'].includes(campo) && tamanho(valor) > r.textoMax) erros[campo] = `Use no máximo ${r.textoMax} caracteres.`;
@@ -159,8 +159,8 @@ export const REGRAS_NUTRI = {
   fotoMaxBytes: 5 * 1024 * 1024,
   fotoTipos: ['image/jpeg', 'image/png', 'image/webp'],
   sexos: ['masculino', 'feminino', 'outro', 'nao-informar'],
-  campus: ['Campus Boa viagem'],
-  cargos: ['Nutricionista Responsável Técnica', 'Nutricionista Auxiliar', 'Estagiário(a) de Nutrição'],
+  campus: ['boa-viagem'],
+  cargos: ['Responsável Técnica', 'Auxiliar de Nutrição', 'Estagiário(a) de Nutrição'],
 };
 
 // Todos os campos são obrigatórios para todos os cargos; ordem determina o foco.

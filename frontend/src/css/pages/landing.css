@@ -317,33 +317,71 @@
 /* ---------- Features ---------- */
 .features { padding: 120px 0; background: var(--cream); }
 
-[data-page="landing"] .features .section-head {
-  margin-inline: auto;
-}
+/* Amplia os cards no computador sem alterar os containers das outras seções. */
+.features > .container { max-width: 1320px; }
 
-[data-page="landing"] .features .section-title,
-[data-page="landing"] .features .feature-card h3 {
+/* Cabeçalho isolado: mantém a centralização e evita regras herdadas da seção Sobre. */
+.features__header {
+  max-width: 720px;
+  margin: 0 auto 48px;
   text-align: center;
 }
 
-[data-page="landing"] .features .section-head > .eyebrow {
-  width: 100%;
-  justify-content: center;
+/* O título da seção permanece centralizado, independente do conteúdo dos cards. */
+[data-page="landing"] .features .section-title {
+  text-align: center;
+  /* A palavra inteira cabe em 320 px; nas telas maiores recupera o destaque. */
+  font-size: clamp(1.45rem, 4vw, 3rem);
+  line-height: 1.2;
+  margin: 8px 0 12px;
+  overflow-wrap: anywhere;
+}
+
+/* O nome fica à direita do ícone, com leitura alinhada à esquerda. */
+[data-page="landing"] .features .feature-card h3 {
+  text-align: left;
+}
+
+.features__header > .eyebrow {
+  display: block;
+  line-height: 1.6;
+  margin: 0;
 }
 
 .features__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
 .feature-card {
+  /* Primeira linha: ícone e nome. A descrição ocupa toda a linha seguinte. */
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 16px 12px;
+  align-items: center;
+  align-content: start;
   background: var(--white);
   border-radius: var(--radius-md);
-  padding: 30px 26px;
+  /* Um pouco mais de espaço, com altura livre para descrições maiores. */
+  min-width: 0;
+  min-height: 240px;
+  padding: 34px clamp(24px, 2vw, 28px);
   box-shadow: var(--shadow-card);
   transition: transform var(--transition), box-shadow var(--transition);
 }
+
+/* Compartilha a altura do cabeçalho entre cards vizinhos, sem fixar a altura dos textos.
+   Assim, títulos com duas ou três linhas não deslocam o início das descrições. */
+@supports (grid-template-rows: subgrid) {
+  /* No subgrid, a altura mínima vem das duas linhas da grade externa (110 + 20 + 110). */
+  .features__grid { grid-auto-rows: minmax(110px, auto); }
+  .feature-card {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
 .feature-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 26px 50px -22px rgba(11, 33, 24, 0.28);
@@ -358,7 +396,7 @@
   border-radius: 12px;
   background: var(--cream-2);
   color: var(--green-primary);
-  margin-bottom: 20px;
+  margin: 0;
 }
 .feature-card__icon svg { width: 22px; height: 22px; }
 
@@ -367,10 +405,17 @@
   font-size: 1.02rem;
   font-weight: 700;
   color: var(--ink);
-  margin: 0 0 8px;
+  /* Títulos longos podem quebrar linhas mantendo o centro alinhado ao ícone. */
+  margin: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .feature-card p {
-  font-size: 0.9rem;
+  /* A descrição começa no topo da segunda linha e mantém o mesmo ritmo de leitura. */
+  grid-column: 1 / -1;
+  align-self: start;
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--ink-soft);
   margin: 0;
 }
@@ -502,30 +547,87 @@
   padding: 110px 0;
 }
 
+/* Área ampla da equipe, com margens proporcionais e limite em telas grandes. */
+.statsDev > .container {
+  max-width: 1600px;
+  padding-inline: clamp(20px, 4vw, 64px);
+}
+
 .dev-icons { position: absolute; overflow: hidden; }
+
+/* A máscara dissolve a própria faixa, sem pintar barras escuras sobre os cards. */
+.dev-carousel { position: relative; }
 
 /* Seis contribuidores: três colunas no computador, duas no tablet e uma no celular. */
 .dev-grid {
+  --dev-visible: 3;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 250px));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-content: center;
   gap: 24px;
 }
 
+/* A grade continua disponível se o JavaScript não carregar. */
+.dev-grid.is-carousel {
+  position: relative;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((90% - (var(--dev-visible) - 1) * 24px) / var(--dev-visible));
+  justify-content: normal;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* Sem encaixe ou suavização nativa: o JavaScript avança poucos pixels por quadro. */
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  padding-block: 6px 18px;
+  /* Curva de opacidade estável e estreita; a área central continua totalmente nítida. */
+  --dev-fade-width: clamp(14px, 2vw, 30px);
+  --dev-edge-mask: linear-gradient(to right,
+    transparent, rgba(0, 0, 0, 0.65) calc(var(--dev-fade-width) * 0.4),
+    #000 var(--dev-fade-width), #000 calc(100% - var(--dev-fade-width)),
+    rgba(0, 0, 0, 0.65) calc(100% - var(--dev-fade-width) * 0.4), transparent);
+  -webkit-mask-image: var(--dev-edge-mask);
+  mask-image: var(--dev-edge-mask);
+}
+
+/* A máscara não esconde contornos de foco nem prejudica a leitura durante a pausa. */
+.dev-grid.is-carousel:focus-within,
+.dev-grid.is-carousel.is-interacting {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Em movimento reduzido, a faixa fica manual e a barra permite navegar sem botões. */
+.dev-grid.is-carousel.is-reduced-motion { scrollbar-width: thin; }
+.dev-grid.is-carousel.is-reduced-motion::-webkit-scrollbar { display: block; height: 8px; }
+.dev-grid > [data-carousel-copy][hidden] { display: none; }
+.dev-grid.is-carousel::-webkit-scrollbar { display: none; }
+.is-carousel .dev-card:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+
 .dev-card {
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 280px;
+  min-width: 0;
   justify-self: center;
   overflow: hidden;
   border-radius: var(--radius-md);
   background: var(--cream);
-  box-shadow: var(--shadow-card);
+  /* Contorno sálvia interno: suaviza a borda sem mudar as dimensões aprovadas. */
+  outline: 1px solid rgba(151, 177, 155, 0.35);
+  outline-offset: -1px;
+  box-shadow: 0 10px 24px -18px rgba(11, 33, 24, 0.28);
   transition: transform var(--transition);
 }
 
 .dev-card__photo {
   position: relative;
-  aspect-ratio: 10 / 13;
+  flex-shrink: 0;
+  aspect-ratio: 6 / 6;
+  max-height: 440px;
   isolation: isolate;
   background:
     repeating-linear-gradient(125deg, transparent 0 24px, var(--dev-decoration-line) 24px 25px, transparent 25px 48px),
@@ -553,6 +655,8 @@
 .dev-card__image,
 .dev-card__placeholder {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: var(--dev-photo-fit, cover);
@@ -564,71 +668,56 @@
   color: var(--green-primary);
 }
 
-/* Fundo opaco mantém o contraste da apresentação independente da foto. */
+/* Apresentação sempre visível, abaixo do nome e da função. */
 .dev-card__intro {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 20px;
-  overflow-y: auto;
-  background: var(--cream);
-  color: var(--ink);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--transition);
+  margin: 4px 0 8px;
+  color: var(--ink-soft);
 }
 
 .dev-card__intro p {
-  margin: auto 0;
-  font-size: 0.95rem;
-  line-height: 1.55;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
   overflow-wrap: anywhere;
 }
 
-.dev-card:focus-within .dev-card__intro {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.dev-card__photo:focus-visible {
-  outline: 3px solid var(--green-primary);
-  outline-offset: -3px;
-}
-
 .dev-card__info {
-  padding: 18px 20px;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: clamp(20px, 2vw, 32px);
+  text-align: left;
 }
 
 .dev-card__name {
-  margin: 0 0 10px;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: clamp(1.4rem, 1.7vw, 1.75rem);
+  line-height: 1.25;
   color: var(--green-primary-dark);
   overflow-wrap: anywhere;
 }
 
 .dev-card__descriçao {
-  margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  color: var(--ink);
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--green-primary);
   overflow-wrap: anywhere;
-
-   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
 
 .dev-card__socials {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
-  margin: 0;
-  padding: 0;
+  margin: auto 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--dev-decoration-line);
   list-style: none;
 }
 
@@ -666,22 +755,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .dev-card:hover { transform: translateY(-5px); }
-  .dev-card:hover .dev-card__intro { opacity: 1; pointer-events: auto; }
-}
-
-/* Sem mouse, a apresentação fica abaixo da foto e antes do nome/redes. */
-@media (hover: none), (pointer: coarse) {
-  .dev-card__photo { aspect-ratio: auto; }
-  .dev-card__image,
-  .dev-card__placeholder { aspect-ratio: 14 / 13; height: auto; }
-  .dev-card__intro { position: static; opacity: 1; pointer-events: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dev-card,
-  .dev-card__intro { transition: none; }
+  .dev-card { transition: none; }
   .dev-card:hover { transform: none; }
-  .dev-grid[data-reveal] { opacity: 1; transform: none; }
 }
 
 
@@ -719,7 +797,7 @@
 }
 
 @media (max-width: 960px) {
-  .dev-grid { grid-template-columns: repeat(2, minmax(0, 250px)); }
+  .dev-grid { --dev-visible: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .features__grid { grid-template-columns: repeat(2, 1fr); }
   .memoriam__grid { grid-template-columns: 1fr; }
   .memoriam__portrait { position: static; max-width: 280px; margin: 0 auto; }
@@ -747,5 +825,5 @@
 }
 
 @media (max-width: 600px) {
-  .dev-grid { grid-template-columns: minmax(0, 250px); }
+  .dev-grid { --dev-visible: 1; grid-template-columns: minmax(0, 1fr); }
 }

@@ -2,7 +2,10 @@
 // importaçao das funçoes que compoẽ op fucionamento da pagina inteira 
 import { obterSemanaCardapio, preencherFiltroDeAno } from '../utils/dataUtils.js';
 import { criarModalManager } from '../components/modal.js';
-import { criarRepositorio, TIPOS, COMPONENTES, MACROS, calcularTotais } from '../../../modals/modelCardapio.js';
+import { TIPOS, COMPONENTES, MACROS, calcularTotais, validarRefeicao } from '../../../modals/modelCardapio.js';
+import { listarTodasRefeicoes, obterRefeicao, criarRefeicao, atualizarRefeicao, converterRefeicaoApi, converterRefeicaoEnvio } from '../services/refeicoesApi.js';
+import { ErroApi } from '../services/api/cliente.js';
+import { apresentarEstado, classificarErroInterface, criarEstadoInterface } from '../utils/estadosInterface.js';
 
 const DIAS = ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
 const iso = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -16,31 +19,27 @@ function elemento(tag, classe, texto) {
 export function enter(container) {
   const controller = new AbortController();
   const { signal } = controller;
-  const repo = criarRepositorio();
   const semana = obterSemanaCardapio().map(iso);
   const status = container.querySelector('#cardapio-status');
   const retry = container.querySelector('#cardapio-retry');
   const novo = container.querySelector('#btn-novarefeicao');
-  let host, manager, formModal, detalheModal, form, editId = null, detalheId = null;
-  let inicial = '', carregando = false, salvando = false;
-  const avisar = texto => { status.textContent = texto; };
+  let host, manager, formModal, detalheModal, form, editId = null, detalheId = null, editEtag = null;
+  let inicial = '', carregando = false, salvando = false, refeicoes = [];
+  const avisar = texto => { status.removeAttribute('data-estado'); status.textContent = texto; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite'); };
   const snapshot = () => JSON.stringify([...new FormData(form)]);
   const campo = name => form.elements.namedItem(name);
   preencherFiltroDeAno(container.querySelector('#filtroAno'));
   container.querySelector('#filtroMes-cardapio').value = String(new Date().getMonth() + 1);
-  // Estes filtros ainda não têm fonte de dados ou navegação de período.
   container.querySelectorAll('.filterbar button, .filterbar select').forEach(el => {
-    el.disabled = true; el.title = 'Nesta versão, o cardápio mostra a semana atual.';
+    el.disabled = true; el.title = 'O cardápio mostra a semana atual nesta etapa.';
   });
 
-   // renderiza as refeiçoes que ja foram cadastradas e estao salvos no repositorio (local) 
-   //futura atualizaçao pro banco de dados 
   function renderizar() {
-    const refeicoes = repo.listar().filter(item => semana.includes(item.data));
+    const visiveis = refeicoes.filter(item => semana.includes(item.data));
     container.querySelectorAll('.cardapio-day').forEach((dia, index) => {
       dia.querySelector('.cardapio-day__date').textContent = dataLabel(semana[index]).slice(0, 5);
       const lista = dia.querySelector('.cardapio-day__meals'); lista.replaceChildren();
-      refeicoes.filter(item => item.data === semana[index])
+      visiveis.filter(item => item.data === semana[index])
         .sort((a, b) => Object.keys(TIPOS).indexOf(a.tipo) - Object.keys(TIPOS).indexOf(b.tipo))
         .forEach(item => {
           const total = calcularTotais(item.componentes);
@@ -51,11 +50,11 @@ export function enter(container) {
           card.append(row, elemento('span', 'meal-card__macros', `${formatar(total.kcal)} kcal · ${formatar(total.prot)}g prot`));
           lista.append(card);
         });
-      if (!lista.children.length) lista.append(elemento('div', 'meal-card meal-card--empty', 'Vazio'));
+      if (!lista.children.length) { const vazio = elemento('div', 'meal-card meal-card--empty', 'Sem refeições publicadas neste dia.'); vazio.dataset.estado = 'vazio'; lista.append(vazio); }
     });
     const meta = container.querySelector('.cardapio-week__meta');
     meta.replaceChildren(elemento('strong', '', `Semana de ${dataLabel(semana[0])} a ${dataLabel(semana[5])}`),
-      elemento('span', 'cardapio-week__count', ` · ${refeicoes.length} refeiç${refeicoes.length === 1 ? 'ão cadastrada' : 'ões cadastradas'}`));
+      elemento('span', 'cardapio-week__count', ` · ${visiveis.length} refeiç${visiveis.length === 1 ? 'ão cadastrada' : 'ões cadastradas'}`));
   }
 
   function limparErros() {
@@ -120,8 +119,9 @@ export function enter(container) {
     form.querySelector('#refeicao-data').textContent = dados.data ? `Data da refeição: ${dataLabel(dados.data)}` : `Escolha um dia entre ${dataLabel(semana[0])} e ${dataLabel(semana[5])}.`;
     atualizarPainel(formModal, dados.componentes);
   }
-  function abrirForm(refeicao = null) {
+  function abrirForm(refeicao = null, etag = null) {
     form.reset(); limparErros(); editId = refeicao?.id ?? null;
+    editEtag = etag;
     formModal.dataset.mode = refeicao ? 'edit' : 'create';
     formModal.querySelector('#formModalTitulo').textContent = refeicao ? 'Editar Refeição' : 'Nova Refeição';
     formModal.querySelector('[type="submit"]').textContent = refeicao ? 'Salvar alterações' : 'Cadastrar refeição';
@@ -137,7 +137,9 @@ export function enter(container) {
     formModal.querySelector('.modal__body').scrollTop = 0;
   }
   function abrirDetalhe(id, trigger) {
-    const refeicao = repo.buscar(id); detalheId = id;
+    const refeicao = refeicoes.find(item => item.id === id);
+    if (!refeicao) throw new Error('A refeição não está carregada. Atualize o cardápio e tente novamente.');
+    detalheId = id;
     detalheModal.querySelector('.modal__title-text').textContent = TIPOS[refeicao.tipo];
     detalheModal.querySelector('.modal__title-day').textContent = new Date(`${refeicao.data}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long' });
     detalheModal.querySelector('.modal__title-date').textContent = dataLabel(refeicao.data);
@@ -155,8 +157,13 @@ export function enter(container) {
   async function carregar() {
     if (carregando) return;
     carregando = true; novo.disabled = true; retry.hidden = true;
-    avisar('Carregando cardápio…');
+    apresentarEstado(status, criarEstadoInterface('carregando', 'Carregando cardápio do servidor…'));
     try {
+      // Limpa qualquer conteúdo estático antes da resposta para não apresentar exemplos como dados reais.
+      refeicoes = [];
+      renderizar();
+      const todas = await listarTodasRefeicoes(semana[0], semana[5], { signal });
+      refeicoes = todas.map(converterRefeicaoApi);
       renderizar();
       if (!manager) {
         const textos = await Promise.all(['cardapio-form.html', 'cardapio-editar.html'].map(async nome => {
@@ -174,9 +181,18 @@ export function enter(container) {
         form.querySelectorAll('input[type="text"]').forEach(input => { input.maxLength = 120; });
         form.addEventListener('input', () => { limparErros(); atualizarFormulario(); }, { signal });
         form.addEventListener('change', atualizarFormulario, { signal });
-        detalheModal.querySelector('.js-editar-refeicao').addEventListener('click', () => {
-          try { abrirForm(repo.buscar(detalheId)); }
-          catch (erro) { avisar(erro.message); manager.fechar(); }
+        detalheModal.querySelector('.js-editar-refeicao').addEventListener('click', async () => {
+          try {
+            const resposta = await obterRefeicao(detalheId, { signal });
+            if (!resposta.etag) throw new ErroApi({ status: 428, codigo: 'ETAG_UNAVAILABLE' });
+            const refeicao = converterRefeicaoApi(resposta.data);
+            manager.fechar();
+            abrirForm(refeicao, resposta.etag);
+          } catch (erro) {
+            avisar(erro instanceof ErroApi && erro.status === 428
+              ? 'O servidor não disponibilizou a versão da refeição para edição. Confira a exposição do cabeçalho ETag no CORS.'
+              : 'Não foi possível carregar a versão atual da refeição. Tente novamente.');
+          }
         }, { signal });
         form.addEventListener('submit', event => {
           event.preventDefault(); if (salvando) return;
@@ -185,20 +201,47 @@ export function enter(container) {
           if (primeiroErro) { primeiroErro.focus(); return; }
           const submit = formModal.querySelector('[type="submit"]');
           salvando = true; submit.disabled = true; form.setAttribute('aria-busy', 'true');
-          try {
-            const salvo = repo.salvar(dados, editId);
-            inicial = snapshot(); renderizar();
-            avisar(editId ? 'Refeição atualizada com sucesso.' : 'Refeição cadastrada com sucesso.');
-            manager.setOrigem([...container.querySelectorAll('[data-meal-id]')].find(el => el.dataset.mealId === salvo.id) ?? novo);
-            salvando = false; manager.fechar();
-          } catch (erro) {
-            const mensagem = form.querySelector('#refeicao-erro'); mensagem.textContent = erro.message; mensagem.hidden = false; mensagem.tabIndex = -1; mensagem.focus();
-          } finally { salvando = false; submit.disabled = false; form.removeAttribute('aria-busy'); }
+          void (async () => {
+            try {
+              const refeicao = validarRefeicao(dados);
+              const corpo = converterRefeicaoEnvio(refeicao);
+              const resposta = editId
+                ? await atualizarRefeicao(editId, corpo, editEtag, { signal })
+                : await criarRefeicao(corpo, { signal });
+              const salvo = converterRefeicaoApi(resposta.data);
+              refeicoes = editId
+                ? refeicoes.map(item => item.id === salvo.id ? salvo : item)
+                : [...refeicoes, salvo];
+              inicial = snapshot(); renderizar();
+              avisar(editId ? 'Refeição atualizada no servidor.' : 'Refeição cadastrada no servidor.');
+              manager.setOrigem([...container.querySelectorAll('[data-meal-id]')].find(el => el.dataset.mealId === salvo.id) ?? novo);
+              salvando = false; manager.fechar();
+            } catch (erro) {
+              const mensagem = form.querySelector('#refeicao-erro');
+              mensagem.textContent = erro instanceof ErroApi && erro.status === 412
+                ? 'Esta refeição foi alterada por outra pessoa. Feche o formulário, recarregue o cardápio e abra a refeição novamente antes de salvar.'
+                : erro instanceof ErroApi && erro.status === 428
+                  ? 'A versão atual não está disponível. Recarregue o cardápio e abra a refeição novamente.'
+                  : erro instanceof ErroApi && erro.status === 409
+                    ? 'Já existe uma refeição para esta data e tipo. Recarregue o cardápio antes de tentar novamente.'
+                    : erro instanceof ErroApi && erro.status === 422
+                      ? 'Os dados não foram aceitos. Revise a data, o tipo e os valores nutricionais.'
+                      : 'Não foi possível confirmar o salvamento no servidor. Confira o cardápio antes de tentar novamente.';
+              mensagem.hidden = false; mensagem.tabIndex = -1; mensagem.focus();
+              if (erro instanceof ErroApi && [409, 412, 428].includes(erro.status)) {
+                mensagem.dataset.estado = classificarErroInterface(erro).codigo;
+                mensagem.setAttribute('role', 'alert');
+                retry.hidden = false;
+              } else if (erro instanceof ErroApi && erro.status === 401) {
+                mensagem.dataset.estado = 'sessao-expirada'; mensagem.setAttribute('role', 'alert');
+              }
+            } finally { salvando = false; submit.disabled = false; form.removeAttribute('aria-busy'); }
+          })();
         }, { signal });
       }
-      avisar('Cadastros salvos neste navegador. Exibindo a semana atual.'); novo.disabled = false;
+      avisar('Cardápio carregado do servidor. Exibindo a semana atual.'); novo.disabled = false;
     } catch (erro) {
-      if (!signal.aborted) { avisar(erro.message || 'Não foi possível carregar o cardápio.'); retry.hidden = false; }
+      if (!signal.aborted) { apresentarEstado(status, classificarErroInterface(erro, 'Não foi possível carregar o cardápio.')); retry.hidden = false; }
     } finally { carregando = false; }
   }
   novo.addEventListener('click', () => { if (manager) abrirForm(); }, { signal });
@@ -208,12 +251,7 @@ export function enter(container) {
     try { abrirDetalhe(card.dataset.mealId, card); }
     catch (erro) { avisar(erro.message); retry.hidden = false; }
   }, { signal });
-  window.addEventListener('storage', event => {
-    if (event.key === null || event.key === 'sara.cardapio.v1') {
-      try { renderizar(); avisar('Cardápio atualizado por outra aba.'); }
-      catch (erro) { avisar(erro.message); }
-    }
-  }, { signal });
+  novo.disabled = true;
   carregar();
   return () => { controller.abort(); manager?.destroy(); };
 }

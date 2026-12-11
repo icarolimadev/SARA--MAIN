@@ -227,4 +227,44 @@
 
 .cfg-fields__input-text[readonly] {
   cursor: default;
-} 
+}
+
+/* Estados da edição protegida, preservando os componentes do perfil. */
+.config-page { min-width: 0; }
+.config-page [hidden], .cfg-auth-modal [hidden] { display: none !important; }
+.cfg-header { flex-wrap: wrap; }
+.cfg-header__info, .cfg-fields__column, .cfg-fields__input-text { min-width: 0; }
+.cfg-header__meta { flex-wrap: wrap; }
+.cfg-header__institution, .cfg-fields__label { color: var(--color-text-muted); }
+.cfg-header__badge { color: var(--color-text-main); }
+.cfg-header__name { overflow-wrap: anywhere; }
+.cfg-header__btn { background: var(--color-primary-dark); min-height: 44px; }
+.config-page .btn-secondary { color: var(--color-text-main); background: var(--color-bg-card); min-height: 44px; }
+.config-page button:disabled { opacity: .6; cursor: default; }
+.config-page :focus-visible, .cfg-auth-modal :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+.cfg-fields__input:has(input:not([readonly])) { border: 1px solid var(--color-primary); }
+.cfg-fields__input:has(input:not([readonly])) svg { color: var(--color-text-main); }
+.cfg-tempo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--color-text-main); }
+.cfg-tempo svg { width: 24px; height: 24px; }
+.cfg-tempo output { font-variant-numeric: tabular-nums; font-weight: 700; }
+.cfg-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.cfg-confirmacao { margin-top: 16px; max-width: 420px; }
+.cfg-confirmacao input { padding: 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg-card); }
+.cfg-erro { color: var(--color-text-main); font-size: .85rem; margin: 6px 0 0; }
+#cfg-status:empty, #cfg-auth-status:empty { display: none; }
+#cfg-status, #cfg-auth-status { overflow-wrap: anywhere; }
+.cfg-auth-modal { color: var(--color-text-main); }
+.cfg-auth-modal .modal__dialog { max-width: 480px; }
+.cfg-auth-modal .modal__close, .cfg-auth-modal .btn-app { min-height: 44px; min-width: 44px; }
+.cfg-auth-modal input { display: block; width: 100%; padding: 12px; margin-top: 8px; font: inherit; color: var(--color-text-main); background: var(--color-bg-page); border: 1px solid var(--color-border); border-radius: 8px; }
+.cfg-auth-modal .btn-app--primary { background: var(--color-primary-dark); }
+@media (max-width: 1100px) {
+  .cfg-fields { flex-wrap: wrap; gap: 24px; }
+  .cfg-fields__column { flex: 1 1 260px; }
+  .cfg-fields__divider { display: none; }
+}
+@media (max-width: 480px) {
+  .cfg-fields, .cfg-header { padding: 16px; }
+  .cfg-header__info { flex: 1 1 180px; }
+  .cfg-auth-modal .modal__footer { flex-wrap: wrap; }
+}

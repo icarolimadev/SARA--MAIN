@@ -1,0 +1,21 @@
+/* Shell das duas páginas de revisão, inclusive quando abertas por outra rota SPA. */
+body.app-page:has(main:is([data-page="usuarios"], [data-page="tickets"], [data-page="config"])) {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  height: auto;
+  min-height: 100dvh;
+}
+/* Dashboard e cardápio preservam sidebar/main dentro deste wrapper na SPA.
+   Retirar só a caixa do layout mantém os filhos visíveis e também atende ao wrapper vazio. */
+body.app-page:has(main:is([data-page="usuarios"], [data-page="tickets"], [data-page="config"])) > .app-layout { display: contents; }
+body.app-page:has(main:is([data-page="usuarios"], [data-page="tickets"], [data-page="config"])) > #sidebar-placeholder { min-width: 0; }
+body.app-page:has(main:is([data-page="usuarios"], [data-page="tickets"], [data-page="config"])) .sidebar { height: 100%; }
+body.app-page:has(main:is([data-page="usuarios"], [data-page="tickets"], [data-page="config"])) .sidebar__link { min-height: 44px; }
+@media (max-width: 900px) {
+  body.app-page:has(main:is([data-page="usuarios"], [data-page="tickets"], [data-page="config"])) { grid-template-columns: minmax(0, 1fr); }
+  body.app-page:has(main:is([data-page="usuarios"], [data-page="tickets"], [data-page="config"])) .sidebar { width: 100%; min-height: 0; padding: 12px; border-right: 0; border-bottom: 1px solid var(--color-border); }
+  body.app-page:has(main:is([data-page="usuarios"], [data-page="tickets"], [data-page="config"])) .sidebar__brand { padding-bottom: 8px; margin-bottom: 4px; }
+  body.app-page:has(main:is([data-page="usuarios"], [data-page="tickets"], [data-page="config"])) .sidebar__nav { flex-direction: row; overflow-x: auto; }
+  body.app-page:has(main:is([data-page="usuarios"], [data-page="tickets"], [data-page="config"])) .sidebar__link { white-space: nowrap; }
+  main:is([data-page="usuarios"], [data-page="tickets"], [data-page="config"]) { padding: 16px; }
+}

@@ -27,6 +27,7 @@
 @import url('components/table.css');
 @import url('components/pagination.css');
 @import url('components/modal.css');
+@import url('components/revisaoModal.css');
 @import url('components/logo.css');
 
 @import url('pages/landing.css');
@@ -47,3 +48,5 @@
 @import url('pages/ticketsAluno.css');
 @import url('pages/perfilAluno.css');
 @import url('components/navegacao.css');
+@import url('components/revisaoPages.css');
+@import url('components/estadosInterface.css');

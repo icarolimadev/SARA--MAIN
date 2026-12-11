@@ -1,5 +1,6 @@
 
 .usuarios-page {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -82,3 +83,11 @@ background-color: var(--color-bg-card);
   justify-content: space-between;
   padding: 16px 20px;
 }
+
+.usuarios-page [hidden] { display: none !important; }
+.usuarios-page [data-usuarios="aviso"] { margin: 0; color: var(--color-text-main); overflow-wrap: anywhere; }
+.usuarios-page [data-usuarios="aviso"]:empty { display: none; }
+.usuarios-page .table-app__wrapper { min-width: 0; max-width: 100%; overflow-x: auto; }
+.usuarios-page :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+
+.usuarios-page .lista-avisos { display: contents; }

@@ -1,5 +1,4 @@
-/* Tickets do aluno: composição vertical da referência com largura limitada.
-   O conjunto é ilustrativo; os filtros abaixo não consultam armazenamento. */
+/* Tickets do aluno: composição vertical da referência com largura limitada. */
 .aluno-tickets {
   max-width: 760px;
   --aluno-ticket-azul-bg: #243750;
@@ -99,7 +98,7 @@
 .aluno-ticket-termo { color: var(--color-text-muted); font-size: 0.5625rem; line-height: 1.6; }
 .aluno-ticket-valor { margin: 4px 0 0; font-size: 0.625rem; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
 
-.aluno-ticket-cancelar:disabled {
+.aluno-ticket-cancelar {
   margin-top: 12px;
   border-color: #93434e;
   background: var(--aluno-ticket-vermelho-bg);
@@ -108,34 +107,6 @@
 
 .aluno-ticket-aviso { margin-top: 8px; color: var(--color-text-muted); font-size: 0.625rem; line-height: 1.5; }
 .aluno-tickets-vazio { padding: 20px 8px; color: var(--color-text-muted); font-size: 0.75rem; line-height: 1.6; text-align: center; }
-
-/* Filtros declarativos dos quatro exemplos. :checked acompanha os selects;
-   display:none também retira os cartões incompatíveis da árvore acessível. */
-.aluno-tickets:has(#aluno-filtro-mes option[value="09"]:checked) .aluno-ticket:not([data-aluno-mes="09"]),
-.aluno-tickets:has(#aluno-filtro-mes option[value="10"]:checked) .aluno-ticket:not([data-aluno-mes="10"]),
-.aluno-tickets:has(#aluno-filtro-ano option[value="2026"]:checked) .aluno-ticket:not([data-aluno-ano="2026"]),
-.aluno-tickets:has(#aluno-filtro-status option[value="reservado"]:checked) .aluno-ticket:not([data-aluno-status="reservado"]),
-.aluno-tickets:has(#aluno-filtro-status option[value="utilizado"]:checked) .aluno-ticket:not([data-aluno-status="utilizado"]),
-.aluno-tickets:has(#aluno-filtro-status option[value="cancelado"]:checked) .aluno-ticket:not([data-aluno-status="cancelado"]),
-.aluno-tickets:has(#aluno-filtro-status option[value="expirado"]:checked) .aluno-ticket:not([data-aluno-status="expirado"]) {
-  display: none;
-}
-
-/* Contagem estática restrita aos exemplos conhecidos. Não é uma regra de
-   negócio: os quatro registros se dividem em dois meses e quatro estados. */
-.aluno-total-dois, .aluno-total-um, .aluno-total-zero, .aluno-tickets-vazio { display: none; }
-.aluno-tickets:has(#aluno-filtro-mes option:not([value="todos"]):checked) .aluno-total-quatro { display: none; }
-.aluno-tickets:has(#aluno-filtro-mes option:not([value="todos"]):checked) .aluno-total-dois { display: inline; }
-.aluno-tickets:has(#aluno-filtro-status option:not([value="todos"]):checked) :is(.aluno-total-quatro, .aluno-total-dois) { display: none; }
-.aluno-tickets:has(#aluno-filtro-status option:not([value="todos"]):checked) .aluno-total-um { display: inline; }
-
-/* Setembro não possui reservado/utilizado; outubro não possui cancelado/expirado. */
-.aluno-tickets:has(#aluno-filtro-mes option[value="09"]:checked):has(#aluno-filtro-status option:is([value="reservado"], [value="utilizado"]):checked),
-.aluno-tickets:has(#aluno-filtro-mes option[value="10"]:checked):has(#aluno-filtro-status option:is([value="cancelado"], [value="expirado"]):checked) {
-  .aluno-total-um { display: none; }
-  .aluno-total-zero { display: inline; }
-  .aluno-tickets-vazio { display: block; }
-}
 
 @media (min-width: 768px) {
   .aluno-tickets-campos { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisar cadastros — SARA</title>
+  <link rel="stylesheet" href="../../../src/css/main.css">
+</head>
+<body class="app-page admin-page">
+  <div class="app-layout">
+    <div class="main-content">
+      <header class="topbar"><strong>SARA · Administração</strong><a href="../../../index.html" data-acesso-sair>Sair</a></header>
+      <main class="dashboard-content" data-page="usuariosAdmin" aria-labelledby="usuarios-admin-titulo">
+        <section class="usuarios-page">
+          <header class="usuarios-header"><div><h1 id="usuarios-admin-titulo" tabindex="-1">Revisão de cadastros</h1><p class="usuarios-header_subtitle">Acesso administrativo — decisões registradas pelo servidor.</p></div></header>
+          <p data-admin-usuarios="status" role="status" aria-live="polite">Carregando cadastros…</p>
+          <div class="filterbar">
+            <label>Status <select data-filtro-admin="statusCadastro"><option value="">Todos</option><option value="pendente">Pendente</option><option value="aprovado">Aprovado</option><option value="recusado">Recusado</option></select></label>
+            <label>Curso <input data-filtro-admin="curso" maxlength="80"></label>
+            <label>Ano de cadastro <input data-filtro-admin="anoCadastro" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label>
+            <button type="button" data-admin-usuarios="filtrar">Aplicar filtros</button>
+          </div>
+          <section class="card-card--usuarios">
+            <div class="table-app__wrapper" tabindex="0"><table class="table-app"><thead class="table-app__head"><tr><th>Nome</th><th>E-mail</th><th>Curso</th><th>Cadastro</th><th>Status</th><th>Ação</th></tr></thead><tbody data-admin-usuarios="corpo"></tbody></table></div>
+            <footer class="card__footer card__footer--usuarios"><p class="table-app__contador" data-admin-usuarios="contador"></p><nav class="pagination-app" data-admin-usuarios="paginacao" aria-label="Paginação de cadastros"></nav></footer>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="../../../src/js/main.js"></script>
+</body>
+</html>

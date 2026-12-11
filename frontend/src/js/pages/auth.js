@@ -3,6 +3,8 @@
 import { initNutriCadastro } from './authNutri.js';
 import { showView } from '../components/viewNavigation.js';
 import { ETAPAS_ALUNO, REGRAS_ALUNO, validarAluno, validarFoto } from '../utils/validators.js';
+import { obterCatalogoCadastro, enviarCadastroAluno } from '../services/cadastroApi.js';
+import { ErroApi } from '../services/api/cliente.js';
 
 export function initAuthPage({ enviarCadastroNutri } = {}) {
   initNutriCadastro({ enviar: enviarCadastroNutri });
@@ -15,6 +17,71 @@ export function initAuthPage({ enviarCadastroNutri } = {}) {
   let erroFoto = '';
   let versaoFoto = 0;
   const etapasTentadas = new Set();
+  const concluir = document.getElementById('aluno-submit');
+  let enviando = false;
+  let catalogoAluno = null;
+  let requisicaoCatalogo = null;
+
+  function popularSelect(campo, opcoes, textoInicial) {
+    const select = campos[campo];
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.textContent = textoInicial;
+    select.replaceChildren(placeholder);
+    for (const opcao of opcoes) {
+      const item = document.createElement('option');
+      item.value = opcao.codigo;
+      item.textContent = opcao.nome;
+      select.append(item);
+    }
+  }
+
+  function popularGrupoSexo(opcoes) {
+    const grupo = campos.sexo;
+    grupo.replaceChildren();
+    for (const opcao of opcoes) {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = `toggle-btn${opcao.codigo === 'nao-informar' ? ' full-row' : ''}`;
+      botao.dataset.value = opcao.codigo;
+      botao.textContent = opcao.nome;
+      botao.addEventListener('click', () => {
+        grupo.querySelectorAll('.toggle-btn').forEach(item => item.classList.remove('active'));
+        botao.classList.add('active');
+      });
+      grupo.append(botao);
+    }
+  }
+
+  async function carregarCatalogo() {
+    if (requisicaoCatalogo) return requisicaoCatalogo;
+    requisicaoCatalogo = (async () => {
+      try {
+        const catalogo = await obterCatalogoCadastro('aluno');
+        if (!catalogo || !Array.isArray(catalogo.sexos) || !Array.isArray(catalogo.cursos) ||
+            !Array.isArray(catalogo.racasCor) || !Array.isArray(catalogo.tiposRestricao)) throw new Error('CATALOG_INVALID');
+        catalogoAluno = catalogo;
+        REGRAS_ALUNO.sexos = catalogo.sexos.map(opcao => opcao.codigo);
+        REGRAS_ALUNO.cursos = catalogo.cursos.map(opcao => opcao.codigo);
+        REGRAS_ALUNO.racas = catalogo.racasCor.map(opcao => opcao.codigo);
+        REGRAS_ALUNO.restricoes = catalogo.tiposRestricao.map(opcao => opcao.codigo);
+        popularGrupoSexo(catalogo.sexos);
+        popularSelect('curso', catalogo.cursos, 'Selecione seu curso');
+        popularSelect('raca', catalogo.racasCor, 'Selecione');
+        popularSelect('tipoRestricao', catalogo.tiposRestricao, 'Selecione');
+        return true;
+      } catch {
+        catalogoAluno = null;
+        requisicaoCatalogo = null;
+        status.textContent = 'Não foi possível carregar as opções do cadastro. Tente novamente.';
+        return false;
+      }
+    })();
+    return requisicaoCatalogo;
+  }
+  void carregarCatalogo();
 
   // Valores dos grupos são explícitos; a senha é lida sem trim ou transformação.
   function lerDados() {
@@ -74,17 +141,66 @@ export function initAuthPage({ enviarCadastroNutri } = {}) {
   }
 
   // Avanço controlado não dispara data-goto. Voltar permanece no componente existente.
-  function avancar(etapa) {
+  async function avancar(etapa) {
+    if (enviando) return;
     etapasTentadas.add(etapa);
     status.textContent = '';
+    if (!catalogoAluno && !(await carregarCatalogo())) return;
     if (!validar(etapa)) return;
     if (etapa < 5) showView(`aluno-${etapa + 1}`);
     else {
       for (let i = 1; i <= 5; i++) etapasTentadas.add(i);
       if (validar()) {
-        // PONTO DE INTEGRAÇÃO FUTURA: enviar à API somente após esta validação.
-        // Não persistir senhas nem anunciar envio enquanto não houver resposta do servidor.
-        status.textContent = 'Dados validados. O envio do cadastro ainda não está disponível; sua conta não foi criada.';
+        enviando = true;
+        concluir.disabled = true;
+        concluir.setAttribute('aria-busy', 'true');
+        try {
+          const resultado = await enviarCadastroAluno(lerDados());
+          if (resultado?.status !== 'recebido') {
+            status.textContent = 'A API não confirmou o recebimento do cadastro. Confira os dados e tente novamente.';
+            return;
+          }
+          campos.senha.value = '';
+          campos.confirmacao.value = '';
+          showView('aluno-success');
+        } catch (erro) {
+          if (erro instanceof ErroApi && erro.status === 422 && erro.campos) {
+            const mapa = {
+              nomeCompleto: 'nome', nome_completo: 'nome', nomeSocial: 'nomeSocial', nome_social: 'nomeSocial',
+              emailInstitucional: 'email', email_institucional: 'email', cursoCodigo: 'curso', curso_codigo: 'curso',
+              turma: 'turma', cidade: 'cidade', telefone: 'telefone', nascimento: 'nascimento', sexo: 'sexo',
+              matricula: 'matricula', possuiRestricao: 'restricao', possui_restricao: 'restricao',
+              tipoRestricao: 'tipoRestricao', tipo_restricao: 'tipoRestricao', alimentosNaoConsumidos: 'alimentos',
+              alimentos_nao_consumidos: 'alimentos', alergias: 'alergias', observacoesAlimentares: 'observacoes',
+              observacoes_alimentares: 'observacoes', racaCor: 'raca', raca_cor: 'raca', pcd: 'pcd',
+              confirmacaoSenha: 'confirmacao', confirmacao_senha: 'confirmacao', termosAceitos: 'termos', termos_aceitos: 'termos', foto: 'foto',
+            };
+            const erros = {};
+            for (const [chave, mensagem] of Object.entries(erro.campos)) {
+              const nome = mapa[chave.split('.').at(-1)];
+              if (nome && typeof mensagem === 'string') erros[nome] = mensagem;
+            }
+            if (Object.keys(erros).length) {
+              for (const [nome, mensagem] of Object.entries(erros)) mostrarErro(nome, mensagem);
+              const primeiro = Object.values(ETAPAS_ALUNO).flat().find(nome => erros[nome]);
+              const passo = Object.keys(ETAPAS_ALUNO).find(key => ETAPAS_ALUNO[key].includes(primeiro));
+              showView(`aluno-${passo}`);
+              campos[primeiro].focus?.();
+            } else status.textContent = 'Revise os dados informados e tente novamente.';
+          } else if (erro instanceof ErroApi && erro.status === 413) {
+            mostrarErro('foto', 'A foto excede o tamanho aceito pelo servidor. Escolha uma menor.');
+          } else if (erro instanceof ErroApi && erro.status === 415) {
+            mostrarErro('foto', 'O formato da foto não é aceito pelo servidor. Escolha JPEG, PNG ou WebP.');
+          } else if (erro instanceof ErroApi && erro.status === 409) {
+            status.textContent = 'Não foi possível receber o cadastro com esses dados. Confira o e-mail e a matrícula.';
+          } else {
+            status.textContent = 'Não foi possível confirmar o recebimento do cadastro. Seus dados continuam nesta tela; tente novamente.';
+          }
+        } finally {
+          enviando = false;
+          concluir.disabled = false;
+          concluir.removeAttribute('aria-busy');
+        }
       }
     }
   }
@@ -99,7 +215,7 @@ export function initAuthPage({ enviarCadastroNutri } = {}) {
     const corrigir = () => {
       status.textContent = '';
       if (etapasTentadas.has(etapa)) validar(etapa, false);
-      if (etapa === 1 && campos.email.value) mostrarErro('email', validarAluno(lerDados(), 2).erros.email);
+    if (etapa === 1 && campos.email.value) mostrarErro('email', validarAluno(lerDados(), 2).erros.email);
     };
     view.addEventListener('input', corrigir);
     view.addEventListener('change', corrigir);

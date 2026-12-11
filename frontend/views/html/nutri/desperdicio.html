@@ -24,18 +24,21 @@
     <div class="desperdicio-header_text">
       <h1 class="desperdicio-header_title">Desperdício</h1>
       <p class="desperdicio-header_subtitle">Gerencie os desperdícios do Restaurante Estudantil do IFCE</p>
+      <p data-demo-banner role="note">Demonstração local: os registros e indicadores ficam neste navegador.</p>
     </div>
 
 
     <div class="desperdicio-header_actions">
-        <button type="button" class="btn-secondary" id="btn-novarefeicao">
+        <button type="button" class="btn-secondary" id="btn-novoregistro" aria-haspopup="dialog">
         <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        Nova Registro
+        Novo Registro
       </button>
       </div>
   </header>
+
+  <p data-desperdicio="modal-status" role="status" hidden></p>
 
 
  <!-- ===================== CARDS DE DADOS ======================== -->
@@ -98,7 +101,7 @@
     <div>
       <h2 class="card__title">Registros Recentes</h2>
       <p class="card__subtitle" data-desperdicio="contador-registros">
-        1 registros encontrados
+        0 registros encontrados
       </p>
     </div>
   </header>
@@ -113,51 +116,25 @@
           <th>Alunos</th>
           <th>Distribuído</th>
           <th>Rejeito</th>
-          <th>Resto Ingestão</th>
+          <th>Diferença de peso</th>
           <th>Aceitação</th>
           <th>Valor Perdido</th>
-          <th>Famílias</th>
+          <th>Pessoas</th>
           <th>Ações</th>
         </tr>
       </thead>
 
       <tbody data-desperdicio="tabela-corpo">
-        <!-- EXEMPLO — o JS vai gerar linhas assim -->
-        <tr data-id="1">
-          <td>08/08/2026</td>
-          <td><span class="badge badge--almoco">Almoço</span></td>
-          <td>348</td>
-          <td>243,6 kg</td>
-          <td class="text-danger">14,2 kg</td>
-          <td>229,4 kg</td>
-          <td class="text-danger">5.8%</td>
-          <td class="text-danger">R$ 92,13</td>
-          <td>382</td>
-          <td>
-            <button
-              type="button"
-              class="btn-registro--delete"
-              data-action="excluir"
-              data-id="1">
-              Excluir
-            </button>
-          </td>
-        </tr>
+        <tr><td colspan="10">Nenhum registro cadastrado.</td></tr>
       </tbody>
     </table>
   </div>
 
   <footer class="card__footer card__footer--registros">
     <p class="table-app__contador" data-desperdicio="contador-texto">
-      Mostrando 1–5 de 8 registros
+      Os registros confirmados aparecerão aqui.
     </p>
 
-    <nav class="pagination-app" data-desperdicio="paginacao" aria-label="Paginação de registros">
-      <button type="button" class="pagination-app__nav" data-action="pagina-anterior" aria-label="Página anterior">&larr;</button>
-      <button type="button" class="pagination-app__btn pagination-app__btn--active" data-page-number="1">1</button>
-      <button type="button" class="pagination-app__btn" data-page-number="2">2</button>
-      <button type="button" class="pagination-app__nav" data-action="proxima-pagina" aria-label="Próxima página">&rarr;</button>
-    </nav>
   </footer>
 
   </section>

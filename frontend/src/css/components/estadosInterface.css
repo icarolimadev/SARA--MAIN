@@ -1,0 +1,20 @@
+[data-estado="carregando"], [data-estado="vazio"] {
+  color: var(--color-text-muted, #64748b);
+}
+
+[data-estado="erro"], [data-estado="sessao-expirada"] {
+  color: var(--color-danger, #b42318);
+}
+
+[data-estado="conflito-versao"] {
+  color: var(--color-warning, #9a6700);
+}
+
+[data-demo-banner] {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border, #d0d5dd);
+  border-radius: var(--radius-md, 10px);
+  background: var(--color-bg-card, #fff);
+  color: var(--color-text-muted, #475467);
+}

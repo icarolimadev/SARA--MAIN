@@ -1,0 +1,32 @@
+.revisao-modal { color: var(--color-text-main); }
+.revisao-modal :is(p, h2, h3, dt, dd) { font-family: var(--font-main); }
+.revisao-modal .modal__dialog { max-width: 760px; border: 1px solid var(--color-border); }
+.revisao-modal .modal__close { min-width: 44px; min-height: 44px; font-size: 1.6rem; }
+.revisao-modal__eyebrow { margin: 0 0 6px; color: var(--color-text-muted); font-size: .75rem; }
+.revisao-modal__demo { margin: 0 0 20px; padding: 12px; border-radius: 10px; background: var(--color-bg-page); font-size: .8rem; line-height: 1.5; }
+.revisao-modal__perfil { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; min-width: 0; }
+.revisao-modal__avatar { width: 72px; height: 72px; flex: 0 0 72px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--color-primary-light); color: var(--color-text-main); font-size: 1.25rem; font-weight: 700; }
+.revisao-modal__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.revisao-modal__identidade { min-width: 0; }
+.revisao-modal__nome { margin: 0 0 8px; font-size: 1.1rem; overflow-wrap: anywhere; }
+.revisao-modal__status { display: inline-block; margin: 0; padding: 4px 10px; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-bg-page); font-size: .8rem; }
+.revisao-modal__grupo { border-top: 1px solid var(--color-border); padding-top: 16px; margin-top: 20px; }
+.revisao-modal__grupo h3 { font-size: .95rem; margin: 0 0 12px; }
+.revisao-modal__dados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
+.revisao-modal__dados dt { color: var(--color-text-muted); font-size: .78rem; margin-bottom: 5px; }
+.revisao-modal__dados dd { margin: 0; font-size: .9rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.revisao-modal__mensagem { font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+.revisao-modal__mensagem:empty { display: none; }
+.revisao-modal .btn-app { min-height: 44px; }
+.revisao-modal .revisao-modal__recusar { color: var(--color-text-main); border-color: var(--color-accent-red); }
+.revisao-modal .btn-app--primary { background: var(--color-primary-dark); }
+.revisao-modal [hidden] { display: none !important; }
+@media (max-width: 480px) {
+  .revisao-modal__dados { grid-template-columns: minmax(0, 1fr); }
+  .revisao-modal .modal__footer { flex-wrap: wrap; }
+  .revisao-modal .modal__footer .btn-app { flex: 1 1 auto; }
+}
+/* Em telas baixas, a rolagem inclui cabeçalho e ações para não encobrir os dados. */
+@media (max-height: 600px) {
+  .revisao-modal .modal__header, .revisao-modal .modal__footer { position: static; }
+}

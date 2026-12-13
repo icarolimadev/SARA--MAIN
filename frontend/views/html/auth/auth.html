@@ -52,40 +52,6 @@
       <button id="login-remoto-btn" type="submit" class="btn-primary">Entrar</button>
     </form>
 
-    <details class="acesso-demonstracao">
-      <summary>Acessar demonstração local</summary>
-      <p class="info-text" id="acesso-local-info">Este modo usa credenciais públicas e dados locais. Não representa uma conta real nem autentica no servidor.</p>
-    <form id="login-local" method="post" aria-describedby="acesso-local-info">
-      <p id="acesso-local-status" class="auth-field-error" role="alert"></p>
-      <div class="email">
-        <label for="login-email">Usuário de demonstração</label>
-        <div class="input-wrap">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M3 6l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
-          <input id="login-email" name="usuario" type="text" placeholder="icaro123 ou jessica123" autocomplete="username" required>
-
-        </div>
-      </div>
-
-      <div class="password">
-        <label for="login-senha">Senha</label>
-        <div class="input-wrap">
-          <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-          <input id="login-senha" name="senha" type="password" placeholder="••••••••" autocomplete="current-password" required>
-          <button type="button" class="toggle-visibility" data-target="login-senha" aria-label="Mostrar ou ocultar senha">
-            <svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="forgot-row">
-        <button type="button" class="link" data-goto="forgot">Esqueceu sua senha?</button>
-      </div>
-
-      <button id="login-btn" type="submit" class="btn-primary" disabled>Entrar</button>
-
-    </form>
-    </details>
-
     <div class="switch-row">
       Ainda não possui uma conta?
       <button type="button" class="link" id="criar-conta" data-goto="role">Criar conta</button>

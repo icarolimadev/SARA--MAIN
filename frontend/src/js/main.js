@@ -29,7 +29,7 @@ import { initAcessoLocal } from './services/acessoLocal.js';
 
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // Sessão remota validada pelo backend; demonstração local permanece isolada.
+  // O backend valida a sessão antes de iniciar páginas protegidas.
   if (!(await initAcessoLocal())) return;
   if (document.body.classList.contains('aluno-page')) {
     initSpaNavigation();
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initViewNavigation();
   initPasswordToggle();
   initToggleGroups();
-  // Falha no armazenamento do tema não deve impedir o login local.
+  // Falha no armazenamento do tema não deve impedir o acesso ao sistema.
   try { initThemeToggle(); } catch (erro) { console.warn('Tema local indisponível:', erro); }
   if (document.getElementById('sidebar-placeholder')) initlayout();
   initSpaNavigation();

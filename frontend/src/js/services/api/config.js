@@ -1,6 +1,7 @@
 /** Configuração pública da API. Não habilita transporte nem lê credenciais. */
 export const API_CONFIG = Object.freeze({
-  get baseUrl() { return globalThis.SARA_API_URL ?? ''; },
+  // A Vercel rewrite forwards same-origin /api requests to Render.
+  get baseUrl() { return globalThis.SARA_API_URL ?? globalThis.location?.origin ?? ''; },
   prefixo: '/api/v1',
 });
 

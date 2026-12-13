@@ -3,7 +3,7 @@
 const rotas = {
   dashboard: { arquivo: 'nutri/Dashboard.html', modulo: 'dashboard.js', perfil: 'nutricionista' },
   cardapio: { arquivo: 'nutri/cardapio.html', modulo: 'cardapio.js', perfil: 'nutricionista' },
-  usuarios: { arquivo: 'nutri/usuarios.html', modulo: 'usuarios.js', perfil: 'nutricionista' },
+  usuarios: { arquivo: 'admin/usuarios.html', modulo: 'usuariosAdmin.js', perfil: 'administrador' },
   tickets: { arquivo: 'nutri/tickets.html', modulo: 'tickets.js', perfil: 'nutricionista' },
   desperdicio: { arquivo: 'nutri/desperdicio.html', modulo: 'desperdicio.js', perfil: 'nutricionista' },
   notificaçoes: { arquivo: 'nutri/notificaçoes.html', modulo: 'notificaçoes.js', perfil: 'nutricionista' },

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: SARA-MAIN-frontend
+    runtime: static
+    buildCommand: npm run build # mantenha o seu comando atual
+    staticPublishPath: dist # mantenha a sua pasta de build atual
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://onrender.com*
